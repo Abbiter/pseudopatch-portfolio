@@ -201,7 +201,30 @@ document.querySelectorAll('[data-tilt]').forEach(card=>{
  card.addEventListener('pointerleave',()=>{if(pointerCard===card){hover=false;pointerCard=null;}for(const p of ['--rx','--ry','--hx','--hy','--lift'])card.style.removeProperty(p)});
 });
 
+const aboutStory=$('about');
+const aboutReveals=[...aboutStory.querySelectorAll('[data-about-reveal]')];
+let aboutFrame=0;
+function queueAboutReveal(){
+ if(aboutFrame)return;
+ aboutFrame=requestAnimationFrame(updateAboutReveal);
+}
+function updateAboutReveal(){
+ aboutFrame=0;if(routeName()!=='about'||aboutStory.hidden)return;
+ const h=window.innerHeight;
+ const mobile=window.innerWidth<=860;
+ aboutStory.style.setProperty('--about-atmosphere',reduced?'1':String(1-.88*ease(window.scrollY/(h*.32))));
+ for(const el of aboutReveals){
+  const top=el.getBoundingClientRect().top;
+  const fade=reduced?1:ease((h*.91-top)/(h*(mobile?.24:.28)));
+  el.style.setProperty('--about-in',fade.toFixed(3));
+  el.style.setProperty('--about-rise',reduced?'0px':((1-fade)*16).toFixed(1)+'px');
+ }
+}
+addEventListener('scroll',()=>{if(routeName()==='about')queueAboutReveal()},{passive:true});
+addEventListener('resize',queueAboutReveal,{passive:true});
+
 function sync(){
+ queueAboutReveal();
  $('play').textContent=playing?'Pause':'Play';
  $('home').inert=inIntro;
  $('theme').textContent=mode==='dark'?'Light mode':'Dark mode';
@@ -215,6 +238,8 @@ function routeName(){
 }
 function displayPage({focus=false}={}){
  const id=routeName();
+ document.body.dataset.route=id;
+ queueAboutReveal();
  if(!inIntro)document.body.toggleAttribute('data-reference-home',id==='home');
  $('stage').hidden=id!=='home';
  $('work').hidden=id!=='work';
@@ -255,5 +280,10 @@ $('motion').onclick=()=>{
 preference.addEventListener('change',()=>{reduced=preference.matches||read('pseudopatch-motion')==='off';if(inIntro&&reduced)finish();else sync()});
 addEventListener('hashchange',()=>{if(inIntro)finish({focus:true});else displayPage({focus:true})});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&inIntro)finish({focus:true})});
-if(!reduced&&routeName()==='home'&&!read(visited))start();else finish({remember:false});
+if(!reduced&&routeName()==='home'&&!read(visited))start();else {
+ finish({remember:false});
+ if(routeName()!=='home')addEventListener('load',()=>requestAnimationFrame(()=>{
+  window.scrollTo(0,0);queueAboutReveal();
+ }),{once:true});
+}
 requestAnimationFrame(loop);
