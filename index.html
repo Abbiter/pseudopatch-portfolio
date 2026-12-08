@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PseudoPatch is an independent developer brand by Larona Mothame.">
+<meta name="color-scheme" content="dark light">
+<title>PseudoPatch | Larona Mothame</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1010;--panel:#141919;--ink:#f1f5f3;--text:#abbab5;--accent:#62efc5;--line:#283632;--grid:#91bfa009;--glow:#66ffce26;--on:#061a15;--max:1220px}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f8f5;--panel:#fff;--ink:#122620;--text:#425951;--accent:#087056;--line:#c8d9d1;--grid:#185c3810;--glow:#039b5520;--on:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{width:min(calc(100% - 3rem),var(--max));margin-inline:auto}.skip{position:absolute;top:.5rem;left:1rem;z-index:2;transform:translateY(-170%);background:var(--panel);padding:.65rem}.skip:focus{transform:none}
+header{border-bottom:1px solid var(--line)}.nav{min-height:4.65rem;display:flex;align-items:center;justify-content:space-between;gap:1.2rem}.wordmark{display:inline-flex;align-items:center;gap:.65rem;font-weight:750;letter-spacing:-.025em}.logo{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:.55rem;background:var(--accent);color:var(--on);font:700 .78rem ui-monospace,monospace}.nav-links{display:flex;align-items:center;gap:1.45rem;color:var(--text);font-size:.9rem}.nav a:hover{color:var(--accent)}.theme,.ghost{background:transparent;border:1px solid var(--line);border-radius:.65rem;padding:.54rem .8rem;cursor:pointer}.theme:hover,.ghost:hover{border-color:var(--accent)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px}.hero-grid{min-height:min(75vh,760px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2.5rem,6vw,6rem);align-items:center;padding-block:clamp(5rem,10vw,9rem)}.eyebrow,.label{font:700 .72rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--text)}.eyebrow{display:flex;align-items:center;gap:.65rem}.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 .24rem var(--glow)}
+h1,h2,p{margin:0}h1{margin-block:1rem 1.2rem;font-size:clamp(2.65rem,5.65vw,5.9rem);line-height:.99;letter-spacing:-.065em;font-weight:740;text-wrap:balance}h1 em{font-style:normal;color:var(--accent)}.lede{max-width:36rem;color:var(--text);font-size:clamp(1rem,1.4vw,1.19rem)}.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.75rem}.primary,.ghost{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;padding:.65rem 1rem;font-weight:680}.primary{background:var(--accent);color:var(--on);border-radius:.65rem;border:1px solid transparent}.primary:hover{filter:brightness(1.12)}
+.visual{position:relative;padding-block:2rem}.orbit{position:absolute;z-index:-1;width:115%;height:88%;inset:7% -7% auto;border:1px solid var(--line);border-radius:50%;transform:rotate(-19deg);pointer-events:none}.glint{position:absolute;pointer-events:none;color:var(--accent);font:700 .95rem ui-monospace,monospace;animation:pulse 5s ease-in-out infinite alternate}.glint.one{right:6%;top:2%}.glint.two{left:3%;bottom:1%;animation-delay:-2s}.glint.three{left:30%;top:5%;animation-delay:-3s}@keyframes pulse{from{opacity:.35}to{opacity:1}}
+.terminal{--x:67%;--y:14%;min-width:0;overflow:hidden;background:radial-gradient(290px circle at var(--x) var(--y),var(--glow),transparent 72%),var(--panel);border:1px solid var(--line);border-radius:1rem;box-shadow:0 1.8rem 4rem #0003;transform:rotate(1.4deg)}.term-bar,.term-foot{display:flex;gap:.55rem;align-items:center;padding:.9rem 1rem;color:var(--text);font:500 .74rem ui-monospace,monospace}.term-bar{border-bottom:1px solid var(--line)}.term-foot{border-top:1px solid var(--line)}.lights{display:flex;gap:.32rem}.lights i{width:.42rem;height:.42rem;background:var(--line);border-radius:50%}.lights i:first-child{background:var(--accent)}pre{margin:0;padding:1.45rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;font:500 clamp(.72rem,1.17vw,.93rem)/1.9 ui-monospace,SFMono-Regular,Consolas,monospace}.syntax{color:var(--accent)}
+section.block{padding-block:clamp(3.6rem,9vw,7rem);border-top:1px solid var(--line)}.block .wrap{display:grid;gap:.7rem 2rem;grid-template-columns:1fr 1fr;align-items:start}.block .label{grid-column:1/-1}h2{font-size:clamp(2rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.056em}.block p{color:var(--text);max-width:40ch}.block a:not(.primary){text-decoration:underline;text-underline-offset:.22em}.foot{padding-block:2rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--text)}.foot .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:760px){.hero-grid,.block .wrap{grid-template-columns:1fr}.hero-grid{gap:2.8rem;padding-block:4rem}.visual{padding-inline:.15rem}.orbit{width:106%;inset-inline:-3%}.terminal{transform:none}.wrap{width:calc(100% - 2rem)}.nav-links{gap:.75rem}}
+@media(max-width:420px){.nav{flex-wrap:wrap;justify-content:space-between;padding-block:.7rem;gap:.45rem}.nav-links{gap:.55rem;font-size:.8rem}.theme{padding:.33rem .48rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+  <a class="wordmark" href="./"><span class="logo" aria-hidden="true">P/</span>PseudoPatch</a>
+  <nav class="nav-links" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/Abbiter">GitHub</a><button class="theme" type="button" aria-pressed="false">Light theme</button></nav>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid">
+  <div><p class="eyebrow"><span class="dot" aria-hidden="true"></span>Independent developer brand</p>
+  <h1 id="hero-title">Building useful software at the intersection of <em>code &amp; commerce.</em></h1>
+  <p class="lede">PseudoPatch is the independent developer brand of Larona Mothame, focused on useful apps and thoughtful automation.</p>
+  <div class="actions"><a class="primary" href="#work">Explore the portfolio <span aria-hidden="true">↗</span></a><a class="ghost" href="#about">About PseudoPatch</a></div></div>
+  <div class="visual" aria-hidden="true"><div class="orbit"></div><span class="glint one">+</span><span class="glint two">+</span><span class="glint three">·</span>
+    <div class="terminal"><div class="term-bar"><span class="lights"><i></i><i></i><i></i></span> pseudopatch.ts</div>
+    <pre><span class="syntax">const</span> mission = {
+  think: <span class="syntax">"commercially"</span>,
+  build: <span class="syntax">"deliberately"</span>,
+  ship:  <span class="syntax">"useful things"</span>
+};</pre>
+    <div class="term-foot"><span class="syntax">→</span> patch --build-next</div></div>
+  </div>
+</div></section>
+<section class="block" id="work" aria-labelledby="work-title"><div class="wrap"><span class="label">01 / Selected work</span><h2 id="work-title">Projects with purpose.</h2><p>Project profiles will appear here when they’re ready to share.</p></div></section>
+<section class="block" id="about" aria-labelledby="about-title"><div class="wrap"><span class="label">02 / About</span><h2 id="about-title">About PseudoPatch</h2><p>PseudoPatch is where Larona Mothame builds separate software projects under one name. Find the developer on <a href="https://github.com/Abbiter">GitHub</a>.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>A project under PseudoPatch, developed by Larona Mothame</span><a href="#main">Back to top ↑</a></div></footer>
+<script>
+const root=document.documentElement;
+const toggle=document.querySelector('.theme');
+function theme(value){const light=value==='light';root.dataset.theme=light?'light':'dark';toggle.textContent=light?'Dark theme':'Light theme';toggle.setAttribute('aria-pressed',String(light));}
+try{theme(localStorage.getItem('pseudopatch-theme'));}catch{theme('dark');}
+toggle.addEventListener('click',()=>{const value=root.dataset.theme==='dark'?'light':'dark';theme(value);try{localStorage.setItem('pseudopatch-theme',value);}catch{}});
+const terminal=document.querySelector('.terminal');
+if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+ terminal.addEventListener('pointermove',e=>{const b=terminal.getBoundingClientRect();terminal.style.setProperty('--x',(e.clientX-b.left)+'px');terminal.style.setProperty('--y',(e.clientY-b.top)+'px');});
+ terminal.addEventListener('pointerleave',()=>{terminal.style.removeProperty('--x');terminal.style.removeProperty('--y');});
+}
+</script>
+</body>
+</html>
