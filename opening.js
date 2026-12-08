@@ -154,13 +154,19 @@ function renderHandoff(time){
  put(nav,'--line-draw',dock>0?1:ease((time-.17)/.62));
  put(nav,'--shine',100*ease((time-18.08)/.78)+'%');
  const scale=mobile?2.05:3.47;
- const startX=(w-nw*scale)/2,startY=y+(h-nh*scale)/2;
+ const markWidth=flight.offsetWidth||nw,markHeight=flight.offsetHeight||nh;
+ const startX=(w-markWidth*scale)/2,startY=y+(h-markHeight*scale)/2;
  const alpha=appear*(1-dock);
  flight.style.visibility=alpha>0?'visible':'hidden'; flight.style.opacity=alpha;
  flight.style.transform='translate3d('+lerp(startX,nx,p)+'px,'+lerp(startY,ny,p)+'px,0) scale('+lerp(scale,1,p)+')';
  nav.style.opacity=1-ease((time-12.43)/.53)+dock;
 }
 function render(x){t=x;let best=0,active='';
+ const isReference=routeName()==='home'&&(!inIntro||t>=17.22);
+ if(document.body.hasAttribute('data-reference-home')!==isReference){
+  document.body.toggleAttribute('data-reference-home',isReference);
+  if(inIntro)measure();
+ }
  for(const [id,a,b] of shots){
   const p=id==='home'?ease((t-a)/.9):ease((t-a)/(id==='reel'?1.12:.45))*(1-ease((t-(b-.48))/.48));
   const e=$(id);e.style.opacity=p;e.style.visibility=p>0?'visible':'hidden';put(e,'--up',reduced?'0px':(1-ease((t-a)/.7))*16+'px');
@@ -209,6 +215,7 @@ function routeName(){
 }
 function displayPage({focus=false}={}){
  const id=routeName();
+ if(!inIntro)document.body.toggleAttribute('data-reference-home',id==='home');
  $('stage').hidden=id!=='home';
  $('work').hidden=id!=='work';
  $('about').hidden=id!=='about';
