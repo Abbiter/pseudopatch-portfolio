@@ -13,7 +13,7 @@
 <script>try{const t=localStorage.getItem('pseudopatch-theme');if(t==='light')document.documentElement.dataset.theme=t;}catch{}</script>
 <style>
 :root{color-scheme:dark;--bg:#0b1110;--paper:#101916;--ink:#eef3e7;--muted:#adbbb1;--faint:#94a99d;--mint:#baf2ca;--accent:#baf2ca;--power:#c5ffd4;--on:#101913;--rule:#35463d;--rim:#a0ddae34;--glass:#1b2a23;--wash:#b2ffc414;--lens-a:#e1ffe64a;--lens-b:#e1ffe612;--shadow:#0009;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ease:cubic-bezier(.2,.75,.22,1);--page:1320px}
-:root[data-theme=light]{color-scheme:light;--bg:#edf2e8;--paper:#e1e9de;--ink:#172b23;--muted:#3f584b;--faint:#485f52;--mint:#165842;--accent:#175943;--power:#104e3a;--on:#f3fff4;--rule:#a8baab;--rim:#234d3b36;--glass:#e3f1e5;--wash:#39926522;--lens-a:#fff9;--lens-b:#fff3;--shadow:#122f2a30}
+:root[data-theme=light]{color-scheme:light;--bg:#fbf7ee;--paper:#e8f1e8;--ink:#162c25;--muted:#38584b;--faint:#466253;--mint:#206047;--accent:#00634e;--power:#a13b24;--on:#fffaf2;--rule:#a5b8a6;--rim:#2f655341;--glass:#f7faec;--wash:#16a48924;--lens-a:#fffbe7e0;--lens-b:#a5ead247;--shadow:#234d3931;--sunwash:#ffb96856;--rosemist:#f58f7260;--seafoam:#5dceb04f}
 *,*::before,*::after{box-sizing:border-box}html{scroll-padding-top:6rem}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.62 var(--sans)}a{color:inherit;text-decoration:none}button{color:inherit;font:inherit}a:focus-visible,button:focus-visible,[tabindex="-1"]:focus-visible{outline:2px solid var(--accent);outline-offset:5px}h1,h2,p,figure{margin:0}.shell{width:min(calc(100% - clamp(2rem,8vw,8rem)),var(--page));margin-inline:auto}.kicker,.meta{font:680 .69rem/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase}.kicker{color:var(--accent)}.meta{color:var(--faint)}.skip{position:absolute;z-index:9;top:.65rem;left:.75rem;padding:.65rem 1rem;background:var(--paper);transform:translateY(-150%)}.skip:focus{transform:none}.svgicon{width:1.15em;height:1.15em;flex:none;stroke:currentColor;stroke-width:1.6;fill:none}
 header{position:relative;z-index:3;border-bottom:1px solid var(--rule)}.topbar{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;min-height:5.1rem}.brand{display:inline-flex;align-items:center;gap:.67rem;font-weight:760;font-size:1.02rem;letter-spacing:-.035em}.mark{width:2rem;height:2rem;display:grid;place-items:center;background:var(--accent);color:var(--on);border-radius:6px 6px 6px 1px}.mark svg{width:1rem;height:1rem;stroke:currentColor;fill:none;stroke-width:1.7}.nav-list{display:flex;align-items:center;gap:clamp(.8rem,2.3vw,2rem)}.nav-link,.text-link{color:var(--muted);font-size:.9rem;position:relative}.nav-link::after,.text-link::after{content:"";position:absolute;inset:auto 0 -.25rem;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease)}.nav-link:hover,.text-link:hover{color:var(--accent)}.nav-link:hover::after,.text-link:hover::after,.nav-link:focus-visible::after,.text-link:focus-visible::after{transform:scaleX(1)}
 .liquid{position:relative;isolation:isolate;display:inline-flex;justify-content:center;align-items:center;gap:.65rem;min-height:44px;border:1px solid var(--rule);border-radius:11px;background:linear-gradient(130deg,var(--lens-a),transparent 23%,transparent 69%,var(--lens-b)),var(--glass);box-shadow:inset 0 1px 0 var(--rim),inset 0 -2px 5px var(--shadow),0 5px 14px var(--shadow);transition:border-color .25s,box-shadow .3s,transform .3s var(--ease);overflow:hidden}.liquid::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(95px 48px at var(--lx,24%) var(--ly,0%),var(--lens-a),transparent 75%);opacity:.55;transition:opacity .4s}.liquid:hover{border-color:var(--accent)}.liquid:hover::before{opacity:1}.liquid:active,.primary:active{transform:scale(.976)}.theme{width:44px;padding:0;cursor:pointer}.theme .sun{display:none}[data-theme=light] .theme .sun{display:inline-flex}[data-theme=light] .theme .moon{display:none}
@@ -34,6 +34,25 @@ footer{border-top:1px solid var(--rule);padding-block:1.4rem}.foot{display:flex;
 @keyframes patch-pulse{0%{opacity:0;stroke-dashoffset:100}12%,76%{opacity:1}100%{opacity:0;stroke-dashoffset:-900}}@keyframes patch-pulse-alt{0%{opacity:0;stroke-dashoffset:100}12%,76%{opacity:1}100%{opacity:0;stroke-dashoffset:-900}}
 :root[data-effects=off] .optic[data-pulse] .signature-path{animation:none;opacity:.88;stroke-dashoffset:-160}@media(max-width:690px){.pulse{right:4%;bottom:4%;font-size:.61rem;padding-inline:.5rem}}
 @media(max-width:690px){.nav-link{display:inline-flex;align-items:center;min-height:44px}.cta-row{gap:.55rem}.cta-row .primary,.cta-row .secondary{padding-inline:.7rem;font-size:.84rem;gap:.53rem}.optic-caption{background:var(--bg);box-shadow:0 0 0 .25rem var(--bg);border-radius:2px}.optic-caption span{font-size:.57rem}}
+
+/* Daylight: warm paper and optical color, with the dark study untouched. */
+[data-theme=light] .hero::before{background:radial-gradient(ellipse at 72% 50%,var(--seafoam),transparent 54%),radial-gradient(ellipse at 95% 0%,var(--sunwash),transparent 45%),radial-gradient(ellipse at 50% 99%,#f6c48b34,transparent 61%)}
+[data-theme=light] .optic-surface{background:radial-gradient(ellipse at var(--ox,56%) var(--oy,38%),#fff3bd9c,transparent 42%),radial-gradient(ellipse at 18% 82%,var(--seafoam),transparent 63%),radial-gradient(ellipse at 87% 29%,var(--rosemist),transparent 59%),#f1f5e7;box-shadow:inset 0 2px 0 #fffbf1c9,inset 0 -1px 0 #53ab8c52,0 14px 42px #735a2815}
+[data-theme=light] .optic::before{background:radial-gradient(ellipse,#efae613b,transparent 73%)}
+[data-theme=light] .optic-art [fill="#072a26"]{fill:#103c39}
+[data-theme=light] .optic-art [fill="#0e4339"]{fill:#10574c}
+[data-theme=light] .optic-art [fill="#155d4b"]{fill:#1b7563}
+[data-theme=light] .optic-art [fill="#22745c"]{fill:#288e75}
+[data-theme=light] .optic-art [fill="#368e6f"]{fill:#48a88a}
+[data-theme=light] .optic-art [fill="#53a987"]{fill:#68be95}
+[data-theme=light] .optic-art [fill="#76c8a4"]{fill:#a7d1a1}
+[data-theme=light] .optic-art [fill="#a0dcc0"]{fill:#e4d396}
+[data-theme=light] .optic-art [fill="#c9f3d7"]{fill:#f4ba80}
+[data-theme=light] .optic-art [fill="#e2ffe9"]{fill:#ffe3ac}
+[data-theme=light] .optic-number{color:#8d4626}
+[data-theme=light] .signature-path{filter:drop-shadow(0 0 4px #f6b551)}
+[data-theme=light] .work{background:radial-gradient(ellipse at 95% 100%,#f4cf923b,transparent 55%),var(--paper)}
+@media(max-width:690px){[data-theme=light] .hero::before{background:radial-gradient(ellipse at 68% 60%,var(--seafoam),transparent 58%),radial-gradient(ellipse at 88% 9%,var(--sunwash),transparent 49%)}}
 </style>
 </head>
 <body>
@@ -96,7 +115,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.4rem}.foot{display:flex;
  theme.hidden=false;toggle.hidden=false;
  const pulse=optic.querySelector('.pulse');pulse.hidden=false;let pulseTimer=0,pulseID=0;
  pulse.addEventListener('click',()=>{clearTimeout(pulseTimer);pulseID=pulseID%2+1;optic.dataset.pulse=String(pulseID);pulseTimer=setTimeout(()=>optic.removeAttribute('data-pulse'),paused||reduced.matches?650:1320);});
- function updateTheme(){const light=root.dataset.theme==='light';const label=light?'Dark theme':'Light theme';theme.setAttribute('aria-label',label);theme.title=label;shade=light?'#165842':'#c5ffd4';document.querySelector('meta[name="theme-color"]').content=light?'#edf2e8':'#0b1110';}
+ function updateTheme(){const light=root.dataset.theme==='light';const label=light?'Dark theme':'Light theme';theme.setAttribute('aria-label',label);theme.title=label;shade=light?'#165842':'#c5ffd4';document.querySelector('meta[name="theme-color"]').content=light?'#fbf7ee':'#0b1110';}
  theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('pseudopatch-theme',root.dataset.theme);}catch{}updateTheme();});
  function reset(el,keys){keys.forEach(key=>el.style.removeProperty(key));el.removeAttribute('data-tracking');}
  function running(){return !reduced.matches&&!paused&&inView&&!document.hidden;}
