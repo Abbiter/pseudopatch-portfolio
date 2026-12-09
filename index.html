@@ -6,7 +6,7 @@
 <meta property="og:image" content="https://abbiter.github.io/pseudopatch-portfolio/assets/home-reference.webp">
 <link rel="canonical" href="https://abbiter.github.io/pseudopatch-portfolio/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=page-motion-1"><noscript><style>.home{visibility:visible!important;opacity:1!important;position:relative!important}.footer-actions{display:none!important}.portfolio-links a[href="#work"],.portfolio-links a[href="#about"],.site-actions{display:none!important}</style></noscript>
+<link rel="stylesheet" href="style.css?v=build-success-1"><noscript><style>.home{visibility:visible!important;opacity:1!important;position:relative!important}.footer-actions{display:none!important}.portfolio-links a[href="#work"],.portfolio-links a[href="#about"],.site-actions{display:none!important}</style></noscript>
 <header class="portfolio-header"><a class="logo" id="nav-mark" href="#home" aria-label="PseudoPatch home">PseudoPatch</a><nav class="portfolio-links" aria-label="Main navigation"><div class="portfolio-pages"><a class="portfolio-home" href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a></div><a class="github" href="https://github.com/Abbiter">GitHub <span class="portfolio-github-arrow"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></nav><button id="skip" type="button">Skip intro <span aria-hidden="true">→</span></button></header>
 <main id="main"><div class="intro" id="stage">
 <svg class="thread" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 500 H444 C525 500 525 408 595 408 H904 C1004 408 985 220 1108 194 L1220 165" pathLength="1" fill="none" stroke="#3159df" stroke-width="3" stroke-dasharray="1" id="threadPath"/></svg>
@@ -30,7 +30,29 @@
 <article class="glass note" data-tilt><span class="author">Larona</span><p class="tiny">“Give the Add button its own space.”</p><div id="bug" class="bad">× Input is cramped</div><div id="fixed" class="good">✓ Retested on mobile</div></article>
 <div class="pencil" id="tester" aria-hidden="true"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 2l16 12-8 1-3 7z" fill="#62452a" stroke="#fff" stroke-width="1.5"/></svg><b>Larona</b></div>
 </div></section>
-<div class="cascade" id="cascade" aria-hidden="true"><div class="cascade-caption mono">PseudoPatch / Fictional interface studies</div><canvas id="screenshot-wave" aria-hidden="true"></canvas><figure class="cut-card"><img data-src="assets/reel-terrain.webp" alt=""><figcaption><span>Terrain</span><span>01</span></figcaption></figure><figure class="cut-card"><img data-src="assets/reel-operations.webp" alt=""><figcaption><span>Operations</span><span>02</span></figcaption></figure><figure class="cut-card"><img data-src="assets/reel-collection.webp" alt=""><figcaption><span>Collection</span><span>03</span></figcaption></figure><figure class="cut-card"><img data-src="assets/reel-build.webp" alt=""><figcaption><span>Build report</span><span>04</span></figcaption></figure><figure class="cut-card"><img data-src="assets/reel-activity.webp" alt=""><figcaption><span>Activity</span><span>05</span></figcaption></figure></div><section class="home" id="home" aria-labelledby="hero-heading">
+<div id="build-bridge" class="build-bridge" aria-hidden="true">
+<div class="ship-heading"><p>Field Notes / Local production build</p><h2>Make it run<span>.</span></h2></div>
+<div id="bridge-window" class="bridge-window">
+ <div id="build-shell" class="build-shell"><div class="window-bar"><span class="window-lights"><i></i><i></i><i></i></span>Terminal <b>LOCAL</b></div>
+  <div class="shell-body"><p><span class="prompt">❯</span> <span id="build-command"></span><span id="build-caret">▏</span></p>
+   <p data-build-line="13.15">vite v8.2.2 building for production…</p><p data-build-line="13.47">✓ 5 modules transformed</p><p data-build-line="13.65">dist/index.html &nbsp; 3.18 kB</p><p class="shell-ok" data-build-line="13.85">✓ Build complete</p>
+   <p class="serve-line" data-build-line="14.03"><span class="prompt">❯</span> npm run preview</p>
+  </div>
+ </div>
+ <div id="build-browser" class="build-browser"><div class="window-bar"><span class="window-lights"><i></i><i></i><i></i></span><span class="browser-address">Field Notes / local preview</span><b>DEMO DATA</b></div>
+  <div class="browser-stage"><img id="demo-screen"  alt="Field Notes running locally with illustrative data"><div id="build-loader" class="build-loader"><i></i><span>Opening the build…</span></div></div>
+ </div>
+ <i id="window-sheen" class="window-sheen"></i>
+</div></div><div id="build-success-beat" class="build-success-beat" aria-hidden="true">
+<div id="success-center" class="success-center">
+  <svg viewBox="0 0 140 140" class="success-emblem" aria-hidden="true" fill="none">
+    <defs><radialGradient id="success-face"><stop stop-color="#edf8e9"/><stop offset="1" stop-color="#d6ead9"/></radialGradient></defs>
+    <circle class="success-halo" cx="70" cy="70" r="66" stroke="#94b9a5" stroke-width="1.2"/>
+    <circle cx="70" cy="70" r="52" fill="url(#success-face)" stroke="#92bda8" stroke-width="1.35"/>
+    <path id="success-stroke" pathLength="1" d="M47 70 63 86 94 54" stroke="#147454" stroke-width="7.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <p id="success-text">Build succeeded</p>
+</div></div><div class="cascade" id="cascade" aria-hidden="true"><div class="cascade-caption mono">Field Notes / Running demo screens</div><canvas id="screenshot-wave" aria-hidden="true"></canvas><figure class="cut-card"><img alt=""><figcaption><span>Terrain</span><span>01</span></figcaption></figure><figure class="cut-card"><img alt=""><figcaption><span>Operations</span><span>02</span></figcaption></figure><figure class="cut-card"><img alt=""><figcaption><span>Collection</span><span>03</span></figcaption></figure><figure class="cut-card"><img alt=""><figcaption><span>Build report</span><span>04</span></figcaption></figure><figure class="cut-card"><img alt=""><figcaption><span>Activity</span><span>05</span></figcaption></figure></div><section class="home" id="home" aria-labelledby="hero-heading">
 <svg class="reference-art" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="hero-wall" x1="0" x2="1" y1="0" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#f6e6df"/><stop offset=".48" stop-color="#f2e3dc"/><stop offset=".83" stop-color="#ebdcd4"/><stop offset="1" stop-color="#e3d4cc"/></linearGradient>
@@ -99,9 +121,9 @@
  </div>
 </div>
 </section>
-</main><img id="wavesrc-0" data-src="assets/reel-sheet-0.webp" alt="" hidden>
-<img id="wavesrc-1" data-src="assets/reel-sheet-1.webp" alt="" hidden>
-<img id="wavesrc-2" data-src="assets/reel-sheet-2.webp" alt="" hidden>
-<img id="wavesrc-3" data-src="assets/reel-sheet-3.webp" alt="" hidden><div class="logo" id="brand-flight" aria-hidden="true"><span class="word-rail"><span class="word-template">PseudoPatch</span><span class="word-typed" id="word-typed"></span></span></div>
+</main><img id="demo-gallery" alt="" data-src="assets/intro-demo-gallery.webp" hidden><img id="demo-views" alt="" data-src="assets/intro-demo-views.webp" hidden>
+
+
+<div class="logo" id="brand-flight" aria-hidden="true"><span class="word-rail"><span class="word-template">PseudoPatch</span><span class="word-typed" id="word-typed"></span></span></div>
 <footer class="controls intro-controls"><span class="mono" id="status">Opening study 02</span><div><div class="progress" aria-hidden="true"><i></i></div><button type="button" id="play">Pause</button></div></footer><footer class="site-footer"><span class="mono">PseudoPatch / Larona Mothame</span><div class="footer-actions"><button type="button" id="replay">Replay intro</button><button type="button" id="theme">Dark mode</button><button type="button" id="motion">Motion: on</button></div></footer>
-<script src="opening.js?v=page-motion-1"></script></html>
+<script src="opening.js?v=build-success-1"></script></html>

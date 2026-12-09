@@ -554,3 +554,36 @@ body[data-no-motion] .home-energy-rail,body[data-no-motion] .work-laptop-light,b
 
 body[data-route=home][data-theme=dark]:not([data-intro]) .mobile-art-stack{display:block;position:relative}
 body[data-route=home][data-theme=dark]:not([data-intro]) .mobile-energy{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* The final QA beat becomes a local demo build. */
+.build-bridge{position:absolute;inset:0;z-index:3;visibility:hidden;opacity:0;pointer-events:none;display:grid;grid-template-rows:auto 1fr;align-items:center;justify-items:center;padding:clamp(18px,4svh,39px) 15px clamp(24px,5.2svh,54px);background:radial-gradient(ellipse at 53% 61%,#f4e8dc9c,#e9dcc95e)}
+.ship-heading{text-align:center;color:#242023;align-self:end}
+.ship-heading p{margin:0 0 4px;color:#5b5263;font:660 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.18em}
+.ship-heading h2{font:770 clamp(35px,6.1vw,74px)/.99 system-ui,sans-serif;letter-spacing:-.068em;margin:0 0 13px}
+.ship-heading h2 span{color:#b17a2d}
+.bridge-window{position:relative;height:100%;max-height:390px;width:min(80vw,760px);margin:auto;border-radius:14px;isolation:isolate;box-shadow:0 28px 58px #3b303c60;overflow:hidden;transform-origin:50% 54%;border:1px solid #ffffffe3;background:#f2e9e1}
+.build-shell,.build-browser{position:absolute;inset:0;overflow:hidden}
+.build-shell{color:#ece8fe;background:linear-gradient(125deg,#262739fa,#1e1d2aed);font-family:ui-monospace,monospace}
+.window-bar{height:37px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 13px;font:600 11px/1.2 ui-monospace,monospace;letter-spacing:.04em;color:#e5dff8;background:#373348;border-bottom:1px solid #ffffff35}
+.window-bar b{justify-self:end;font-size:9px;color:#aeb6f4;letter-spacing:.13em}
+.window-lights{display:flex;gap:5px}
+.window-lights i{width:6px;height:6px;border-radius:50%;background:#bda3b1}
+.window-lights i:nth-child(2){background:#d1b484}
+.window-lights i:nth-child(3){background:#9dbbb0}
+.shell-body{padding:clamp(11px,3vw,31px) 4.2%;font-size:clamp(10px,1.6vw,20px);line-height:1.75}
+.shell-body p{margin:0 0 3px;color:#dcd9ef}.shell-body p:first-child,.shell-body .serve-line{color:#fffdf8}.shell-body .prompt{color:#a7abff}.shell-body .shell-ok{color:#bde6c9}
+#build-caret{color:#8d9eff}
+.build-browser{background:#f8f9fb}.build-browser .window-bar{background:#f2eae2;color:#2b2530;border-color:#5d435831}.build-browser .window-bar b{color:#595174}
+.browser-stage{position:relative;display:grid;height:calc(100% - 37px);place-items:center}
+.browser-stage img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.build-loader{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:9px;background:#f8f5ef;color:#514753;font:630 11px/1.4 ui-monospace,monospace}
+.build-loader i{display:block;width:100px;height:3px;border-radius:9px;background:linear-gradient(90deg,#3853eb var(--load,0%),#d8d5e8 var(--load,0%))}
+.window-sheen{position:absolute;inset:0;opacity:0;background:linear-gradient(115deg,transparent 20%,#fff 56%,transparent 68%);pointer-events:none}
+.cascade-caption{top:6%;color:#4c4351}
+
+/* Give the successful build a beat of its own before the scatter. */
+.build-success-beat{position:absolute;inset:0;z-index:4;visibility:hidden;opacity:0;pointer-events:none;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 47%,#f8f1e8 0%,#f2e7d9 51%,#eaddcd 100%)}
+.success-center{display:grid;justify-items:center;gap:clamp(10px,1.8svh,19px);margin-top:-8px}
+.success-emblem{display:block;width:clamp(108px,14.2vw,167px);height:auto;filter:drop-shadow(0 10px 15px #486c5321)}
+.success-halo{opacity:.33}
+#success-stroke{stroke-dasharray:1;stroke-dashoffset:1}
+.success-center p{margin:0;font:650 clamp(11px,1.3vw,15px)/1.25 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.18em;color:#2b644f}
