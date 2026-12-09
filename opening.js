@@ -304,7 +304,53 @@ $('motion').onclick=()=>{
  reduced=!reduced;save('pseudopatch-motion',reduced?'off':'on');if(inIntro&&reduced)finish();else sync();
 };
 preference.addEventListener('change',()=>{reduced=preference.matches||read('pseudopatch-motion')==='off';if(inIntro&&reduced)finish();else sync()});
-addEventListener('hashchange',()=>{if(inIntro)finish({focus:true});else displayPage({focus:true})});
+let pageMotion=null;
+let navSerial=0;
+const pageOrder=['home','work','about'];
+function motionSurface(route){
+ return route==='home'?$('home'):route==='about'?$('about').querySelector('.about-pin-stage'):$('work');
+}
+function animatePage(target,push=false){
+ const previous=document.body.dataset.route||'home';
+ if(inIntro){
+  if(push&&location.hash!=='#'+target)history.pushState(null,'','#'+target);
+  finish({focus:true});
+  return;
+ }
+ const serial=++navSerial;
+ if(pageMotion){pageMotion.cancel();pageMotion=null;}
+ if(previous===target){
+  if(push&&location.hash!=='#'+target)history.pushState(null,'','#'+target);
+  if(target==='about')displayPage({focus:true});
+  return;
+ }
+ const current=motionSurface(previous);
+ const next=motionSurface(target);
+ const toward=pageOrder.indexOf(target)>pageOrder.indexOf(previous)?1:-1;
+ function go(animate){
+  if(serial!==navSerial)return;
+  if(push&&location.hash!=='#'+target)history.pushState(null,'','#'+target);
+  displayPage({focus:true});
+  if(animate&&next?.animate){
+   const entering=next.animate([{opacity:.28,transform:'translateX('+toward*8+'px)'},{opacity:1,transform:'none'}],{duration:235,easing:'cubic-bezier(.22,.63,.3,1)'});
+   pageMotion=entering;
+   entering.finished.catch(()=>{}).finally(()=>{if(pageMotion===entering)pageMotion=null});
+  }
+ }
+ if(reduced||document.hidden||!current?.animate){go(false);return;}
+ const leaving=current.animate([{opacity:1},{opacity:.27}],{duration:110,easing:'ease-in',fill:'forwards'});
+ pageMotion=leaving;
+ leaving.finished.then(()=>{go(true);leaving.cancel();}).catch(()=>{});
+}
+document.addEventListener('click',event=>{
+ const a=event.target instanceof Element?event.target.closest('a[href^="#"]'):null;
+ if(!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||a.hasAttribute('target'))return;
+ const target=a.hash.slice(1);
+ if(!pageOrder.includes(target))return;
+ event.preventDefault();
+ animatePage(target,true);
+});
+addEventListener('hashchange',()=>animatePage(routeName()));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&inIntro)finish({focus:true})});
 if(!reduced&&routeName()==='home'&&!read(visited))start();else {
  finish({remember:false});

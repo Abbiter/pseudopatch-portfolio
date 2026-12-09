@@ -520,3 +520,37 @@ body[data-theme=dark] .about-pin-steps button[aria-current=step]{color:#aabaff}
 body[data-no-motion] .about-pin-steps button::after{transition:none}
 
 @media(min-width:751px) and (min-height:541px){.about-pin-visual{position:relative}.about-pin-visual .about-socials{position:absolute;top:100%;left:0}}
+
+/* A traveling highlight, not a moving hero image. */
+.home-energy-rail{fill:none;stroke:#a8d5ff;stroke-width:3.9;stroke-dasharray:62 938;stroke-dashoffset:62;opacity:0}
+.home-energy-rail.energy-tail{stroke-width:3.4;stroke-dasharray:105 895;stroke-dashoffset:105}
+body[data-route=home]:not([data-intro]) .home-energy-rail{animation:pp-home-thread 8.8s ease-in-out infinite}
+body[data-route=home]:not([data-intro]) .home-energy-rail.energy-tail{animation:pp-home-tail 8.8s linear infinite}
+@keyframes pp-home-thread{0%,7%{stroke-dashoffset:62;opacity:0}12%{opacity:.62}31%{opacity:.82}42%{stroke-dashoffset:-1001;opacity:0}100%{stroke-dashoffset:-1001;opacity:0}}
+@keyframes pp-home-tail{0%,37%{stroke-dashoffset:105;opacity:0}41%{opacity:.63}48%,100%{stroke-dashoffset:-1000;opacity:0}}
+.mobile-art-stack{display:contents}
+.mobile-energy{display:none}
+@media(max-width:950px){
+ body[data-reference-home]:not([data-theme=dark]) .mobile-art-stack{display:block;position:relative;width:100%;margin:14px 0 2px}
+ body[data-reference-home]:not([data-theme=dark]) .mobile-art-stack .mobile-art{margin:0}
+ body[data-reference-home]:not([data-theme=dark]) .mobile-energy{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+}
+/* Work: late-night typing, a warm mug and a brief cobalt shimmer. */
+.work-laptop-light,.work-headset-light,.mug-steam{opacity:0}
+body[data-route=work] .work-laptop-light{animation:pp-code-glow 6.2s ease-in-out infinite}
+body[data-route=work] .work-headset-light{animation:pp-code-glow 6.2s ease-in-out .24s infinite}
+@keyframes pp-code-glow{0%,18%,100%{opacity:0}24%{opacity:.30}31%{opacity:.11}37%{opacity:.23}55%,95%{opacity:0}}
+body[data-route=work] .mug-steam{animation:pp-mug-wisp 7.6s ease-in-out infinite}
+body[data-route=work] .wisp-two{animation-delay:.62s}
+@keyframes pp-mug-wisp{0%,11%{opacity:0;transform:translateY(5px) scale(.92)}26%{opacity:.46}48%{opacity:.21}67%,100%{opacity:0;transform:translate(6px,-24px) scale(1.12)}}
+.work-decorative-bar span{position:relative;overflow:hidden}
+.work-decorative-bar span::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 22%,#cdd9ff9c 50%,transparent 78%);transform:translateX(-115%);opacity:0}
+body[data-route=work] .work-decorative-bar span::after{animation:pp-work-sheen 7.8s ease-in-out infinite}
+@keyframes pp-work-sheen{0%,24%{transform:translateX(-115%);opacity:0}32%{opacity:.74}48%,100%{transform:translateX(115%);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ body .home-energy-rail,body .work-laptop-light,body .work-headset-light,body .mug-steam,body .work-decorative-bar span::after{animation:none!important}
+}
+body[data-no-motion] .home-energy-rail,body[data-no-motion] .work-laptop-light,body[data-no-motion] .work-headset-light,body[data-no-motion] .mug-steam,body[data-no-motion] .work-decorative-bar span::after{animation:none!important}
+
+body[data-route=home][data-theme=dark]:not([data-intro]) .mobile-art-stack{display:block;position:relative}
+body[data-route=home][data-theme=dark]:not([data-intro]) .mobile-energy{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

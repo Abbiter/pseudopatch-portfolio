@@ -6,7 +6,7 @@
 <meta property="og:image" content="https://abbiter.github.io/pseudopatch-portfolio/assets/home-reference.webp">
 <link rel="canonical" href="https://abbiter.github.io/pseudopatch-portfolio/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=about-pinned-1"><noscript><style>.home{visibility:visible!important;opacity:1!important;position:relative!important}.footer-actions{display:none!important}.portfolio-links a[href="#work"],.portfolio-links a[href="#about"],.site-actions{display:none!important}</style></noscript>
+<link rel="stylesheet" href="style.css?v=page-motion-1"><noscript><style>.home{visibility:visible!important;opacity:1!important;position:relative!important}.footer-actions{display:none!important}.portfolio-links a[href="#work"],.portfolio-links a[href="#about"],.site-actions{display:none!important}</style></noscript>
 <header class="portfolio-header"><a class="logo" id="nav-mark" href="#home" aria-label="PseudoPatch home">PseudoPatch</a><nav class="portfolio-links" aria-label="Main navigation"><div class="portfolio-pages"><a class="portfolio-home" href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a></div><a class="github" href="https://github.com/Abbiter">GitHub <span class="portfolio-github-arrow"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></nav><button id="skip" type="button">Skip intro <span aria-hidden="true">→</span></button></header>
 <main id="main"><div class="intro" id="stage">
 <svg class="thread" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 500 H444 C525 500 525 408 595 408 H904 C1004 408 985 220 1108 194 L1220 165" pathLength="1" fill="none" stroke="#3159df" stroke-width="3" stroke-dasharray="1" id="threadPath"/></svg>
@@ -40,12 +40,15 @@
 </defs>
 <rect width="1672" height="941" fill="url(#hero-wall)"/>
 <rect y="845" width="1672" height="96" fill="url(#hero-floor)"/>
-<image href="assets/home-reference.webp" width="1672" height="941" mask="url(#reference-clean)"/>
+<image href="assets/home-reference.webp" width="1672" height="941" mask="url(#reference-clean)"/><g class="home-energy" aria-hidden="true" fill="none" stroke-linecap="round">
+ <path class="home-energy-rail" pathLength="1000" d="M0 777 C115 776 293 770 381 770 C450 769 461 741 502 723 C550 697 638 706 755 703 L947 701 C996 701 1028 673 1029 617 L1029 542 C1028 499 1046 479 1094 463 L1187 439"/>
+ <path class="home-energy-rail energy-tail" pathLength="1000" d="M1460 391 L1672 345"/>
+ </g>
 </svg>
 <div class="reference-copy"><p class="reference-kicker">Independent development</p><h1 id="hero-heading" tabindex="-1"><span class="heading-ink">Practical apps.</span> <em>Less manual work.</em></h1>
 <p class="reference-lede">PseudoPatch is the software portfolio<br class="desktop-break"> of Larona Mothame.</p>
 <div class="site-actions"><a class="primary" href="#work">Explore the work</a><a class="home-about" href="#about">Meet the creator</a></div></div>
-<img class="mobile-art" fetchpriority="high" decoding="async" src="assets/architectural-hero.webp" alt="Architectural sculpture in stone, gold and black, threaded with a cobalt-blue line">
+<div class="mobile-art-stack"><img class="mobile-art" fetchpriority="high" decoding="async" src="assets/architectural-hero.webp" alt="Architectural sculpture in stone, gold and black, threaded with a cobalt-blue line"><svg class="mobile-energy" viewBox="0 0 910 717" preserveAspectRatio="none" aria-hidden="true"><path class="home-energy-rail" pathLength="1000" d="M1 603 184 600 C258 593 281 576 283 537 L283 436 C279 394 302 373 341 365 L442 343"/></svg></div>
 <div class="reference-signature"><span>PseudoPatch Portfolio</span><i aria-hidden="true"></i><span>Larona Mothame</span></div>
 </section>
 </div><section id="work" class="page work work-reference-page" hidden aria-labelledby="work-heading">
@@ -62,7 +65,15 @@
 <rect x="533" y="564" width="605" height="124" fill="url(#work-title-wash)"/>
 <rect x="586" y="677" width="500" height="56" fill="url(#work-sub-wash)"/>
 <rect x="656" y="739" width="359" height="38" fill="url(#work-bar-wash)"/>
-<image class="work-mobile-strip" href="assets/work-reference.webp" y="11" width="1672" height="941" clip-path="url(#work-mobile-strips)"/><image href="assets/work-reference.webp" width="1672" height="941" mask="url(#work-clean)"/>
+<image class="work-mobile-strip" href="assets/work-reference.webp" y="11" width="1672" height="941" clip-path="url(#work-mobile-strips)"/><image href="assets/work-reference.webp" width="1672" height="941" mask="url(#work-clean)"/><defs><radialGradient id="work-code-light"><stop offset="0" stop-color="#a9d8ff" stop-opacity=".85"/><stop offset=".31" stop-color="#5b9cff" stop-opacity=".47"/><stop offset="1" stop-color="#3575fa" stop-opacity="0"/></radialGradient></defs>
+<g class="work-mascot-motion" aria-hidden="true">
+ <ellipse class="work-laptop-light" cx="706" cy="454" rx="49" ry="38" fill="url(#work-code-light)"/>
+ <ellipse class="work-headset-light" cx="924" cy="384" rx="31" ry="35" fill="url(#work-code-light)"/>
+ <g transform="translate(984 464)" fill="none" stroke="#fff7ec" stroke-linecap="round">
+  <path class="mug-steam wisp-one" d="M-4 -1 C-14 -15 11 -23 2 -37 C-7 -47 9 -59 6 -67" stroke-width="4.5"/>
+  <path class="mug-steam wisp-two" d="M8 1 C6 -14 20 -21 13 -35 C4 -47 20 -52 18 -57" stroke-width="3.1"/>
+ </g>
+</g>
 </svg>
 <div class="work-mobile-glass" aria-hidden="true"></div>
 <div class="work-reference-copy"><h1 id="work-heading" tabindex="-1" aria-label="Coming soon.">Coming soon<span class="work-period">.</span></h1>
@@ -93,4 +104,4 @@
 <img id="wavesrc-2" data-src="assets/reel-sheet-2.webp" alt="" hidden>
 <img id="wavesrc-3" data-src="assets/reel-sheet-3.webp" alt="" hidden><div class="logo" id="brand-flight" aria-hidden="true"><span class="word-rail"><span class="word-template">PseudoPatch</span><span class="word-typed" id="word-typed"></span></span></div>
 <footer class="controls intro-controls"><span class="mono" id="status">Opening study 02</span><div><div class="progress" aria-hidden="true"><i></i></div><button type="button" id="play">Pause</button></div></footer><footer class="site-footer"><span class="mono">PseudoPatch / Larona Mothame</span><div class="footer-actions"><button type="button" id="replay">Replay intro</button><button type="button" id="theme">Dark mode</button><button type="button" id="motion">Motion: on</button></div></footer>
-<script src="opening.js?v=about-pinned-1"></script></html>
+<script src="opening.js?v=page-motion-1"></script></html>
