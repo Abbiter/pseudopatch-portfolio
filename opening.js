@@ -1,10 +1,7 @@
 
 const $=id=>document.getElementById(id), clamp=v=>Math.min(1,Math.max(0,v)), ease=v=>{v=clamp(v);return v*v*(3-2*v)}, lerp=(a,b,t)=>a+(b-a)*t;
 const preference=matchMedia('(prefers-reduced-motion: reduce)');
-function read(key){try{return localStorage.getItem(key)}catch{return null}}
-function save(key,value){try{localStorage.setItem(key,value)}catch{}}
 let reduced=preference.matches, inIntro=false;
-const visited='pseudopatch-intro-v2-seen';
 let assetsReady;
 function preloadReel(){
  if(assetsReady)return assetsReady;
@@ -326,10 +323,9 @@ function displayPage({focus=false}={}){
  document.querySelectorAll('.portfolio-links a[href^="#"]').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(focus){ $(({home:'hero-heading',work:'work-heading',about:'about-heading'})[id]).focus({preventScroll:true});window.scrollTo(0,0); }
 }
-function finish({focus=false,remember=true}={}){
+function finish({focus=false}={}){
  inIntro=false;playing=false;
  document.body.removeAttribute('data-intro');
- if(remember)save(visited,'1');
  displayPage({focus:false});
  if(!$('stage').hidden)measure();
  render(end);sync();
@@ -406,10 +402,9 @@ document.addEventListener('click',event=>{
 });
 addEventListener('hashchange',()=>animatePage(routeName()));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&inIntro)finish({focus:true})});
-if(!reduced&&routeName()==='home'&&!read(visited))start();else {
- finish({remember:false});
- if(routeName()!=='home')addEventListener('load',()=>requestAnimationFrame(()=>{
-  window.scrollTo(0,0);queueAboutReveal();
- }),{once:true});
-}
+// The film starts only from a Play intro button.
+finish();
+if(routeName()!=='home')addEventListener('load',()=>requestAnimationFrame(()=>{
+ window.scrollTo(0,0);queueAboutReveal();
+}),{once:true});
 requestAnimationFrame(loop);
