@@ -204,6 +204,24 @@ document.querySelectorAll('[data-tilt]').forEach(card=>{
 const aboutStory=$('about');
 const aboutReveals=[...aboutStory.querySelectorAll('[data-about-reveal]')];
 let aboutFrame=0;
+
+const socialToggle=$('about-contact-toggle'), socials=$('about-socials');
+function setSocials(open,bringIntoView=false){
+ socialToggle.setAttribute('aria-expanded',String(open));
+ socials.setAttribute('aria-hidden',String(!open));
+ socials.classList.toggle('is-open',open);
+ aboutStory.toggleAttribute('data-social-open',open);
+ if(open&&bringIntoView)requestAnimationFrame(()=>{
+   const r=socials.getBoundingClientRect();
+   if(r.bottom>window.innerHeight-12){
+     window.scrollBy({top:r.bottom-window.innerHeight+18,behavior:reduced?'instant':'smooth'});
+   }
+ });
+ queueAboutReveal();
+}
+socialToggle.onclick=()=>setSocials(socialToggle.getAttribute('aria-expanded')!=='true',true);
+socialToggle.addEventListener('keydown',e=>{if(e.key==='Escape'&&socialToggle.getAttribute('aria-expanded')==='true'){e.stopPropagation();setSocials(false)}});
+
 function queueAboutReveal(){
  if(aboutFrame)return;
  aboutFrame=requestAnimationFrame(updateAboutReveal);
@@ -224,6 +242,7 @@ addEventListener('scroll',()=>{if(routeName()==='about')queueAboutReveal()},{pas
 addEventListener('resize',queueAboutReveal,{passive:true});
 
 function sync(){
+ document.body.toggleAttribute('data-no-motion',reduced);
  queueAboutReveal();
  $('play').textContent=playing?'Pause':'Play';
  $('home').inert=inIntro;
@@ -244,7 +263,7 @@ function displayPage({focus=false}={}){
  $('stage').hidden=id!=='home';
  $('work').hidden=id!=='work';
  $('about').hidden=id!=='about';
- document.querySelectorAll('.site-links a[href^="#"]').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('.portfolio-links a[href^="#"]').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(focus){ $(({home:'hero-heading',work:'work-heading',about:'about-heading'})[id]).focus({preventScroll:true});window.scrollTo(0,0); }
 }
 function finish({focus=false,remember=true}={}){
