@@ -3,9 +3,8 @@ const $=id=>document.getElementById(id), clamp=v=>Math.min(1,Math.max(0,v)), eas
 const preference=matchMedia('(prefers-reduced-motion: reduce)');
 function read(key){try{return localStorage.getItem(key)}catch{return null}}
 function save(key,value){try{localStorage.setItem(key,value)}catch{}}
-let reduced=preference.matches || read('pseudopatch-motion')==='off', inIntro=false;
+let reduced=preference.matches, inIntro=false;
 const visited='pseudopatch-intro-v2-seen';
-let mode=read('pseudopatch-redesign-theme')==='dark'?'dark':'light';
 let assetsReady;
 function preloadReel(){
  if(assetsReady)return assetsReady;
@@ -309,10 +308,7 @@ function sync(){
  queueAboutReveal();
  $('play').textContent=playing?'Pause':'Play';
  $('home').inert=inIntro;
- $('theme').textContent=mode==='dark'?'Light mode':'Dark mode';
- $('motion').textContent=reduced?'Motion: off':'Motion: on';
  $('replay').hidden=reduced;
- document.body.dataset.theme=mode;
 }
 function routeName(){
  const k=location.hash.slice(1);
@@ -354,12 +350,7 @@ function loop(ts){
 $('skip').onclick=()=>finish({focus:true});
 $('play').onclick=()=>{playing=!playing;sync()};
 $('replay').onclick=()=>{start();$('skip').focus()};
-$('theme').onclick=()=>{mode=mode==='dark'?'light':'dark';save('pseudopatch-redesign-theme',mode);sync()};
-$('motion').onclick=()=>{
- if(preference.matches&&reduced){$('motion').textContent='Motion: off (device setting)';return}
- reduced=!reduced;save('pseudopatch-motion',reduced?'off':'on');if(inIntro&&reduced)finish();else sync();
-};
-preference.addEventListener('change',()=>{reduced=preference.matches||read('pseudopatch-motion')==='off';if(inIntro&&reduced)finish();else sync()});
+preference.addEventListener('change',()=>{reduced=preference.matches;if(inIntro&&reduced)finish();else sync()});
 let pageMotion=null;
 let navSerial=0;
 const pageOrder=['home','work','about'];
@@ -388,7 +379,8 @@ function animatePage(target,push=false){
   if(push&&location.hash!=='#'+target)history.pushState(null,'','#'+target);
   displayPage({focus:true});
   if(animate&&next?.animate){
-   const entering=next.animate([{opacity:.28,transform:'translateX('+toward*8+'px)'},{opacity:1,transform:'none'}],{duration:235,easing:'cubic-bezier(.22,.63,.3,1)'});
+   const frames=matchMedia('(max-width:650px)').matches?[{opacity:.28},{opacity:1}]:[{opacity:.28,transform:'translateX('+toward*8+'px)'},{opacity:1,transform:'none'}];
+   const entering=next.animate(frames,{duration:235,easing:'cubic-bezier(.22,.63,.3,1)'});
    pageMotion=entering;
    entering.finished.catch(()=>{}).finally(()=>{if(pageMotion===entering)pageMotion=null});
   }
