@@ -309,6 +309,7 @@ function sync(){
  $('play').textContent=playing?'Pause':'Play';
  $('home').inert=inIntro;
  $('replay').hidden=reduced;
+ $('phone-replay').hidden=reduced;
 }
 function routeName(){
  const k=location.hash.slice(1);
@@ -349,7 +350,12 @@ function loop(ts){
 }
 $('skip').onclick=()=>finish({focus:true});
 $('play').onclick=()=>{playing=!playing;sync()};
-$('replay').onclick=()=>{start();$('skip').focus()};
+function replayIntro(){
+ if(reduced)return;
+ window.scrollTo({top:0,behavior:'instant'});
+ start();$('skip').focus({preventScroll:true});
+}
+$('replay').onclick=$('phone-replay').onclick=replayIntro;
 preference.addEventListener('change',()=>{reduced=preference.matches;if(inIntro&&reduced)finish();else sync()});
 let pageMotion=null;
 let navSerial=0;

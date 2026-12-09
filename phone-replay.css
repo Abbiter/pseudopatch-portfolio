@@ -1,0 +1,19 @@
+/* Keep the desktop GitHub anchor in its existing header position. */
+.portfolio-actions{display:contents}
+#phone-replay{display:none}
+@media(max-width:650px){
+ body:not([data-intro]) .portfolio-actions{display:flex;align-items:center;gap:8px;flex:none}
+ body:not([data-intro]) #phone-replay:not([hidden]){
+  display:grid;place-items:center;width:44px;height:44px;padding:0;
+  border:1px solid #aaaec6;border-radius:50%;color:#2346c7;
+  background:linear-gradient(155deg,#fff,#eef1fa);
+  box-shadow:inset 0 1px 0 #fff,0 2px 6px #343d6014;
+  -webkit-tap-highlight-color:transparent;
+ }
+ #phone-replay:focus-visible{outline:2px solid #2346c7;outline-offset:3px}
+ body:not([data-intro]) #phone-replay:not([hidden]):active{background:#e1e8ff}
+ body:not([data-intro]) .site-footer .footer-actions{display:none}
+ body:not([data-intro])[data-route=home] .site-footer,
+ body:not([data-intro])[data-route=work] .site-footer{min-height:0;padding-top:0}
+ .work.work-reference-page{min-height:calc(100svh - var(--portfolio-nav-height) - var(--phone-dock-room) - env(safe-area-inset-top));}
+}
