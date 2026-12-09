@@ -202,42 +202,49 @@ document.querySelectorAll('[data-tilt]').forEach(card=>{
 });
 
 const aboutStory=$('about');
-const aboutReveals=[...aboutStory.querySelectorAll('[data-about-reveal]')];
-let aboutFrame=0;
-
-const socialToggle=$('about-contact-toggle'), socials=$('about-socials');
-function setSocials(open,bringIntoView=false){
+const aboutTrack=aboutStory.querySelector('.about-pin-track');
+const aboutStage=aboutStory.querySelector('.about-pin-stage');
+const aboutPanes=[...aboutStory.querySelectorAll('[data-about-pane]')];
+const aboutSteps=[...aboutStory.querySelectorAll('[data-about-step]')];
+const socialToggle=$('about-contact-toggle'),socials=$('about-socials');
+let aboutFrame=0,currentAbout=0;
+function setSocials(open){
  socialToggle.setAttribute('aria-expanded',String(open));
  socials.setAttribute('aria-hidden',String(!open));
  socials.classList.toggle('is-open',open);
- aboutStory.toggleAttribute('data-social-open',open);
- if(open&&bringIntoView)requestAnimationFrame(()=>{
-   const r=socials.getBoundingClientRect();
-   if(r.bottom>window.innerHeight-12){
-     window.scrollBy({top:r.bottom-window.innerHeight+18,behavior:reduced?'instant':'smooth'});
-   }
- });
- queueAboutReveal();
 }
-socialToggle.onclick=()=>setSocials(socialToggle.getAttribute('aria-expanded')!=='true',true);
+socialToggle.onclick=()=>setSocials(socialToggle.getAttribute('aria-expanded')!=='true');
 socialToggle.addEventListener('keydown',e=>{if(e.key==='Escape'&&socialToggle.getAttribute('aria-expanded')==='true'){e.stopPropagation();setSocials(false)}});
-
 function queueAboutReveal(){
- if(aboutFrame)return;
- aboutFrame=requestAnimationFrame(updateAboutReveal);
+ if(!aboutFrame)aboutFrame=requestAnimationFrame(updateAboutReveal);
+}
+function aboutGeometry(){
+ const start=aboutTrack.getBoundingClientRect().top+window.scrollY;
+ return {start,span:Math.max(1,aboutTrack.offsetHeight-aboutStage.offsetHeight)};
 }
 function updateAboutReveal(){
  aboutFrame=0;if(routeName()!=='about'||aboutStory.hidden)return;
- const h=window.innerHeight;
- const mobile=window.innerWidth<=860;
- aboutStory.style.setProperty('--about-atmosphere',reduced?'1':String(1-.88*ease(window.scrollY/(h*.32))));
- for(const el of aboutReveals){
-  const top=el.getBoundingClientRect().top;
-  const fade=reduced?1:ease((h*.91-top)/(h*(mobile?.24:.28)));
-  el.style.setProperty('--about-in',fade.toFixed(3));
-  el.style.setProperty('--about-rise',reduced?'0px':((1-fade)*16).toFixed(1)+'px');
+ const {start,span}=aboutGeometry(),n=aboutPanes.length-1;
+ const progress=clamp((window.scrollY-start)/span)*n,current=Math.round(progress);
+ if(current!==currentAbout){
+  if(aboutPanes[currentAbout].contains(document.activeElement))aboutSteps[current].focus({preventScroll:true});
+  currentAbout=current;
+ }
+ for(const [i,pane] of aboutPanes.entries()){
+  const active=i===current,delta=i-progress;
+  const alpha=reduced?(active?1:0):1-ease((Math.abs(delta)-.23)/.285);
+  pane.style.setProperty('--pane-alpha',alpha.toFixed(3));
+  pane.style.setProperty('--pane-nudge',reduced?'0px':(Math.max(-.5,Math.min(.5,delta))*19).toFixed(1)+'px');
+  pane.classList.toggle('is-current',active);
+  if(pane.inert===active)pane.inert=!active;
+  if(active)pane.removeAttribute('aria-hidden');else pane.setAttribute('aria-hidden','true');
+  if(active)aboutSteps[i].setAttribute('aria-current','step');else aboutSteps[i].removeAttribute('aria-current');
  }
 }
+aboutSteps.forEach((button,i)=>button.addEventListener('click',()=>{
+ const {start,span}=aboutGeometry();
+ window.scrollTo({top:start+span*i/(aboutSteps.length-1),behavior:reduced?'instant':'smooth'});
+}));
 addEventListener('scroll',()=>{if(routeName()==='about')queueAboutReveal()},{passive:true});
 addEventListener('resize',queueAboutReveal,{passive:true});
 

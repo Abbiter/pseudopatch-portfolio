@@ -389,7 +389,6 @@ body[data-theme=dark] .about-social{color:#e8e2ff;background:#44372ce6;border-co
 @media(max-width:860px){
  .about-socials{width:min(54vw,218px,28svh);margin-top:9px}
  .about-social{height:37px}
- .about-expanded:not([data-social-open]) .about-socials{height:0;margin-top:0;overflow:hidden}
  .about-expanded[data-social-open] .about-story{grid-template-rows:auto calc(min(64vw,264px,34svh) + 65px) auto}
 }
 @media(prefers-reduced-motion:reduce){
@@ -406,3 +405,118 @@ body[data-no-motion] .portfolio-pages a::after,body[data-no-motion] .about-socia
 @media(min-width:351px) and (max-width:420px){.portfolio-links a{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.about-contact-toggle .contact-arrow{transition:none}}
 body[data-no-motion] .about-contact-toggle .contact-arrow{transition:none}
+
+/* ABOUT / one centered glass stage, four scroll-driven chapters. */
+body[data-route=about] .portfolio-header{position:fixed;inset:0 0 auto}
+body[data-route=about] .site-footer{position:fixed;inset:auto 0 0;z-index:8;margin:0;background:transparent;border:0;padding-block:6px;min-height:0}
+.about-pinned{
+ --pin-h:100vh;
+ --pin-step:clamp(220px,58vh,600px);
+ --pin-margin:clamp(63px,calc(var(--portfolio-nav-height) + 9px),105px);
+ position:relative;min-height:var(--pin-h);font-family:system-ui,sans-serif;color:#18191e;
+ background:linear-gradient(120deg,#f4e9e0,#e9dacb);
+}
+@supports(height:100svh){.about-pinned{--pin-h:100svh;--pin-step:clamp(220px,58svh,600px)}}
+.about-pin-track{height:calc(var(--pin-h) + 3 * var(--pin-step))}
+.about-pin-stage{height:var(--pin-h);position:sticky;top:0;isolation:isolate;display:grid;place-items:center;overflow:clip}
+.about-pin-stage::before{content:"";position:absolute;inset:-22px;z-index:-2;background:url("assets/about-stone.webp") no-repeat right -9vw center / min(78vw,1490px) auto;opacity:.68;filter:blur(12px);pointer-events:none}
+.about-pin-stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(114deg,#fff7ed3d 9%,#eee0d36e 52%,#f4e9e128);pointer-events:none}
+.about-pin-glass{width:min(90.6%,1590px);height:min(800px,calc(var(--pin-h) - 2 * var(--pin-margin)));display:grid;grid-template-columns:1.18fr .82fr;gap:clamp(25px,4vw,76px);align-items:center;padding:clamp(18px,3.5svh,48px) clamp(23px,4.35vw,81px);border:1px solid #fffc;border-radius:clamp(23px,2.15vw,40px);background:linear-gradient(137deg,#fff6ed78 12%,#f5eade79 52%,#f5e8dd63);box-shadow:inset 0 0 0 1px #fff3,0 19px 64px #58493620;backdrop-filter:blur(15px) saturate(106%);position:relative}
+.about-pin-info{min-width:0;display:grid;align-self:stretch;grid-template-rows:minmax(0,1fr) auto}
+.about-pin-scenes{position:relative;min-height:0}
+.about-pin-pane{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;min-width:0;opacity:var(--pane-alpha,0);transform:translateY(var(--pane-nudge,0));pointer-events:none}
+.about-pin-pane.is-current{opacity:var(--pane-alpha,1);pointer-events:auto}
+.about-pin-pane .about-eyebrow{font:640 clamp(11px,1.13vw,19px)/1.2 ui-monospace,monospace;letter-spacing:.245em}
+.about-pinned #about-heading{transform:none;margin:clamp(11px,2.3svh,31px) 0 clamp(11px,2.65svh,32px);font-size:clamp(47px,min(6.3vw,11.2svh),106px);letter-spacing:-.062em;line-height:.94}
+.about-pin-bio .about-lede{font-size:clamp(15px,min(1.57vw,3.16svh),27px);margin:0 0 clamp(10px,3.3svh,49px);line-height:1.36;max-width:36ch;letter-spacing:-.012em}
+.about-pin-bio .about-desktop-break{display:none}
+.about-pin-bio .about-disciplines{margin:0 0 clamp(12px,3.2svh,46px)}
+.about-pin-bio .about-disciplines li{width:clamp(84px,9vw,160px);font-size:clamp(11px,1.10vw,17px);gap:clamp(3px,.75svh,8px)}
+.about-pin-bio .about-disciplines svg{width:clamp(23px,2.14vw,38px);height:clamp(23px,2.14vw,38px)}
+.about-pin-bio .about-ctas{gap:clamp(10px,2vw,37px)}
+.about-pin-bio .about-ctas a,.about-pin-bio .about-ctas button{min-height:44px;font-size:clamp(13px,1.19vw,18px)}
+.about-pin-bio .about-ctas .about-primary{min-width:0;padding-inline:clamp(14px,1.5vw,26px)}
+.about-pin-skills h2{font-size:clamp(46px,6.3vw,106px);font-weight:790;line-height:.96;letter-spacing:-.065em;margin:clamp(11px,2.2svh,28px) 0 clamp(8px,1.52svh,19px)}
+.about-pin-subtitle{max-width:34ch;margin:0;color:#4a403b;font-size:clamp(15px,1.44vw,24px);line-height:1.32}
+.about-pin-details{width:min(100%,585px);margin-top:clamp(12px,3.7svh,47px);padding:clamp(14px,2vw,30px);border-radius:17px;background:linear-gradient(145deg,#fff9ed9c,#f3e6d778);border:1px solid #fff9;box-shadow:0 5px 26px #5c483315}
+.about-pin-details h3{font-size:clamp(15px,1.53vw,25px);margin:0 0 11px;line-height:1.16;letter-spacing:-.025em}
+.about-pin-details .about-tags{gap:6px}
+.about-pin-details .about-tags li{font-size:clamp(12px,1.15vw,17px);padding:6px 9px}
+.about-pin-details .skill-stacks div{padding:7px 0}
+.about-pin-details .skill-stacks div:first-child{padding-top:0}
+.about-pin-details .skill-stacks div:last-child{padding-bottom:0}
+.about-pin-details .skill-stacks dt{font-size:clamp(13px,1.31vw,20px)}
+.about-pin-details .skill-stacks dd{font-size:clamp(12px,1.14vw,17px);margin-top:2px}
+.about-pin-visual{align-self:center;justify-self:center;width:min(100%,430px,43svh);min-width:0}
+.about-pin-visual .about-portrait{position:relative;top:auto;width:100%;margin:0;aspect-ratio:392/473;box-shadow:0 10px 28px #51413525}
+.about-pin-visual .about-portrait img{width:100%;height:100%;object-fit:cover}
+.about-pin-visual .about-socials{width:100%;height:clamp(35px,4vw,55px);margin:clamp(7px,1.15svh,13px) 0 0;overflow:visible}
+.about-pin-steps{grid-row:2;display:flex;align-items:center;gap:clamp(9px,1.4vw,23px);margin-top:clamp(6px,1.3svh,16px);border-top:1px solid #8d756747;padding-top:clamp(4px,1svh,11px)}
+.about-pin-steps button{position:relative;border:0;background:none;border-radius:0;color:#54483f;font:640 clamp(11px,1.05vw,16px)/1.1 system-ui,sans-serif;min-height:35px;padding:0 1px;letter-spacing:.01em}
+.about-pin-steps button::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;border-radius:3px;background:var(--portfolio-cobalt);transform:scaleX(0);transform-origin:left center;transition:transform .22s ease}
+.about-pin-steps button[aria-current=step]{color:#1d38b2}
+.about-pin-steps button:is([aria-current=step],:focus-visible,:hover)::after{transform:scaleX(1)}
+body[data-theme=dark] .about-pinned{color:#f7ece0;background:#211b1a}
+body[data-theme=dark] .about-pin-stage::before{opacity:.27}
+body[data-theme=dark] .about-pin-stage::after{background:#1c16166b}
+body[data-theme=dark] .about-pin-glass{border-color:#ad938b6f;background:#362a25c9}
+body[data-theme=dark] .about-pin-details{border-color:#ad9a8f75;background:#41332db5}
+body[data-theme=dark] .about-pin-subtitle,body[data-theme=dark] .about-pin-steps button{color:#dcc8bd}
+body[data-theme=dark] .about-pin-steps button[aria-current=step]{color:#aabaff}
+@media(max-width:750px) and (min-height:541px){
+ .about-pin-glass{--pin-margin:clamp(52px,9.1svh,70px);width:calc(100% - 28px);height:calc(var(--pin-h) - 2 * var(--pin-margin));grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:clamp(4px,1svh,11px);padding:clamp(10px,2.1svh,20px);border-radius:21px}
+ .about-pin-info{grid-row:2}
+ .about-pin-visual{grid-row:1;width:min(34vw,19svh,154px)}
+ .about-pin-visual .about-portrait{border-radius:12px}
+ .about-pin-visual .about-socials{height:25px;gap:4px;margin-top:5px}
+ .about-pin-visual .about-social{height:25px;border-radius:6px}
+ .about-pin-visual .about-social svg{width:13px;height:13px}
+ .about-pin-pane .about-eyebrow{font-size:10px}
+ .about-pinned #about-heading{font-size:clamp(33px,min(10.8vw,7.2svh),65px);margin:8px 0 9px}
+ .about-pin-bio .about-lede{font-size:clamp(13px,min(4vw,2.55svh),17px);margin-bottom:9px;line-height:1.34}
+ .about-pin-bio .about-disciplines{margin-bottom:7px}
+ .about-pin-bio .about-disciplines li{width:clamp(69px,21.5vw,117px);font-size:10px;gap:3px}
+ .about-pin-bio .about-disciplines svg{width:17px;height:17px}
+ .about-pin-bio .about-ctas{gap:11px}
+ .about-pin-bio .about-ctas a,.about-pin-bio .about-ctas button{font-size:12px;min-height:38px}
+ .about-pin-bio .contact-arrow{width:19px}
+ .about-pin-skills h2{font-size:clamp(37px,11vw,61px);margin:9px 0 6px}
+ .about-pin-subtitle{font-size:14px}
+ .about-pin-details{padding:12px;margin-top:11px;border-radius:13px}
+ .about-pin-details h3{font-size:15px;margin-bottom:8px}
+ .about-pin-details .about-tags li{padding:5px 7px;font-size:12px}
+ .about-pin-steps{justify-content:space-between;gap:3px;padding:3px 1px 0;margin-top:5px}
+ .about-pin-steps button{min-height:31px}
+ .about-pin-stage::before{background-size:110svh auto;background-position:right -34vw center;opacity:.62}
+}
+@media(max-height:540px){
+ .about-pin-glass{--pin-margin:50px;padding:clamp(8px,2.2svh,16px);grid-template-columns:1.45fr .55fr;gap:12px;border-radius:17px}
+ .about-pinned #about-heading{font-size:clamp(28px,10svh,52px);margin:5px 0 6px}
+ .about-pin-bio .about-lede{font-size:clamp(11px,3.14svh,15px);margin-bottom:7px}
+ .about-pin-bio .about-disciplines{display:none}
+ .about-pin-bio .about-ctas a,.about-pin-bio .about-ctas button{font-size:11px;min-height:33px}
+ .about-pin-bio .contact-arrow{width:16px}
+ .about-pin-pane .about-eyebrow{font-size:9px}
+ .about-pin-skills h2{font-size:clamp(28px,9svh,51px);margin:5px 0}
+ .about-pin-subtitle{font-size:12px}
+ .about-pin-details{margin-top:7px;padding:7px;border-radius:9px}
+ .about-pin-details h3{font-size:13px;margin-bottom:5px}
+ .about-pin-details .about-tags{gap:3px}
+ .about-pin-details .about-tags li{font-size:11px;padding:4px 6px}
+ .about-pin-details .skill-stacks div{padding:3px 0}
+ .about-pin-details .skill-stacks dt,.about-pin-details .skill-stacks dd{font-size:11px}
+ .about-pin-steps{margin-top:2px;gap:8px;padding-top:1px}
+ .about-pin-steps button{min-height:27px;font-size:10px}
+ .about-pin-visual{width:min(100%,42svh)}
+ .about-pin-visual .about-socials{gap:3px;height:26px;margin-top:5px}
+ .about-pin-visual .about-social{height:26px;border-radius:6px}
+ .about-pin-visual .about-social svg{width:14px;height:14px}
+}
+@media(max-width:680px), (max-height:540px){
+ body[data-route=about] .site-footer>.mono{display:none}
+ body[data-route=about] .site-footer{justify-content:center;padding:3px 5px}
+ body[data-route=about] .site-footer button{min-height:32px;padding:5px 10px;font-size:11px}
+}
+body[data-no-motion] .about-pin-steps button::after{transition:none}
+
+@media(min-width:751px) and (min-height:541px){.about-pin-visual{position:relative}.about-pin-visual .about-socials{position:absolute;top:100%;left:0}}
