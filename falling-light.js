@@ -23,6 +23,7 @@
  const golds=['rear-gold-glint','rear-gold-glint-compact'].map(id=>document.getElementById(id));
  const work=document.getElementById('cat-warm-to-shadow');
  const workPhone=document.getElementById('cat-warm-to-shadow-phone');
+ const workRimLamp=document.getElementById('work-original-warm-rim');
  const themeKey='pseudopatch-light-v1';
  const themeColors=[...document.querySelectorAll('meta[name="theme-color"]')];
  const dayColors=['#f7f6f2','#f3e8df'];
@@ -90,6 +91,7 @@
   stone.setAttribute('y1',(13+82*p).toFixed(2)+'%');
   stone.setAttribute('y2',(92-80*p).toFixed(2)+'%');
   for(const shade of [work,workPhone]){shade.setAttribute('y1',p.toFixed(3));shade.setAttribute('y2',(1-p).toFixed(3));}
+  if(workRimLamp)workRimLamp.setAttribute('cy',(132+690*p).toFixed(2));
   const night=p>.66;
   if(root.hasAttribute('data-lamp-night')!==night){
    root.toggleAttribute('data-lamp-night',night);

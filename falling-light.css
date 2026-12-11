@@ -363,3 +363,13 @@ html[data-lamp-saved]{
  }
 }
 .compact-ground .compact-floor-grade{display:block;opacity:var(--wall-shadow,0)}
+
+/* The full artwork already contains its glass. Retain the standalone pane only on phones. */
+.work-original-rim .work-glass-edge{stroke:#fff0dd;opacity:.24}
+html[data-lamp-night] .work-original-rim .work-glass-edge{stroke:#a3b8dc;opacity:.52}
+.work-original-rim .work-glass-edge-warm{opacity:calc((1 - var(--laptop-blue,0))*.70)}
+.work-original-rim .work-glass-edge-cool{opacity:var(--laptop-blue,0)}
+@media(min-width:651px){
+ body:not([data-intro]) .work-reference-page .work-mobile-glass{display:none}
+ .work-reference-art .work-mobile-strip{display:none}
+}
