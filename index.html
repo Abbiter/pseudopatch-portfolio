@@ -17,13 +17,13 @@ html[data-site-loading] #nav-mark{opacity:0}
 .preloader-paper{
  position:absolute;z-index:-1;inset:0;
  background:radial-gradient(ellipse at 50% 42%,#fcf4ec 0%,#f3e8df 72%);
- transition:opacity .52s cubic-bezier(.38,0,.19,1);
+ transition:opacity .62s cubic-bezier(.38,0,.19,1);
 }
 .preloader-study{
  position:absolute;width:min(90vw,550px);height:auto;overflow:visible;pointer-events:none;
- transform:translateY(-32px);transition:opacity .4s ease;
+ transform:translateY(-32px);transition:opacity .58s ease;
 }
-.study-guides{stroke:#6f89dc;stroke-width:1;opacity:0}
+.study-guides{stroke:#6f89dc;stroke-width:1;opacity:.12}
 html[data-site-loading]:not([data-site-loading="armed"]) .study-guides{
  animation:pp-study-guides .48s ease both;
 }
@@ -35,7 +35,7 @@ html[data-site-loading]:not([data-site-loading="armed"]) .study-guides{
 .study-glyph{stroke-width:1.6}
 .study-thread{stroke:#204bda;stroke-width:2.65}
 html[data-site-loading]:not([data-site-loading="armed"]) .preloader-trace{
- animation:pp-trace var(--draw-time) cubic-bezier(.25,.50,.22,1) var(--draw-delay) both;
+ animation:pp-trace var(--draw-time) cubic-bezier(.38,.16,.38,.9) var(--draw-delay) both;
 }
 .preloader-mark{
  display:inline-block;white-space:nowrap;transform-origin:0 50%;
@@ -48,12 +48,12 @@ html[data-site-loading]:not([data-site-loading="armed"]) .preloader-trace{
  vertical-align:-.035em;background:#204bda;transform-origin:left;
 }
 html[data-site-loading]:not([data-site-loading="armed"]) .preloader-mark span{
- animation:pp-seat-word .42s cubic-bezier(.2,.65,.3,1) .93s both;
+ animation:pp-seat-word .52s cubic-bezier(.2,.65,.3,1) 1.19s both;
 }
 html[data-site-loading]:not([data-site-loading="armed"]) .preloader-mark i{
- animation:pp-seat-dash .3s cubic-bezier(.22,.66,.3,1) 1.11s both;
+ animation:pp-seat-dash .39s cubic-bezier(.22,.66,.3,1) 1.32s both;
 }
-@keyframes pp-study-guides{from{opacity:0}to{opacity:.2}}
+@keyframes pp-study-guides{from{opacity:.12}to{opacity:.2}}
 html[data-site-loading="docking"] #site-preloader{pointer-events:none}
 html[data-site-loading="docking"] .preloader-paper,
 html[data-site-loading="docking"] .preloader-study{opacity:0}
@@ -75,9 +75,9 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
  if (motion.matches || !Element.prototype.animate ||
      performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
  const root = document.documentElement;
- const dwell = 1580, latestDock = 2250, flightTime = 520;
- let minimum, slow, guard, flight, finished = false, docking = false;
- let ready = document.readyState === 'complete', held = false;
+ const dwell = 2220, flightTime = 620, visibleLimit = 2900;
+ let minimum, guard, paintFallback, paintObserver, flight;
+ let started = false, finished = false, docking = false;
  root.setAttribute('data-site-loading', 'armed');
 
  function expose() {
@@ -85,7 +85,8 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
   finished = true;
   root.removeAttribute('data-site-loading');
   clearTimeout(minimum);
-  clearTimeout(slow);
+  clearTimeout(paintFallback);
+  paintObserver?.disconnect();
   clearTimeout(guard);
   flight?.cancel();
   window.removeEventListener('keydown', expose, true);
@@ -114,30 +115,38 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
   ], {duration:flightTime,easing:'cubic-bezier(.45,.04,.18,1)',fill:'forwards'});
   flight.finished.then(expose, expose);
  }
- function maybeDock() { if (ready && held) dock(); }
- // Start the readable beat after the loader has had a chance to paint.
- function afterFirstPaint() {
-  if (finished) return;
-  if (!document.getElementById('preloader-mark')) {
-   requestAnimationFrame(afterFirstPaint);
-   return;
-  }
-  requestAnimationFrame(() => {
-   if (finished) return;
-   root.setAttribute('data-site-loading', 'drawing');
-   minimum = setTimeout(() => { held = true; maybeDock(); }, dwell);
-  });
+ function beginDrawing() {
+  if (started || finished || !document.getElementById('preloader-mark')) return;
+  started = true;
+  clearTimeout(guard);
+  clearTimeout(paintFallback);
+  paintObserver?.disconnect();
+  root.setAttribute('data-site-loading', 'drawing');
+  // The beats use one clock. Slow images never stretch or compress them.
+  minimum = setTimeout(dock, dwell);
+  guard = setTimeout(expose, visibleLimit);
  }
- requestAnimationFrame(afterFirstPaint);
- window.addEventListener('load', () => { ready = true; maybeDock(); }, { once:true });
+ if (window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {
+  try {
+   paintObserver = new PerformanceObserver(list => {
+    if (list.getEntries().some(entry => entry.name === 'first-contentful-paint')) beginDrawing();
+   });
+   paintObserver.observe({ type:'paint', buffered:true });
+  } catch { paintObserver = null; }
+ }
+ document.addEventListener('DOMContentLoaded', () => {
+  if (started || finished) return;
+  if (paintObserver) paintFallback = setTimeout(beginDrawing, 200);
+  else requestAnimationFrame(() => requestAnimationFrame(beginDrawing));
+ }, { once:true });
  window.addEventListener('pageshow', event => { if (event.persisted) expose(); });
  window.addEventListener('keydown', expose, true);
  window.addEventListener('pointerdown', expose, true);
  window.addEventListener('focusin', expose, true);
  window.addEventListener('resize', resized, { passive:true });
  motion.addEventListener?.('change', motionChanged);
- slow = setTimeout(dock, latestDock);
- guard = setTimeout(expose, latestDock + flightTime + 100);
+ // Startup guard if the browser never paints or the document does not finish parsing.
+ guard = setTimeout(expose, 5000);
 })();
 </script>
 <link rel="stylesheet" href="style.css?v=phone-glass-1"><link rel="stylesheet" href="phone-replay.css?v=1"><noscript><style>.home{visibility:visible!important;opacity:1!important;position:relative!important}.footer-actions{display:none!important}.portfolio-links a[href="#work"],.portfolio-links a[href="#about"],.site-actions{display:none!important}</style></noscript>
@@ -149,15 +158,15 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
    <path d="M225 100V314M479 54V314M160 276V74" stroke-dasharray="3 6"/>
   </g>
   <g class="study-blue">
-   <path class="preloader-trace study-depth" pathLength="1" style="--draw-delay:90ms;--draw-time:680ms"
+   <path class="preloader-trace study-depth" pathLength="1" style="--draw-delay:160ms;--draw-time:1280ms"
     d="M163 268V79L205 55V264M205 55l14 9v185 M228 101l32-14L511 39l-32 15 M511 39v213l-32 17 M253 271v-65c0-36 18-66 45-83"/>
-   <path class="preloader-trace study-edge" pathLength="1" style="--draw-delay:40ms;--draw-time:740ms"
+   <path class="preloader-trace study-edge" pathLength="1" style="--draw-delay:40ms;--draw-time:1400ms"
     d="M228 276V101L479 54V269L408 272V190C408 146 380 123 344 132C310 140 285 169 285 204V274L228 276Z"/>
-   <path class="preloader-trace study-depth" pathLength="1" style="--draw-delay:390ms;--draw-time:610ms"
+   <path class="preloader-trace study-depth" pathLength="1" style="--draw-delay:430ms;--draw-time:1160ms"
     d="M99 238L249 217L306 193C295 228 271 252 233 261L99 282Z M99 282L114 296L247 275C281 267 310 240 319 209L306 193 M249 217l15 15"/>
-   <path class="preloader-trace study-glyph" pathLength="1" style="--draw-delay:670ms;--draw-time:340ms"
+   <path class="preloader-trace study-glyph" pathLength="1" style="--draw-delay:970ms;--draw-time:560ms"
     d="M415 104l-13 12 13 7 M432 96l-12 37 M440 98l13 6-13 13 M143 248l12 4-12 9m21-2 12-2"/>
-   <path class="preloader-trace study-thread" pathLength="1" style="--draw-delay:600ms;--draw-time:680ms"
+   <path class="preloader-trace study-thread" pathLength="1" style="--draw-delay:690ms;--draw-time:1180ms"
     d="M34 300H112C137 300 143 285 164 282l72-10C257 269 271 257 271 238v-16c0-22 21-30 47-36L606 106"/>
   </g>
  </svg>
