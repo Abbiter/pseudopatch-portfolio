@@ -13,7 +13,29 @@ html[data-site-loading] #site-preloader{
  position:fixed;inset:0;z-index:10000;display:grid;place-items:center;
  color:#191924;isolation:isolate;overflow:hidden;cursor:default;
 }
-html[data-site-loading] #nav-mark{opacity:0}
+/* Lift the actual header, not a second copy of its wordmark. */
+html[data-site-loading] body .portfolio-header{z-index:10001;pointer-events:none}
+html[data-site-loading="armed"] #nav-mark{visibility:hidden}
+html[data-site-loading] .portfolio-header .portfolio-pages,
+html[data-site-loading] .portfolio-header .portfolio-actions,
+html[data-site-loading] .portfolio-header .github{
+ opacity:0;pointer-events:none;
+ transition:opacity .62s cubic-bezier(.38,0,.19,1);
+}
+html[data-site-loading="docking"] .portfolio-header .portfolio-pages,
+html[data-site-loading="docking"] .portfolio-header .portfolio-actions,
+html[data-site-loading="docking"] .portfolio-header .github{
+ opacity:1;pointer-events:auto;
+}
+html[data-site-loading] #nav-mark{transform-origin:0 50%;pointer-events:none}
+html[data-site-loading="drawing"] #nav-mark{
+ transform:var(--pp-loader-transform);
+ animation:pp-real-word .52s cubic-bezier(.2,.65,.3,1) 1.19s both;
+}
+html[data-site-loading="drawing"] #nav-mark::after{
+ animation:pp-seat-dash .39s cubic-bezier(.22,.66,.3,1) 1.32s both;
+}
+@keyframes pp-real-word{from{opacity:0}to{opacity:1}}
 .preloader-paper{
  position:absolute;z-index:-1;inset:0;
  background:radial-gradient(ellipse at 50% 42%,#fcf4ec 0%,#f3e8df 72%);
@@ -37,35 +59,26 @@ html[data-site-loading]:not([data-site-loading="armed"]) .study-guides{
 html[data-site-loading]:not([data-site-loading="armed"]) .preloader-trace{
  animation:pp-trace var(--draw-time) cubic-bezier(.38,.16,.38,.9) var(--draw-delay) both;
 }
-.preloader-mark{
- display:inline-block;white-space:nowrap;transform-origin:0 50%;
+.preloader-anchor{
+ height:1em;
  margin-top:clamp(175px,52vw,280px);
- font:700 clamp(36px,9vw,60px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.058em;
-}
-.preloader-mark span,.preloader-mark i{display:inline-block;opacity:0}
-.preloader-mark i{
- width:.64em;height:.07em;margin-left:.27em;border-radius:20px;
- vertical-align:-.035em;background:#204bda;transform-origin:left;
-}
-html[data-site-loading]:not([data-site-loading="armed"]) .preloader-mark span{
- animation:pp-seat-word .52s cubic-bezier(.2,.65,.3,1) 1.19s both;
-}
-html[data-site-loading]:not([data-site-loading="armed"]) .preloader-mark i{
- animation:pp-seat-dash .39s cubic-bezier(.22,.66,.3,1) 1.32s both;
+ font-size:clamp(36px,9vw,60px);
 }
 @keyframes pp-study-guides{from{opacity:.12}to{opacity:.2}}
 html[data-site-loading="docking"] #site-preloader{pointer-events:none}
 html[data-site-loading="docking"] .preloader-paper,
 html[data-site-loading="docking"] .preloader-study{opacity:0}
 @keyframes pp-trace{to{stroke-dashoffset:0}}
-@keyframes pp-seat-word{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @keyframes pp-seat-dash{from{opacity:0;transform:scaleX(.1)}to{opacity:1;transform:none}}
 @media(max-width:650px){
  .preloader-paper{background:radial-gradient(ellipse at 50% 42%,#fdfcf9,#f7f6f2 70%)}
 }
 @media(prefers-reduced-motion:reduce){
  html[data-site-loading] #site-preloader{display:none}
- html[data-site-loading] #nav-mark{opacity:1}
+ html[data-site-loading] #nav-mark{visibility:visible;transform:none;animation:none}
+ html[data-site-loading] .portfolio-header .portfolio-pages,
+ html[data-site-loading] .portfolio-header .portfolio-actions,
+ html[data-site-loading] .portfolio-header .github{opacity:1;pointer-events:auto;transition:none}
 }
 @media(forced-colors:active){.preloader-paper{background:Canvas}}
 </style>
@@ -89,6 +102,7 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
   paintObserver?.disconnect();
   clearTimeout(guard);
   flight?.cancel();
+  document.getElementById('nav-mark')?.style.removeProperty('--pp-loader-transform');
   window.removeEventListener('keydown', expose, true);
   window.removeEventListener('pointerdown', expose, true);
   window.removeEventListener('focusin', expose, true);
@@ -99,24 +113,33 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
  function resized() { if (docking) expose(); }
  function dock() {
   if (finished || docking) return;
-  const mark = document.getElementById('preloader-mark');
   const logo = document.getElementById('nav-mark');
-  if (!mark || !logo || document.hidden) { expose(); return; }
-  const from = mark.getBoundingClientRect(), to = logo.getBoundingClientRect();
-  if (!from.width || !from.height || !to.width || !to.height ||
-      to.bottom <= 0 || to.top >= innerHeight) { expose(); return; }
+  if (!logo || document.hidden) { expose(); return; }
+  const from = logo.getBoundingClientRect();
   docking = true;
   root.setAttribute('data-site-loading', 'docking');
-  const dx = to.left - from.left, dy = to.top + to.height / 2 - from.top - from.height / 2;
-  flight = mark.animate([
-   {transform:'translate(0,0) scale(1)'},
+  const to = logo.getBoundingClientRect();
+  if (!from.width || !from.height || !to.width || !to.height ||
+      to.bottom <= 0 || to.top >= innerHeight) { expose(); return; }
+  const dx = from.left - to.left, dy = (from.top + from.bottom - to.top - to.bottom) / 2;
+  flight = logo.animate([
    {transform:'translate(' + dx + 'px,' + dy + 'px) scale(' +
-      to.width / from.width + ',' + to.height / from.height + ')'}
-  ], {duration:flightTime,easing:'cubic-bezier(.45,.04,.18,1)',fill:'forwards'});
+     from.width / to.width + ',' + from.height / to.height + ')'},
+   {transform:'translate(0px,0px) scale(1,1)'}
+  ], {duration:flightTime,easing:'cubic-bezier(.45,.04,.18,1)',fill:'both'});
   flight.finished.then(expose, expose);
  }
  function beginDrawing() {
-  if (started || finished || !document.getElementById('preloader-mark')) return;
+  if (started || finished) return;
+  const slot = document.getElementById('preloader-anchor');
+  const logo = document.getElementById('nav-mark');
+  if (!slot || !logo) return;
+  const center = slot.getBoundingClientRect(), rest = logo.getBoundingClientRect();
+  const scale = parseFloat(getComputedStyle(slot).fontSize) / parseFloat(getComputedStyle(logo).fontSize);
+  if (!rest.width || !rest.height || !Number.isFinite(scale) || scale <= 0) { expose(); return; }
+  const dx = center.left - rest.left - rest.width * scale / 2;
+  const dy = (center.top + center.bottom - rest.top - rest.bottom) / 2;
+  logo.style.setProperty('--pp-loader-transform','translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')');
   started = true;
   clearTimeout(guard);
   clearTimeout(paintFallback);
@@ -170,7 +193,7 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
     d="M34 300H112C137 300 143 285 164 282l72-10C257 269 271 257 271 238v-16c0-22 21-30 47-36L606 106"/>
   </g>
  </svg>
- <div id="preloader-mark" class="preloader-mark"><span>PseudoPatch</span><i></i></div>
+ <div id="preloader-anchor" class="preloader-anchor"></div>
 </div>
 <header class="portfolio-header"><a class="logo" id="nav-mark" href="#home" aria-label="PseudoPatch home">PseudoPatch</a><nav class="portfolio-links" aria-label="Main navigation"><div class="portfolio-pages"><a class="portfolio-home" href="#home"><svg class="phone-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v9a1 1 0 0 1-1 1h-4.8v-6H9.3v6H4.5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="#work"><svg class="phone-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="13" rx="2.5"/><path d="M8 7V5.3A1.3 1.3 0 0 1 9.3 4h5.4A1.3 1.3 0 0 1 16 5.3V7M3.5 12h17m-10.9 0v2h4.8v-2"/></svg><span>Work</span></a><a href="#about"><svg class="phone-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.1" r="3.5"/><path d="M4.8 20v-1.5c0-3.1 3.2-5.5 7.2-5.5s7.2 2.4 7.2 5.5V20z"/></svg><span>About</span></a></div><div class="portfolio-actions"><button type="button" id="phone-replay" aria-label="Play intro" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 5.7a.9.9 0 0 1 1.37-.76l9.4 6.3a.92.92 0 0 1 0 1.52l-9.4 6.3A.9.9 0 0 1 8 18.3z"/></svg></button><a class="github" href="https://github.com/Abbiter">GitHub <span class="portfolio-github-arrow"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></nav><button id="skip" type="button">Skip intro <span aria-hidden="true">→</span></button></header>
 <main id="main"><div class="intro" id="stage">
