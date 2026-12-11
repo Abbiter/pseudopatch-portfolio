@@ -356,6 +356,22 @@ preference.addEventListener('change',()=>{reduced=preference.matches;if(inIntro&
 let pageMotion=null;
 let navSerial=0;
 const pageOrder=['home','work','about'];
+const homeCrop=$('home').querySelector('.mobile-art');
+const homeWide=new Image();
+homeWide.src=$('home').querySelector('.hero-sculpture-image').getAttribute('href');
+const homeArtReady=new Map();
+function warmHomeArt(image){
+ if(!homeArtReady.has(image)){
+  const entry={done:false};
+  entry.ready=image.decode().catch(()=>{}).then(()=>{entry.done=true});
+  homeArtReady.set(image,entry);
+ }
+ return homeArtReady.get(image);
+}
+const homeArtQuery=matchMedia('(max-width:950px)');
+const activeHomeArt=()=>homeArtQuery.matches?homeCrop:homeWide;
+warmHomeArt(activeHomeArt());
+homeArtQuery.addEventListener('change',()=>warmHomeArt(activeHomeArt()));
 function motionSurface(route){
  return route==='home'?$('home'):route==='about'?$('about').querySelector('.about-pin-stage'):$('work');
 }
@@ -389,6 +405,23 @@ function animatePage(target,push=false){
   }
  }
  if(reduced||document.hidden||!current?.animate){go(false);return;}
+ if(target==='home'){
+  // Keep the room and stone fully opaque. A scene-wide fade briefly exposed
+  // the backing color, which looked like the lights flashed on.
+  const reveal=()=>{
+   if(serial!==navSerial)return;
+   go(false);
+   next.querySelectorAll('#hero-heading,.reference-lede,.site-actions').forEach(el=>{
+    el.animate([{translate:'0 4px'},{translate:'0 0'}],{
+     duration:240,easing:'cubic-bezier(.22,.63,.3,1)'
+    });
+   });
+  };
+  const art=warmHomeArt(activeHomeArt());
+  if(art.done)reveal();
+  else Promise.race([art.ready,new Promise(resolve=>setTimeout(resolve,220))]).then(reveal);
+  return;
+ }
  const leaving=current.animate([{opacity:1},{opacity:.27}],{duration:110,easing:'ease-in',fill:'forwards'});
  pageMotion=leaving;
  leaving.finished.then(()=>{go(true);leaving.cancel();}).catch(()=>{});
