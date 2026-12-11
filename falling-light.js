@@ -26,7 +26,7 @@
  const workRimLamp=document.getElementById('work-original-warm-rim');
  const themeKey='pseudopatch-light-v1';
  const themeColors=[...document.querySelectorAll('meta[name="theme-color"]')];
- const dayColors=['#f7f6f2','#f3e8df'];
+ const dayColors=['#f3e8df','#f3e8df'];
  let current=0, goal=0, raf=0;
  const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));
  function draw(p){

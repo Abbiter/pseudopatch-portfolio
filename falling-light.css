@@ -572,3 +572,70 @@ html[data-lamp-night] body:not([data-intro]) .work-reference-page .work-mobile-g
 @media(forced-colors:active){
  .about-pin-glass{background:Canvas;border-color:CanvasText;backdrop-filter:none}
 }
+
+/* Phone keeps its own layout, but shares the desktop room's warm stone palette.
+   Paint the canvas once under the header, page and footer so there is no seam. */
+@media(max-width:650px){
+ body:not([data-intro]),
+ html[data-lamp-night] body:not([data-intro]){
+  --room-light-near:#f6e6df;
+  --room-light-mid:#f2e3dc;
+  --room-light-far:#e7d8d0;
+  --room-night-near:#3d383e;
+  --room-night-mid:#323038;
+  --room-night-far:#19181c;
+  --room-base:color-mix(in srgb,var(--room-light-mid),var(--room-night-mid) var(--dusk));
+  --room-sweep:linear-gradient(146deg,
+   color-mix(in srgb,var(--room-light-near),var(--room-night-near) var(--chrome-near)),
+   var(--room-base) 53%,
+   color-mix(in srgb,var(--room-light-far),var(--room-night-far) var(--chrome-far)));
+  --paper:var(--room-base);
+  --phone-white:var(--room-light-near);
+  --phone-edge:var(--room-light-far);
+  min-height:100svh;
+  background:var(--room-sweep) no-repeat var(--room-base);
+ }
+ html body[data-route=work]:not([data-intro]){
+  --room-light-near:#f3e8e1;
+  --room-light-mid:#eee2da;
+  --room-light-far:#e0d4cc;
+  --room-night-near:#383440;
+  --room-night-mid:#2e2c36;
+ }
+ html body[data-route=about]:not([data-intro]){
+  --room-light-near:#f4e9e0;
+  --room-light-mid:#efe1d5;
+  --room-light-far:#e9dacb;
+  --room-night-near:#322a28;
+  --room-night-mid:#282320;
+  --room-night-far:#1b1716;
+ }
+ body:not([data-intro]) .portfolio-header,
+ html[data-lamp-night] body:not([data-intro]) .portfolio-header,
+ html body[data-route=home][data-reference-home]:not([data-intro]) #stage,
+ html body[data-route=home][data-reference-home]:not([data-intro]) #home,
+ html body[data-route=work]:not([data-intro]) .work.work-reference-page,
+ body[data-route]:not([data-intro]) .site-footer,
+ html[data-lamp-night] body[data-route]:not([data-intro]) .site-footer,
+ html[data-lamp-night] body[data-route=about]:not([data-intro]) .site-footer{
+  background:transparent;
+ }
+ body[data-route=home]:not([data-intro]) #stage::before{display:none}
+ body[data-route=about]:not([data-intro]) .about-pinned{background:transparent}
+ body[data-route=about]:not([data-intro]) .about-pin-stage{
+  background:var(--room-sweep) var(--room-base);
+ }
+ body[data-route=about]:not([data-intro]) .about-pin-stage::before,
+ body[data-route=about]:not([data-intro]) .about-lamp{
+  mask-image:linear-gradient(180deg,transparent 0 calc(var(--portfolio-nav-height) + 26px),
+   #000 calc(var(--portfolio-nav-height) + 104px));
+ }
+ body[data-route=about]:not([data-intro]) .about-pin-stage::after,
+ html[data-lamp-night] body[data-route=about]:not([data-intro]) .about-pin-stage::after{
+  background:linear-gradient(180deg,transparent 0 calc(var(--portfolio-nav-height) + 18px),
+   color-mix(in srgb,#e9dacb35,#1e161787 var(--dusk)) 52%,transparent);
+ }
+ html body[data-reference-home]:not([data-intro]) #home .mobile-art-stack .mobile-art{
+  filter:none;
+ }
+}
