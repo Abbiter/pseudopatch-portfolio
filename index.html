@@ -81,6 +81,29 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
  html[data-site-loading] .portfolio-header .github{opacity:1;pointer-events:auto;transition:none}
 }
 @media(forced-colors:active){.preloader-paper{background:Canvas}}
+
+/* A short, decorative route cue. It neither takes focus nor receives clicks. */
+#home .site-actions>a{position:relative}
+.cta-guidance{
+ position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);
+ overflow:visible;pointer-events:none;fill:none;stroke:var(--portfolio-cobalt,#204bda);
+ stroke-width:2px;stroke-linecap:round;
+}
+.cta-guidance rect{
+ stroke-dasharray:.2 .8;stroke-dashoffset:1;opacity:0;
+ animation:pp-cta-lap 1.48s linear var(--cue-laps,1);
+}
+@keyframes pp-cta-lap{
+ 0%{stroke-dashoffset:1;opacity:0}
+ 7%{opacity:1}
+ 57%{opacity:1}
+ 66%{stroke-dashoffset:0;opacity:0}
+ 100%{stroke-dashoffset:0;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .cta-guidance{display:none}
+ .cta-guidance rect{animation:none}
+}
 </style>
 <script>
 (() => {
@@ -325,4 +348,5 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
 
 <div class="logo" id="brand-flight" aria-hidden="true"><span class="word-rail"><span class="word-template">PseudoPatch</span><span class="word-typed" id="word-typed"></span></span></div>
 <footer class="controls intro-controls"><span class="mono" id="status">Opening study 02</span><div><div class="progress" aria-hidden="true"><i></i></div><button type="button" id="play">Pause</button></div></footer><footer class="site-footer"><span class="mono">PseudoPatch / Larona Mothame</span><div class="footer-actions"><button type="button" id="replay">Play intro</button></div></footer>
-<script src="opening.js?v=intro-opt-in-1"></script></html>
+<script src="opening.js?v=intro-opt-in-1"></script>
+<script src="home-guidance.js?v=1" defer></script></html>
