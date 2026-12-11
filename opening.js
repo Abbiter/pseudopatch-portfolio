@@ -422,6 +422,15 @@ function animatePage(target,push=false){
   else Promise.race([art.ready,new Promise(resolve=>setTimeout(resolve,220))]).then(reveal);
   return;
  }
+ const lampInMotionToNight=$('light-switch').getAttribute('aria-checked')==='true';
+ if(previous==='home'&&(document.documentElement.hasAttribute('data-lamp-night')||lampInMotionToNight)){
+  // Fading the whole Home surface exposes the pale intro stage behind it.
+  // Switch dark rooms at full opacity; only the destination heading moves.
+  go(false);
+  next.querySelector(target==='work'?'#work-heading':'#about-heading')?.animate(
+   [{translate:'0 4px'},{translate:'0 0'}],{duration:235,easing:'cubic-bezier(.22,.63,.3,1)'});
+  return;
+ }
  const leaving=current.animate([{opacity:1},{opacity:.27}],{duration:110,easing:'ease-in',fill:'forwards'});
  pageMotion=leaving;
  leaving.finished.then(()=>{go(true);leaving.cancel();}).catch(()=>{});
