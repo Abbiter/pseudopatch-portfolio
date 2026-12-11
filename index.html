@@ -361,6 +361,68 @@ html[data-site-loading="docking"][data-sketch-landing] .study-guides{
  <path class="home-energy-rail" pathLength="1000" d="M0 777 C115 776 293 770 381 770 C450 769 461 741 502 723 C550 697 638 706 755 703 L947 701 C996 701 1028 673 1029 617 L1029 542 C1028 499 1046 479 1094 463 L1187 439"/>
  <path class="home-energy-rail energy-tail" pathLength="1000" d="M1460 391 L1672 345"/>
  </g>
+<defs>
+ <filter id="lens-feather" x="-15%" y="-15%" width="130%" height="130%"  color-interpolation-filters="sRGB">
+  <feGaussianBlur stdDeviation="4"/>
+ </filter>
+ <pattern id="lens-grid" width="15" height="15" patternUnits="userSpaceOnUse">
+  <path d="M15 0H0V15" stroke="#3159df" stroke-opacity=".12" stroke-width=".65" fill="none"/>
+ </pattern>
+ <mask id="lens-mask" x="0" y="0" width="1672" height="941" maskUnits="userSpaceOnUse">
+  <path id="lens-aperture" fill="white" filter="url(#lens-feather)"/>
+ </mask>
+</defs>
+<g style="opacity:0;pointer-events:none" id="lens-overlay" aria-hidden="true" mask="url(#lens-mask)">
+ <rect width="1672" height="941" fill="#f7f5ef"/>
+ <rect width="1672" height="941" fill="url(#lens-grid)"/>
+ <g fill="none" stroke="#204bda" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke-width="1" opacity=".46" stroke-dasharray="5 7" d="M765 769H1640M1402 99V797M903 247V823M820 428H1517M820 561H1517M1112 279V806M901 846H1402M924 290 1398 151M923 537 1381 402M1147 417V790"/>
+  <path stroke-width="2.2" d="M903 515V282L1402 131L1461 160V769L1402 773L1035 777M1402 131V773M697 704V517L749 519L1195 596M697 517L749 533V780M535 711L697 707M535 711V774L749 780L1035 777V703M1461 534L1597 569V765L1461 769"/>
+  <path stroke-width="1.55" opacity=".84" d="M861 517V200Q928 141 994 125V254M903 348C1014 303 1080 315 1147 390C1213 461 1232 538 1195 596C1151 689 1105 734 1035 755M1035 700V477C1036 409 1072 369 1101 375C1128 373 1142 385 1147 390"/>
+  <path stroke-width="2.35" d="M1221 288L1184 324L1218 346M1288 254L1253 363M1308 269L1350 293L1310 337M805 598L840 625L806 652M854 656L890 659"/>
+  <path stroke-width="2" opacity=".85" d="M30 777 382 770C461 770 469 738 513 720S646 709 755 703L947 701C996 701 1028 674 1029 617V542C1028 499 1047 480 1094 463L1187 439M1460 391 1672 345"/>
+  <path stroke-width="1" opacity=".65" d="M1402 799v20m59-20v20m-59-10h59m-61-15-6 6m69-6 6 6m-356-370h23m-12-12v24m263-300h30m-15-15v30m-514 136h30m-15-15v30m-7 523 14 14m0-14-14 14"/>
+ </g>
+ <!-- Light overdraw, edge ticks and hatching are registered to the sculpture. -->
+ <g id="lens-pencil" fill="none" stroke="#204bba" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke-width="1.55" opacity=".45" d="
+   M887 288Q977 258 1074 231L1147 209M1167 201Q1269 173 1329 152L1416 125
+   M904 296Q1010 257 1134 225M1224 196L1397 141
+   M1397 147L1395 242 1398 346 1396 479M1406 492L1409 603 1406 754
+   M1467 167L1465 352 1469 526M1455 489L1456 629M1465 631L1467 755
+   M913 357C990 325 1074 320 1131 381
+   M1142 391C1197 453 1218 533 1189 592
+   M1187 614C1157 679 1084 745 1029 763
+   M1041 689V563L1042 470C1044 435 1060 397 1088 384
+   M854 511L854 278L857 196L894 171M938 148L994 120M999 126L997 242
+   M690 710L690 543 688 513 756 516 901 540 1004 558M1054 569L1196 592
+   M754 541L756 649 753 760M536 707L675 704M531 722L533 778L666 783
+   M1464 528L1604 566L1601 646M1602 660L1601 768 1451 777
+   M506 778L827 787M848 784L1051 787M1101 778L1514 781
+   M1222 283L1177 321L1214 348M1283 251L1250 361M1306 266L1343 291L1307 331
+   M802 597L833 626L803 649M858 651L888 654"/>
+  <path stroke-width="1.15" opacity=".46" d="
+   M904 361l15-24m-11 34l23-35m-15 42l26-41m-18 49l28-43m-19 47l32-50
+   m-23 54l34-52m-26 58l32-47m-21 53l32-47m-22 53l27-39m-16 44l22-31
+   m-11 34l18-23m-7 29l14-17
+   M1460 194l-46 32m46-18l-45 32m44-18l-43 30m45-17l-46 32m46-17l-43 31
+   m42-16l-37 27m36-13l-32 22
+   M1458 697l-38 23m38-12l-45 27m44-14l-44 27m45-14l-40 25m40-12l-31 18
+   M758 547l28-15m-20 27l42-23m-30 34l51-29m-40 39l43-23m-27 31l38-22m-19 29l23-13
+   M993 752l15-17m-3 20l18-23m-8 24l15-18m-1 15l10-12
+   M1213 279l15 6m-70 36l20 3m69 39l16 3m65-79l24 3"/>
+  <path stroke-width=".77" opacity=".32" d="
+   M932 338l57 35m-43-36l60 37m-44-41l57 39M1411 228l41 13m-39 0l40 13m-40 0l33 12
+   M807 540l27 48m-17-44l27 46m-17-41l22 37
+   M901 275l-12-20m27 20l-7-13m489-129l12-19m-5 25l11-12
+   M1402 775l-13 17m71-24l-3 15m-710-5l-11 13m300-15l7 14
+   M1180 443l-7 11m-155 89l20-4m-251 161l9 14"/>
+ </g>
+ <g fill="#204bda" opacity=".62" font-family="monospace" font-size="12" letter-spacing="1">
+  <text x="1418" y="838">A–A</text><text x="1135" y="425">R</text>
+  <text x="1265" y="421">01 / FRONT</text>
+ </g>
+</g>
 </svg>
 <div class="reference-copy"><p class="reference-kicker">Independent development</p><h1 id="hero-heading" tabindex="-1"><span class="heading-ink">Practical apps.</span> <em>Less manual work.</em></h1>
 <p class="reference-lede">PseudoPatch is the software portfolio<br class="desktop-break"> of Larona Mothame.</p>
@@ -433,4 +495,4 @@ html[data-site-loading="docking"][data-sketch-landing] .study-guides{
 <div class="logo" id="brand-flight" aria-hidden="true"><span class="word-rail"><span class="word-template">PseudoPatch</span><span class="word-typed" id="word-typed"></span></span></div>
 <footer class="controls intro-controls"><span class="mono" id="status">Opening study 02</span><div><div class="progress" aria-hidden="true"><i></i></div><button type="button" id="play">Pause</button></div></footer><footer class="site-footer"><span class="mono">PseudoPatch / Larona Mothame</span><div class="footer-actions"><button type="button" id="replay">Play intro</button></div></footer>
 <script src="opening.js?v=intro-opt-in-1"></script>
-<script src="home-guidance.js?v=3" defer></script></html>
+<script src="home-guidance.js?v=3" defer></script><script src="sketch-lens.js?v=1" defer></script></html>
