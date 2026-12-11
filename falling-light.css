@@ -1,0 +1,349 @@
+:root{
+ --dusk:0%;
+ --exposure:1;
+ --color-strength:1;
+ --lamp-y:12%;
+ --lamp-x:9%;
+ --spill:0;
+}
+.light-switch[hidden]{display:none!important}
+.portfolio-actions{display:flex;align-items:center;gap:8px}
+.light-switch{
+ display:inline-flex;align-items:center;gap:6px;justify-content:center;
+ min-height:39px;padding:0 11px;color:inherit;background:#ffffff33;
+ border:1px solid #73564548;border-radius:999px;font:650 12px/1 system-ui,sans-serif;
+}
+.light-switch:hover{background:#ffffff65}
+.light-switch:focus-visible{outline:2px solid #547cff;outline-offset:3px}
+.light-switch-icon{position:relative;width:17px;height:17px}
+.light-switch-icon svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}
+.lamp-moon{opacity:0}
+html[data-lamp-night] .lamp-moon{opacity:1}
+html[data-lamp-night] .lamp-sun{opacity:0}
+html[data-site-loading="drawing"] .light-switch,html[data-site-loading="armed"] .light-switch{visibility:hidden}
+body[data-intro] .light-switch{display:none}
+html[data-lamp-night] .light-switch{color:#f6e8d5;background:#282625;border-color:#b7a18662}
+.site-lamp{
+ position:absolute;inset:0;pointer-events:none;
+ opacity:var(--spill);mix-blend-mode:screen;
+ background:
+ radial-gradient(ellipse 44% 38% at var(--lamp-x) var(--lamp-y),#e9b9816a, #d29c6829 49%, transparent 100%),
+ radial-gradient(ellipse 19% 19% at var(--lamp-x) var(--lamp-y), #ffdeb980,transparent 87%);
+}
+.home-lamp{z-index:0}
+#home .reference-copy,#home .reference-signature{z-index:1}
+.work-lamp{z-index:-1}
+.about-lamp{z-index:-1}
+body:not([data-intro]) #home .reference-art,
+body:not([data-intro]) #home .mobile-art,
+body:not([data-intro]) .work-reference-art,
+body:not([data-intro]) .work-phone-art{
+ filter:brightness(var(--exposure)) saturate(var(--color-strength));
+}
+body:not([data-intro]) #home .mobile-art{filter:brightness(calc(var(--exposure)*1.055)) saturate(calc(var(--color-strength)*.82))}
+body[data-reference-home]:not([data-intro]) #home,
+body:not([data-intro]) .site-footer,
+body:not([data-intro]) .work.work-reference-page{
+ background-color:color-mix(in srgb,#f3e8df,#151517 var(--dusk));
+}
+#home,#work,.about-pin-stage{transition:color .2s ease}
+html[data-lamp-night] body{
+ color:#f6eee4;background:#151517;--paper:#151517;--ink:#f6eee4;--portfolio-cobalt:#8caaff;
+}
+html[data-lamp-night] body:not([data-intro]) .portfolio-header,
+html[data-lamp-night] body:not([data-intro]) .portfolio-header #nav-mark,
+html[data-lamp-night] body:not([data-intro]) .portfolio-pages a{color:#ffefe0}
+html[data-lamp-night] body:not([data-intro]) .portfolio-links a.github,
+html[data-lamp-night] body:not([data-intro]) #phone-replay,
+html[data-lamp-night] body:not([data-intro]) #replay{
+ color:#f6eee4;background:#282729;border-color:#a68c785a;
+}
+html[data-lamp-night] body[data-reference-home] #home{background:#1a191a}
+html[data-lamp-night] body[data-reference-home] #home #hero-heading,
+html[data-lamp-night] .reference-kicker,
+html[data-lamp-night] body[data-reference-home] #home .site-actions .home-about,
+html[data-lamp-night] .reference-signature,
+html[data-lamp-night] .work-reference-page #work-heading{color:#fff1e3}
+html[data-lamp-night] body[data-reference-home] #home #hero-heading em,
+html[data-lamp-night] .work-period{color:#efbc7f}
+html[data-lamp-night] body[data-reference-home] #home .reference-lede,
+html[data-lamp-night] .work-reference-copy p,
+html[data-lamp-night] .work-phone-eyebrow{color:#e0d0c3}
+html[data-lamp-night] body[data-reference-home] #home .site-actions .primary{background:#f3dfc9;color:#231c1b}
+html[data-lamp-night] #lens-overlay{--night-blue:#92adff}
+html[data-lamp-night] .work.work-reference-page{background:#1b191a}
+html[data-lamp-night] .work-reference-page .work-mobile-glass{background:#332d2940;border-color:#bea88d3f}
+html[data-lamp-night] .work-decorative-bar{background:#94827a66}
+html[data-lamp-night] body:not([data-intro]) .site-footer,
+html[data-lamp-night] body:not([data-intro]) .site-footer .mono{
+ color:#dfd0c4;background:#151517
+}
+html[data-lamp-night] body[data-route=about]:not([data-intro]) .site-footer{background:transparent}
+.about-pin-stage::before{
+ filter:brightness(var(--exposure)) saturate(var(--color-strength));
+}
+html[data-lamp-night] .about-pinned,
+html[data-lamp-night] .about-pin-stage{background:#1b191a}
+html[data-lamp-night] .about-pin-stage::after{
+ background:linear-gradient(110deg,#1a191b99,#221d1a22 64%,#201b1899);
+}
+.about-pin-visual img{filter:brightness(calc(.55 + var(--exposure)*.45)) saturate(var(--color-strength))}
+html[data-lamp-night] .about-pin-glass{
+ background:linear-gradient(145deg,#322e2de8,#201f25ed);
+ border-color:#b2a29355;box-shadow:0 24px 85px #00000052,inset 0 1px 0 #e4cfb737;
+ color:#f7e9dc;
+}
+html[data-lamp-night] #about :is(#about-heading,h2,h3,.about-ctas,.about-disciplines,.about-phone-portrait-label){color:#f8eadc}
+html[data-lamp-night] #about :is(.about-lede,.about-eyebrow,.about-pin-subtitle,.about-pin-steps button,.skill-stacks dd,.about-pin-details){color:#e3d0c4}
+html[data-lamp-night] #about :is(.about-pin-details,.about-tags li,.about-social){
+ background:#4e454450;border-color:#a9968955;color:#ecded2;
+}
+html[data-lamp-night] #about .about-pin-steps button[aria-current=step]{color:#b6c7ff}
+html[data-lamp-night] #about .about-ctas .about-primary{background:#f3dfc9;color:#211b18;border-color:#f3dfc9}
+@media(max-width:650px){
+ .portfolio-actions{gap:3px}
+ .light-switch{padding:0;min-height:42px;width:42px}
+ .light-switch #light-label{display:none}
+ html[data-lamp-night] body:not([data-intro]) .portfolio-pages{
+  color:#eee2d6;background:#242127e8;border-color:#b9a59663;box-shadow:0 7px 28px #0007;
+ }
+ html[data-lamp-night] body:not([data-intro]) .portfolio-pages::after{opacity:.18}
+ html[data-lamp-night] body:not([data-intro]) .portfolio-pages a[aria-current]{background:#364977;color:#fff}
+ html[data-lamp-night] #about .about-pin-steps button[aria-current=step]{background:#364977;color:#fff}
+ .about-pin-stage::before{filter:blur(12px) brightness(var(--exposure)) saturate(var(--color-strength))}
+}
+@media(max-width:350px){
+ .light-switch{width:37px;min-height:39px}
+ .portfolio-actions{gap:1px}
+}
+/* Fine-print and compact identity need the same contrast as their larger counterparts. */
+html[data-lamp-night] body[data-reference-home] #home .reference-kicker,
+html[data-lamp-night] body[data-reference-home] #home .reference-signature{color:#f2e0d1}
+html[data-lamp-night] #about .about-phone-identity strong{color:#fff0df}
+html[data-lamp-night] #about .about-phone-identity>span{color:#e2c6b1}
+html[data-lamp-night] #about .about-phone-identity strong span{color:#efbc7f}
+@media(max-width:350px){
+ body:not([data-intro]) .portfolio-header{gap:6px;padding-inline:12px}
+ body:not([data-intro]) .portfolio-header #nav-mark{font-size:18px}
+ body:not([data-intro]) .portfolio-actions{gap:2px}
+ body:not([data-intro]) .light-switch{width:44px;min-height:44px;flex:none}
+ body:not([data-intro]) .portfolio-links a.github{padding-inline:7px}
+}
+.light-switch{-webkit-tap-highlight-color:transparent}
+
+/* A physical, two-position rocker, not a theme chip. */
+.light-switch,html[data-lamp-night] .light-switch{
+ width:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:7px;background:transparent;
+ color:#5d4d46;perspective:110px;
+}
+.rocker-plate{
+ width:30px;height:37px;display:grid;place-items:center;border-radius:6px;
+ border:1px solid #88736573;
+ background:linear-gradient(145deg,#fffaf0,#dbcbbb);
+ box-shadow:0 2px 4px #5040304b,inset 0 1px 1px #fffc;
+}
+.rocker-paddle{
+ position:relative;display:flex;flex-direction:column;justify-content:space-around;align-items:center;
+ width:21px;height:28px;border-radius:3px;border:1px solid #a89383b3;
+ background:linear-gradient(#c6b3a1,#e6d5c3 44%,#fff4e5 54%,#f1e2d2);
+ box-shadow:0 2px 3px #482f2c55;
+ transform:rotateX(14deg);transform-origin:center;
+ transition:transform 220ms cubic-bezier(.2,.86,.32,1.25),box-shadow 180ms,background 180ms;
+}
+.rocker-paddle i{font:750 7px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.03em}
+.rocker-paddle i:first-child{color:#50372f}
+.rocker-paddle i:last-child{color:#7c6656}
+.light-switch:is(:hover,:focus-visible) .rocker-plate{outline:1px solid #878eae;outline-offset:1px}
+.light-switch[aria-checked=true] .rocker-paddle{
+ transform:rotateX(-14deg);
+ background:linear-gradient(#514343,#393338 49%,#201d23 54%,#31272a);
+ border-color:#927e756f;box-shadow:0 -2px 4px #0008;
+}
+.light-switch[aria-checked=true] .rocker-paddle i{color:#e7d0b9}
+html[data-lamp-night] .rocker-plate{background:#272326;border-color:#8a756677;box-shadow:0 2px 5px #0007,inset 0 1px 1px #edc79729}
+@media(prefers-reduced-motion:reduce){.rocker-paddle{transition:none}}
+
+/* Treat the fixtures as emitters. They are painted after the shadow and material layers. */
+body:not([data-intro]) #home .reference-art,body:not([data-intro]) .work-reference-art,
+body:not([data-intro]) .work-phone-art,.about-pin-visual img,.about-pin-stage::before{filter:none}
+body:not([data-intro]) #home .mobile-art{filter:saturate(.82) brightness(1.055)}
+.relight-room{opacity:var(--wall-shadow,0)}
+.stone-form-front{opacity:var(--front-shadow,0)}
+.stone-form-side{opacity:var(--side-shadow,0)}
+.stone-form-inner{opacity:var(--inner-shadow,0)}
+.face-near{stop-opacity:.64}
+.face-far{stop-opacity:.97}
+.home-cast,.work-cast{
+ transform-box:fill-box;transform-origin:left center;
+ transform:translate(var(--shadow-shift,0px),var(--shadow-ground,0px)) rotate(var(--shadow-angle,0deg)) scaleX(var(--shadow-span,1));
+ opacity:var(--cast-opacity,0);
+}
+.cobalt-emission,.work-emission,.phone-cobalt{opacity:var(--emitter,0)}
+.moving-stone-sheen{mix-blend-mode:screen;opacity:var(--face-light,0)}
+.work-mascot-grade{opacity:var(--front-shadow,0);mix-blend-mode:overlay}
+.phone-cobalt{fill:none;stroke:#4d8dff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px #1c47ff)}
+.mobile-stone-grade{
+ position:absolute;inset:0;pointer-events:none;opacity:var(--wall-shadow,0);
+ background:radial-gradient(ellipse 80% 60% at 15% var(--lamp-y),#20182633,#191921c7 86%);
+ mask-image:linear-gradient(transparent,#000 16%,#000 83%,transparent);
+}
+@media(min-width:951px){.mobile-stone-grade{display:none}}
+.site-lamp{
+ background:radial-gradient(ellipse 53% 52% at var(--lamp-x) var(--lamp-y),#ffca936f,#d98c5a16 63%,transparent 100%),
+ radial-gradient(ellipse 28% 29% at var(--lamp-x) var(--lamp-y),#ffdb9e97,#ffbe7c32 52%,transparent 94%);
+}
+.about-pin-stage::before{
+ filter:contrast(1.03);
+ opacity:calc(var(--about-atmosphere,1) * (1 - var(--shade-level,0)*.47));
+}
+html[data-lamp-night] .about-pin-stage::after{
+ background:linear-gradient(125deg,#201b26c5,#211a26a1 58%,#13121ac0);
+}
+html[data-lamp-night] .about-pin-glass{
+ background:radial-gradient(ellipse at 7% var(--lamp-y),#473630,#29262d 63%,#232127);
+}
+.about-pin-glass{
+ box-shadow:var(--card-shadow-x,0px) var(--card-shadow-y,22px) var(--card-shadow-blur,62px) #1c102b61,
+  inset var(--glass-highlight-x,1px) var(--glass-highlight-y,1px) 1px #ffdbb447;
+}
+.about-pin-visual .about-portrait{position:relative}
+.portrait-relight{
+ position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
+ opacity:var(--shade-level,0);
+ background:radial-gradient(ellipse 120% 83% at 6% var(--lamp-y),#ffd7ac20 4%,transparent 49%,#1b173075 88%),
+ linear-gradient(var(--portrait-angle,112deg),transparent 15%,#28203f25 63%,#16132488);
+}
+html[data-lamp-night] .about-pin-visual .about-portrait{
+ box-shadow:var(--card-shadow-x,0px) var(--card-shadow-y,22px) 28px #0009,inset 0 1px 0 #edc0a366;
+}
+.about-pin-stage::before{filter:blur(10px) contrast(1.03)}
+.light-switch:active .rocker-paddle{transform:rotateX(0) scale(.95)}
+
+/* The marble, brushed brass and recessed glyphs each have a separate light response. */
+.relight-home .stone-form-front{opacity:var(--material-shadow,0)}
+.relight-home .face-near{stop-opacity:.06}
+.relight-home .stone-form-inner{opacity:calc(var(--inner-shadow,0)*.78)}
+.relight-home .moving-stone-sheen{opacity:var(--marble-sheen,0)}
+.gold-panel-material{opacity:var(--gold-replacement,0)}
+#rear-gold-glint,#rear-gold-glint-compact{opacity:var(--gold-specular-strength,1)}
+.engraved-emitter{opacity:var(--engraving-power,0);mix-blend-mode:screen}
+
+/* Work: the laptop is the key light; the headset is a separate blue emitter. */
+.work-room-shade{opacity:var(--work-room-shade,0)}
+.cat-warm-shadow{opacity:var(--work-fur-shade,0);mix-blend-mode:multiply}
+.cat-screen-zone,.cat-headset-zone{mix-blend-mode:screen}
+.cat-screen-zone{opacity:var(--laptop-blue,0)}
+.cat-headset-zone{opacity:var(--headset-blue,0)}
+/* Recolor original fur pixels with no spatial blur. Bloom is only on actual emitters. */
+.cat-colored-texture{opacity:var(--laptop-blue,0)}
+
+/* Work's clear pane: bevels pick up the same light that lands on the desk. */
+body:not([data-intro]) .work-reference-page .work-mobile-glass{
+ --pane-radius:clamp(20px,3vw,34px);
+ --cool-x:43%;
+ --cool-y:100%;
+ --cool-width:33%;
+ --cool-height:41%;
+ position:absolute;display:block;z-index:-1;
+ inset:clamp(66px,7.2vh,90px) 6% 6%;
+ pointer-events:none;border-radius:var(--pane-radius);
+ border:1px solid color-mix(in srgb,#fff7ebc9,#9db6de63 var(--dusk));
+ background:linear-gradient(147deg,#fff7e811,transparent 31%,transparent 75%,#747a9c0e);
+ box-shadow:0 12px 38px #1515261f,inset 0 0 0 1px #fbf6ef20,inset 0 6px 22px #ffffff0c;
+}
+html[data-lamp-night] body:not([data-intro]) .work-reference-page .work-mobile-glass{
+ background:linear-gradient(147deg,#b4cbff09,transparent 35%,transparent 72%,#768ed719);
+ box-shadow:0 12px 38px #080a1b55,inset 0 0 0 1px #8aabfa26,inset 0 6px 22px #bfcdff0a;
+}
+@supports (mask-composite:exclude){
+ body:not([data-intro]) .work-reference-page .work-mobile-glass::before,
+ body:not([data-intro]) .work-reference-page .work-mobile-glass::after{
+  content:"";position:absolute;border-radius:inherit;pointer-events:none;
+  mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);
+  mask-composite:exclude;
+ }
+ .work-reference-page .work-mobile-glass::before{
+  inset:-1px;padding:2px;
+  background:radial-gradient(ellipse 60% 39% at 7% var(--lamp-y),
+   #fff6e6 2%,#f4cca7b5 39%,transparent 84%);
+  opacity:calc(1 - var(--laptop-blue,0));
+ }
+ .work-reference-page .work-mobile-glass::after{
+  inset:-1px;padding:3px;
+  background:
+   radial-gradient(ellipse var(--cool-width) var(--cool-height) at var(--cool-x) var(--cool-y),
+    #a7ccff 0%,#78a8f0b8 43%,transparent 89%),
+   radial-gradient(ellipse 25% 64% at 0% 59%,#73a8ff9e 0%,#4a70c343 47%,transparent 93%);
+  opacity:var(--laptop-blue,0);
+ }
+}
+@media(max-width:650px){
+ body:not([data-intro]) .work-reference-page .work-mobile-glass{
+  --pane-radius:25px;--cool-x:0%;--cool-y:61%;
+  --cool-width:68%;--cool-height:40%;
+  inset:12px var(--phone-gutter) 10px;
+ }
+}
+
+/* About: keep the portrait pixels untouched. Put the changing light on the glass and frame. */
+.about-pin-visual .about-portrait .portrait-relight{
+ opacity:1;
+ background:
+  radial-gradient(ellipse 81% 54% at 1% var(--portrait-rim-y,27%),
+   rgba(255,215,171,var(--portrait-sheen,0)) 0%,transparent 73%),
+  linear-gradient(var(--portrait-angle,115deg),transparent 26%,transparent 48%,
+   rgba(31,29,54,calc(var(--portrait-shadow,0)*.39)) 71%,
+   rgba(24,22,43,var(--portrait-shadow,0)) 100%);
+}
+html[data-lamp-night] .about-pin-glass{
+ border-color:#a8bce06c;
+ box-shadow:var(--card-shadow-x,21px) var(--card-shadow-y,13px) var(--card-shadow-blur,65px) #061021ac,
+  inset 0 0 0 1px #9bb1f028;
+ background:
+  radial-gradient(ellipse 58% 70% at 14% var(--lamp-y),#55403285,transparent 85%),
+  radial-gradient(ellipse 52% 49% at 82% 97%,#364d8255,transparent 94%),
+  linear-gradient(142deg,#302c31,#211f28 69%,#262635);
+}
+html[data-lamp-night] .about-pin-visual .about-portrait{
+ border-color:#c0cbdf97;
+ box-shadow:calc(var(--card-shadow-x,20px)*.49) calc(var(--card-shadow-y,16px)*.82) 23px #08091595;
+}
+@supports (mask-composite:exclude){
+ .about-pin-glass::before,.about-pin-glass::after,.about-pin-visual .about-portrait::after{
+  content:"";position:absolute;inset:-1px;z-index:2;pointer-events:none;padding:2px;border-radius:inherit;
+  mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);
+  mask-composite:exclude;
+ }
+ .about-pin-glass::before{
+  background:radial-gradient(ellipse 58% 40% at 6% var(--lamp-y),#fff7e6,#efc699ae 35%,transparent 91%);
+  opacity:var(--about-warm,1);
+ }
+ .about-pin-glass::after,.about-pin-visual .about-portrait::after{
+  opacity:var(--about-rim,0);
+  background:radial-gradient(ellipse 38% 24% at 78% 100%,#afcbff,#6ca2fb83 50%,transparent 90%),
+   radial-gradient(ellipse 22% 55% at 100% 72%,#90b8ff99,transparent 93%);
+ }
+ .about-pin-visual .about-portrait::after{inset:0}
+}
+@media(max-width:650px){
+ .about-pin-glass::after{
+  background:radial-gradient(ellipse 58% 22% at 42% 100%,#aac9ff,#6698f45e 55%,transparent 89%),
+   radial-gradient(ellipse 21% 45% at 0% 31%,#90b8ff86,transparent 90%);
+ }
+}
+html[data-lamp-night] :is(#hero-heading,#work-heading,#about-heading):focus-visible,
+html[data-lamp-night] .portfolio-pages a:focus-visible{outline-color:#9ebcff}
+html[data-lamp-night] .preloader-paper{background:radial-gradient(ellipse at 42% 38%,#27232a,#151517 73%)}
+html[data-lamp-night] .study-blue,html[data-lamp-night] .study-thread{stroke:#80aaff}
+html[data-lamp-night] .study-depth{stroke:#6f94df}
+html[data-lamp-night] body[data-intro]{--paper:#f3e8df;--ink:#201d1b;background:var(--paper);color:var(--ink)}
+
+/* Paint the saved setting before the script restores its full material state. */
+html[data-lamp-saved]{
+ --dusk:100%;--lamp-y:92%;--lamp-x:5%;--wall-shadow:.71;--work-room-shade:.81;--work-fur-shade:.49;
+ --material-shadow:.35;--front-shadow:.56;--side-shadow:.34;--inner-shadow:.32;--spill:.075;--marble-sheen:.15;
+ --cast-opacity:.37;--shadow-shift:24px;--shadow-ground:2px;--shadow-angle:-2.5deg;--shadow-span:1.83;
+ --emitter:.95;--laptop-blue:.86;--headset-blue:.92;--gold-replacement:1;--gold-specular-strength:0;--engraving-power:.96;
+ --about-rim:.73;--about-warm:0;--portrait-shadow:.54;--portrait-rim-y:68%;--portrait-angle:191deg;--shade-level:.81;
+ --card-shadow-x:34px;--card-shadow-y:9px;--card-shadow-blur:70px;
+}
