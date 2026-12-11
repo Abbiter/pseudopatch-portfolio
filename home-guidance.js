@@ -51,7 +51,21 @@
   const pin = document.createElementNS(ns, 'path');
   const arrow = document.createElementNS(ns, 'path');
   outline.classList.add('cta-guidance');
-  const width = bounds.width + 10, height = bounds.height + 10;
+  const reference = anchor === creator ? work.getBoundingClientRect() : bounds;
+  const width = reference.width + 10, height = reference.height + 10;
+  if (anchor === creator) {
+   // Match the Work cue in CSS pixels, even if this text link has a different hit box.
+   const label = document.createRange();
+   label.selectNodeContents(anchor);
+   const text = label.getBoundingClientRect();
+   const centerX = text.width ? (text.left + text.right) / 2 : (bounds.left + bounds.right) / 2;
+   const maxLeft = Math.max(1, innerWidth - width - 1);
+   const nearWork = Math.min(maxLeft, reference.right + 2);
+   const left = Math.min(maxLeft, Math.max(nearWork, centerX - width / 2));
+   outline.style.inset = ((bounds.height - height) / 2) + 'px auto auto ' + (left - bounds.left) + 'px';
+   outline.style.width = width + 'px';
+   outline.style.height = height + 'px';
+  }
   outline.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
   outline.setAttribute('aria-hidden', 'true');
   outline.setAttribute('focusable', 'false');
@@ -60,9 +74,9 @@
   thread.classList.add('cue-thread');
   thread.setAttribute('x', '1.75');
   thread.setAttribute('y', '1.75');
-  thread.setAttribute('width', String(bounds.width + 6.5));
-  thread.setAttribute('height', String(bounds.height + 6.5));
-  thread.setAttribute('rx', String((bounds.height + 6.5) / 2));
+  thread.setAttribute('width', String(width - 3.5));
+  thread.setAttribute('height', String(height - 3.5));
+  thread.setAttribute('rx', String((height - 3.5) / 2));
   thread.setAttribute('pathLength', '1');
 
   // A drafting stroke curls back toward the action, not the adjacent link.
