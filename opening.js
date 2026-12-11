@@ -376,12 +376,13 @@ function animatePage(target,push=false){
  const current=motionSurface(previous);
  const next=motionSurface(target);
  const toward=pageOrder.indexOf(target)>pageOrder.indexOf(previous)?1:-1;
+ const samePane = previous !== 'home' && target !== 'home';
  function go(animate){
   if(serial!==navSerial)return;
   if(push&&location.hash!=='#'+target)history.pushState(null,'','#'+target);
   displayPage({focus:true});
   if(animate&&next?.animate){
-   const frames=matchMedia('(max-width:650px)').matches?[{opacity:.28},{opacity:1}]:[{opacity:.28,transform:'translateX('+toward*8+'px)'},{opacity:1,transform:'none'}];
+   const frames=(samePane||matchMedia('(max-width:650px)').matches)?[{opacity:.28},{opacity:1}]:[{opacity:.28,transform:'translateX('+toward*8+'px)'},{opacity:1,transform:'none'}];
    const entering=next.animate(frames,{duration:235,easing:'cubic-bezier(.22,.63,.3,1)'});
    pageMotion=entering;
    entering.finished.catch(()=>{}).finally(()=>{if(pageMotion===entering)pageMotion=null});

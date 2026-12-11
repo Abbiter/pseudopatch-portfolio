@@ -489,3 +489,86 @@ html[data-lamp-night] body:not([data-intro]) .site-footer #replay{
 @media(prefers-reduced-motion:reduce){
  body:not([data-intro]) :is(.site-footer .mono,.site-footer #replay,.portfolio-header #nav-mark,#phone-replay){transition:none}
 }
+
+/* Keep a native scrollbar, but reserve its column before entering the scrollable About page. */
+html{
+ scrollbar-gutter:stable;
+ scrollbar-width:thin;
+ scrollbar-color:#9b8676 transparent;
+}
+html[data-lamp-night]{scrollbar-color:#756a60 transparent}
+@supports not (scrollbar-gutter:stable){
+ html{overflow-y:scroll}
+}
+@media(forced-colors:active){html,html[data-lamp-night]{scrollbar-color:auto}}
+
+/* Match About to the coordinates of the single glass pane in the Work reference. */
+.about-pin-stage{container-type:inline-size}
+.about-pin-glass{
+ --work-art-top:0px;
+ --work-art-height:min(calc(100cqw * .562799),100svh);
+ --work-art-unit:max(calc(100cqw / 1672),calc(var(--work-art-height) / 941));
+ --pane-side:max(0px,calc((100cqw - 1672 * var(--work-art-unit)) / 2 + 78.5 * var(--work-art-unit)));
+ --pane-top:max(57px,calc(var(--work-art-top) + (var(--work-art-height) - 941 * var(--work-art-unit)) / 2 + 129 * var(--work-art-unit)));
+ --pane-height:min(calc(725 * var(--work-art-unit)),calc(100svh - var(--pane-top) - 10px));
+ position:absolute;left:var(--pane-side);top:var(--pane-top);
+ width:calc(100% - 2 * var(--pane-side));height:var(--pane-height);max-height:none;
+ border-radius:calc(var(--work-art-unit) * 39);
+}
+@media(min-width:951px){
+ .work.work-reference-page{width:100%;height:auto;aspect-ratio:1672 / 941;max-height:100svh}
+}
+@media(min-width:651px) and (max-width:950px){
+ .about-pin-glass{
+  --work-art-top:58px;
+  --work-art-height:calc(clamp(550px,89svh,850px) - var(--work-art-top));
+ }
+}
+@media(max-width:650px){
+ :root{
+  --phone-work-stage:min(
+   calc(100svh - var(--portfolio-nav-height) - var(--phone-dock-room) - 10px),
+   max(383px,calc(100svh - var(--portfolio-nav-height) - var(--phone-dock-room) - 54px))
+  );
+ }
+ .work.work-reference-page{height:var(--phone-work-stage);min-height:var(--phone-work-stage)}
+ .about-pin-glass{
+  --pane-side:var(--phone-gutter);
+  --pane-top:calc(var(--portfolio-nav-height) + env(safe-area-inset-top) + 12px);
+  --pane-height:calc(var(--phone-work-stage) - 22px);
+  border-radius:25px;
+ }
+}
+@media(max-width:650px) and (max-height:650px){
+ .about-pin-visual .about-portrait{width:clamp(60px,18vw,76px)}
+ .about-pin-visual{padding-bottom:6px}
+ .about-pin-bio .about-lede{font-size:14px;line-height:1.3;margin-bottom:9px}
+ .about-pin-bio .about-eyebrow{margin-bottom:8px}
+ .about-pin-bio .about-disciplines{margin-bottom:7px}
+ .about-pin-bio .about-ctas a,.about-pin-bio .about-ctas button{min-height:38px}
+ .about-pin-pane{overflow-y:auto;overscroll-behavior-y:contain;align-content:safe center}
+}
+
+/* Same thin, translucent glass as Work, with only the warm ambient reflection on About. */
+.about-pin-glass,
+body:not([data-intro]) .work-reference-page .work-mobile-glass{
+ border:1px solid color-mix(in srgb,#fff7ebc9,#b5aaa072 var(--dusk));
+ background:linear-gradient(147deg,#fffbf449,transparent 34%,transparent 74%,#9f9ea019);
+ box-shadow:0 12px 38px #1515261f,inset 0 1px 0 #fbf6ef29,inset 0 6px 22px #ffffff0c;
+}
+html[data-lamp-night] .about-pin-glass,
+html[data-lamp-night] body:not([data-intro]) .work-reference-page .work-mobile-glass{
+ background:linear-gradient(147deg,#e6d3bf16,transparent 35%,transparent 72%,#a8978417);
+ box-shadow:0 12px 38px #100e1255,inset 0 1px 0 #ded2c62c,inset 0 6px 22px #d7c9b809;
+}
+.about-pin-glass{
+ -webkit-backdrop-filter:blur(14px) saturate(107%);
+ backdrop-filter:blur(14px) saturate(107%);
+}
+.about-pin-glass::before{
+ background:radial-gradient(ellipse 60% 39% at 7% var(--lamp-y),
+  #fff6e6 2%,#f4cca7b5 39%,transparent 84%);
+}
+@media(forced-colors:active){
+ .about-pin-glass{background:Canvas;border-color:CanvasText;backdrop-filter:none}
+}
