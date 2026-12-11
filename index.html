@@ -43,7 +43,7 @@ html[data-site-loading="drawing"] #nav-mark::after{
 }
 .preloader-study{
  position:absolute;width:min(90vw,550px);height:auto;overflow:visible;pointer-events:none;
- transform:translateY(-32px);transition:opacity .58s ease;
+ transform:translateY(-32px);transform-origin:0 0;transition:opacity .58s ease;
 }
 .study-guides{stroke:#6f89dc;stroke-width:1;opacity:.12}
 html[data-site-loading]:not([data-site-loading="armed"]) .study-guides{
@@ -67,7 +67,13 @@ html[data-site-loading]:not([data-site-loading="armed"]) .preloader-trace{
 @keyframes pp-study-guides{from{opacity:.12}to{opacity:.2}}
 html[data-site-loading="docking"] #site-preloader{pointer-events:none}
 html[data-site-loading="docking"] .preloader-paper,
-html[data-site-loading="docking"] .preloader-study{opacity:0}
+html[data-site-loading="docking"]:not([data-sketch-landing]) .preloader-study{opacity:0}
+/* Keep the original study above the hero until it has met the finished artwork. */
+html[data-sketch-landing] .preloader-study{transition:none}
+html[data-site-loading="docking"][data-sketch-landing] .study-guides{
+ animation:pp-guide-release .32s ease-out both;
+}
+@keyframes pp-guide-release{from{opacity:.2}to{opacity:0}}
 @keyframes pp-trace{to{stroke-dashoffset:0}}
 @keyframes pp-seat-dash{from{opacity:0;transform:scaleX(.1)}to{opacity:1;transform:none}}
 @media(max-width:650px){
@@ -133,7 +139,7 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
      performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
  const root = document.documentElement;
  const dwell = 2220, flightTime = 620, visibleLimit = 2900;
- let minimum, guard, paintFallback, paintObserver, flight;
+ let minimum, guard, paintFallback, paintObserver, flight, studyFlight, artReveal, desktopArt;
  let started = false, finished = false, docking = false;
  root.setAttribute('data-site-loading', 'armed');
 
@@ -146,6 +152,9 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
   paintObserver?.disconnect();
   clearTimeout(guard);
   flight?.cancel();
+  studyFlight?.cancel();
+  artReveal?.cancel();
+  root.removeAttribute('data-sketch-landing');
   document.getElementById('nav-mark')?.style.removeProperty('--pp-loader-transform');
   window.removeEventListener('keydown', expose, true);
   window.removeEventListener('pointerdown', expose, true);
@@ -155,12 +164,52 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
  }
  function motionChanged(event) { if (event.matches) expose(); }
  function resized() { if (docking) expose(); }
+ function landStudy() {
+  if (document.body.dataset.route !== 'home' || document.body.hasAttribute('data-intro')) return;
+  const study = document.querySelector('.preloader-study');
+  const compact = matchMedia('(max-width: 950px)').matches;
+  const artwork = document.querySelector(compact ? '.mobile-art' : '.reference-art');
+  const image = compact ? artwork : artwork?.querySelector('.hero-sculpture-image');
+  const readyImage = compact ? artwork : desktopArt;
+  if (!study || !artwork || !image || !readyImage?.complete || !readyImage.naturalWidth) return;
+
+  const source = study.getBoundingClientRect();
+  const frame = artwork.getBoundingClientRect();
+  if (!source.width || !frame.width || !frame.height) return;
+  // Register the sketch to the upper corners and base of the sculpture’s front face.
+  // Desktop and mobile use different crops of the same artwork.
+  const [w, h, left, top, right, peak, base] = compact
+   ? [910,717,158,185,656,33,672]
+   : [1672,941,903,282,1402,131,770];
+  const x = frame.left + left * frame.width / w;
+  const y = frame.top + top * frame.height / h;
+  const width = (right - left) * frame.width / w;
+  const height = (base - peak) * frame.height / h;
+  if (y >= innerHeight - 18 || y + height <= 0) return;
+  const sx = width / ((479 - 228) * source.width / 640);
+  const sy = height / ((269 - 54) * source.height / 350);
+  const dx = x - source.left - 228 * source.width / 640 * sx;
+  const dy = y - source.top - 32 - 101 * source.height / 350 * sy;
+  const target = `translate(${dx}px,${dy}px) scale(${sx},${sy})`;
+  root.setAttribute('data-sketch-landing', '');
+  studyFlight = study.animate([
+   {transform:'translate(0px,-32px) scale(1,1)',opacity:1,offset:0,
+    easing:'cubic-bezier(.42,0,.18,1)'},
+   {transform:target,opacity:.84,offset:.83,easing:'ease-out'},
+   {transform:target,opacity:0,offset:1}
+  ], {duration:flightTime,fill:'both'});
+  artReveal = image.animate([
+   {opacity:0,offset:0},{opacity:0,offset:.42,easing:'cubic-bezier(.44,0,.2,1)'},
+   {opacity:1,offset:1}
+  ], {duration:flightTime,fill:'both'});
+ }
  function dock() {
   if (finished || docking) return;
   const logo = document.getElementById('nav-mark');
   if (!logo || document.hidden) { expose(); return; }
   const from = logo.getBoundingClientRect();
   docking = true;
+  landStudy();
   root.setAttribute('data-site-loading', 'docking');
   const to = logo.getBoundingClientRect();
   if (!from.width || !from.height || !to.width || !to.height ||
@@ -202,6 +251,14 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
   } catch { paintObserver = null; }
  }
  document.addEventListener('DOMContentLoaded', () => {
+  if (!finished && document.body.dataset.route === 'home' &&
+      matchMedia('(min-width: 951px)').matches) {
+   const image = document.querySelector('.hero-sculpture-image');
+   if (image) {
+    desktopArt = new Image();
+    desktopArt.src = image.getAttribute('href');
+   }
+  }
   if (started || finished) return;
   if (paintObserver) paintFallback = setTimeout(beginDrawing, 200);
   else requestAnimationFrame(() => requestAnimationFrame(beginDrawing));
@@ -294,7 +351,7 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
 </defs>
 <rect width="1672" height="941" fill="url(#hero-wall)"/>
 <rect y="845" width="1672" height="96" fill="url(#hero-floor)"/>
-<image href="assets/home-reference.webp" width="1672" height="941" mask="url(#reference-clean)"/><g class="home-energy" aria-hidden="true" fill="none" stroke-linecap="round">
+<image class="hero-sculpture-image" href="assets/home-reference.webp" width="1672" height="941" mask="url(#reference-clean)"/><g class="home-energy" aria-hidden="true" fill="none" stroke-linecap="round">
  <path class="home-energy-rail" pathLength="1000" d="M0 777 C115 776 293 770 381 770 C450 769 461 741 502 723 C550 697 638 706 755 703 L947 701 C996 701 1028 673 1029 617 L1029 542 C1028 499 1046 479 1094 463 L1187 439"/>
  <path class="home-energy-rail energy-tail" pathLength="1000" d="M1460 391 L1672 345"/>
  </g>
