@@ -19,6 +19,16 @@
  };
 
  const stone=document.getElementById('stone-direction');
+ const stoneChannels=document.querySelectorAll('.home-stone-tone-channel');
+ const grainCurve=[0,.091,.168,.279,.413,.553,.708,.868,1];
+ function preserveGrain(p){
+  const strength=Math.min(1,p*1.22);
+  root.toggleAttribute('data-stone-graded',strength>.003);
+  if(strength<=.003)return;
+  const table=grainCurve.map((y,i)=>(i/8+(y-i/8)*strength).toFixed(4)).join(' ');
+  stoneChannels.forEach(channel=>channel.setAttribute('tableValues',table));
+ }
+
  const sheen=document.getElementById('sheen-at-source');
  const golds=['rear-gold-glint','rear-gold-glint-compact'].map(id=>document.getElementById(id));
  const work=document.getElementById('cat-warm-to-shadow');
@@ -66,6 +76,7 @@
   v('--cast-core',(.17+.13*pass-.04*p).toFixed(4));
   v('--ground-cobalt',(.44+.35*p).toFixed(4));
   if(document.body.dataset.route==='home'||!document.body.dataset.route){
+   preserveGrain(p);
    const vectors=Object.fromEntries(Object.entries(solids).map(([key,shape])=>[key,castPoints(shape,p)]));
    for(const path of castPaths)path.setAttribute('d',vectors[path.dataset.groundShadow]);
   }

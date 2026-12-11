@@ -639,3 +639,22 @@ html[data-lamp-night] body:not([data-intro]) .work-reference-page .work-mobile-g
   filter:none;
  }
 }
+
+/* Preserve stone grain with a per-pixel tone curve, not another translucent dark veil. */
+.stone-render-defs{position:absolute;pointer-events:none}
+html[data-stone-graded] body[data-reference-home]:not([data-intro]) .hero-sculpture-image{
+ filter:url(#home-stone-tone);
+}
+.relight-home .stone-form-front{opacity:calc(var(--material-shadow,0)*.72)}
+.relight-home .moving-stone-sheen{opacity:calc(var(--marble-sheen,0)*.68)}
+@media(max-width:950px){
+ html[data-stone-graded] body[data-reference-home]:not([data-intro]) #home .mobile-art-stack .mobile-art,
+ html[data-stone-graded][data-lamp-night] body[data-reference-home]:not([data-intro]) #home .mobile-art-stack .mobile-art{
+  filter:url(#home-stone-tone);
+ }
+ .mobile-stone-grade{
+  background:
+   radial-gradient(ellipse 55% 65% at 65% 49%,#201a2217,#211d2a77 77%,#191921bd),
+   radial-gradient(ellipse 63% 56% at 12% var(--lamp-y),transparent 15%,#251f291e 68%,#1b172435);
+ }
+}
