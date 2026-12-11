@@ -70,6 +70,7 @@ html[data-site-loading="docking"] .preloader-paper,
 html[data-site-loading="docking"]:not([data-sketch-landing]) .preloader-study{opacity:0}
 /* Keep the original study above the hero until it has met the finished artwork. */
 html[data-sketch-landing] .preloader-study{transition:none}
+html[data-sketch-landing] .preloader-paper{transition-duration:.86s}
 html[data-site-loading="docking"][data-sketch-landing] .study-guides{
  animation:pp-guide-release .32s ease-out both;
 }
@@ -138,7 +139,9 @@ html[data-site-loading="docking"][data-sketch-landing] .study-guides{
  if (motion.matches || !Element.prototype.animate ||
      performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
  const root = document.documentElement;
- const dwell = 2220, flightTime = 620, visibleLimit = 2900;
+ const dwell = 2220, flightTime = 620;
+ const homeDwell = 1980, sketchTravel = 500, sketchHold = 500;
+ const sketchDuration = sketchTravel + sketchHold, visibleLimit = 3120;
  let minimum, guard, paintFallback, paintObserver, flight, studyFlight, artReveal, desktopArt;
  let started = false, finished = false, docking = false;
  root.setAttribute('data-site-loading', 'armed');
@@ -192,16 +195,19 @@ html[data-site-loading="docking"][data-sketch-landing] .study-guides{
   const dy = y - source.top - 32 - 101 * source.height / 350 * sy;
   const target = `translate(${dx}px,${dy}px) scale(${sx},${sy})`;
   root.setAttribute('data-sketch-landing', '');
+  const landed = sketchTravel / sketchDuration;
   studyFlight = study.animate([
    {transform:'translate(0px,-32px) scale(1,1)',opacity:1,offset:0,
     easing:'cubic-bezier(.42,0,.18,1)'},
-   {transform:target,opacity:.84,offset:.83,easing:'ease-out'},
+   {transform:target,opacity:.84,offset:landed},
+   {transform:target,opacity:.84,offset:(sketchTravel + 230) / sketchDuration,easing:'ease-in-out'},
    {transform:target,opacity:0,offset:1}
-  ], {duration:flightTime,fill:'both'});
+  ], {duration:sketchDuration,fill:'both'});
   artReveal = image.animate([
-   {opacity:0,offset:0},{opacity:0,offset:.42,easing:'cubic-bezier(.44,0,.2,1)'},
+   {opacity:0,offset:0},
+   {opacity:0,offset:(sketchTravel - 35) / sketchDuration,easing:'cubic-bezier(.4,0,.25,1)'},
    {opacity:1,offset:1}
-  ], {duration:flightTime,fill:'both'});
+  ], {duration:sketchDuration,fill:'both'});
  }
  function dock() {
   if (finished || docking) return;
@@ -220,7 +226,7 @@ html[data-site-loading="docking"][data-sketch-landing] .study-guides{
      from.width / to.width + ',' + from.height / to.height + ')'},
    {transform:'translate(0px,0px) scale(1,1)'}
   ], {duration:flightTime,easing:'cubic-bezier(.45,.04,.18,1)',fill:'both'});
-  flight.finished.then(expose, expose);
+  Promise.all([flight.finished, studyFlight?.finished, artReveal?.finished]).then(expose, expose);
  }
  function beginDrawing() {
   if (started || finished) return;
@@ -239,7 +245,7 @@ html[data-site-loading="docking"][data-sketch-landing] .study-guides{
   paintObserver?.disconnect();
   root.setAttribute('data-site-loading', 'drawing');
   // The beats use one clock. Slow images never stretch or compress them.
-  minimum = setTimeout(dock, dwell);
+  minimum = setTimeout(dock, document.body.dataset.route === 'home' ? homeDwell : dwell);
   guard = setTimeout(expose, visibleLimit);
  }
  if (window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {
