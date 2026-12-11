@@ -20,23 +20,41 @@ html[data-site-loading] #nav-mark{opacity:0}
  transition:opacity .52s cubic-bezier(.38,0,.19,1);
 }
 .preloader-study{
- position:absolute;width:min(82vw,555px);height:auto;overflow:visible;pointer-events:none;
- opacity:.78;transition:opacity .28s ease;
+ position:absolute;width:min(90vw,550px);height:auto;overflow:visible;pointer-events:none;
+ transform:translateY(-32px);transition:opacity .4s ease;
 }
-.preloader-trace{
- stroke-dasharray:1;stroke-dashoffset:1;
- animation:pp-trace .73s cubic-bezier(.28,.63,.29,1) .04s forwards;
+.study-guides{stroke:#6f89dc;stroke-width:1;opacity:0}
+html[data-site-loading]:not([data-site-loading="armed"]) .study-guides{
+ animation:pp-study-guides .48s ease both;
+}
+.study-blue{stroke:#204bda}
+.study-blue path,.study-guides path{vector-effect:non-scaling-stroke}
+.preloader-trace{stroke-dasharray:1;stroke-dashoffset:1;stroke-width:1.75}
+.study-edge{stroke-width:2.1}
+.study-depth{stroke:#4669cc;stroke-opacity:.74}
+.study-glyph{stroke-width:1.6}
+.study-thread{stroke:#204bda;stroke-width:2.65}
+html[data-site-loading]:not([data-site-loading="armed"]) .preloader-trace{
+ animation:pp-trace var(--draw-time) cubic-bezier(.25,.50,.22,1) var(--draw-delay) both;
 }
 .preloader-mark{
  display:inline-block;white-space:nowrap;transform-origin:0 50%;
+ margin-top:clamp(175px,52vw,280px);
  font:700 clamp(36px,9vw,60px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.058em;
 }
-.preloader-mark span{display:inline-block;animation:pp-seat-word .52s cubic-bezier(.2,.65,.3,1) both}
+.preloader-mark span,.preloader-mark i{display:inline-block;opacity:0}
 .preloader-mark i{
- display:inline-block;width:.64em;height:.07em;margin-left:.27em;border-radius:20px;
+ width:.64em;height:.07em;margin-left:.27em;border-radius:20px;
  vertical-align:-.035em;background:#204bda;transform-origin:left;
- animation:pp-seat-dash .4s cubic-bezier(.22,.66,.3,1) .34s both;
 }
+html[data-site-loading]:not([data-site-loading="armed"]) .preloader-mark span{
+ animation:pp-seat-word .42s cubic-bezier(.2,.65,.3,1) .93s both;
+}
+html[data-site-loading]:not([data-site-loading="armed"]) .preloader-mark i{
+ animation:pp-seat-dash .3s cubic-bezier(.22,.66,.3,1) 1.11s both;
+}
+@keyframes pp-study-guides{from{opacity:0}to{opacity:.2}}
+html[data-site-loading="docking"] #site-preloader{pointer-events:none}
 html[data-site-loading="docking"] .preloader-paper,
 html[data-site-loading="docking"] .preloader-study{opacity:0}
 @keyframes pp-trace{to{stroke-dashoffset:0}}
@@ -57,10 +75,10 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
  if (motion.matches || !Element.prototype.animate ||
      performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
  const root = document.documentElement;
- const dwell = 900, latestDock = 1720, flightTime = 520;
+ const dwell = 1580, latestDock = 2250, flightTime = 520;
  let minimum, slow, guard, flight, finished = false, docking = false;
  let ready = document.readyState === 'complete', held = false;
- root.setAttribute('data-site-loading', 'drawing');
+ root.setAttribute('data-site-loading', 'armed');
 
  function expose() {
   if (finished) return;
@@ -106,6 +124,7 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
   }
   requestAnimationFrame(() => {
    if (finished) return;
+   root.setAttribute('data-site-loading', 'drawing');
    minimum = setTimeout(() => { held = true; maybeDock(); }, dwell);
   });
  }
@@ -124,9 +143,23 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
 <link rel="stylesheet" href="style.css?v=phone-glass-1"><link rel="stylesheet" href="phone-replay.css?v=1"><noscript><style>.home{visibility:visible!important;opacity:1!important;position:relative!important}.footer-actions{display:none!important}.portfolio-links a[href="#work"],.portfolio-links a[href="#about"],.site-actions{display:none!important}</style></noscript>
 <div id="site-preloader" aria-hidden="true">
  <div class="preloader-paper"></div>
- <svg class="preloader-study" viewBox="0 0 560 224" fill="none">
-  <path d="M21 158H539M68 151V165M492 151V165M280 154V162" stroke="#977249" stroke-opacity=".25" vector-effect="non-scaling-stroke"/>
-  <path class="preloader-trace" pathLength="1" d="M22 158H157C192 158 193 144 193 126V91A87 87 0 0 1 367 91V127C367 145 369 158 405 158H538" stroke="#204bda" stroke-opacity=".38" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+ <svg class="preloader-study" viewBox="0 0 640 350" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g class="study-guides">
+   <path d="M33 300H610M93 278H521M112 320L490 240M63 261L520 284"/>
+   <path d="M225 100V314M479 54V314M160 276V74" stroke-dasharray="3 6"/>
+  </g>
+  <g class="study-blue">
+   <path class="preloader-trace study-depth" pathLength="1" style="--draw-delay:90ms;--draw-time:680ms"
+    d="M163 268V79L205 55V264M205 55l14 9v185 M228 101l32-14L511 39l-32 15 M511 39v213l-32 17 M253 271v-65c0-36 18-66 45-83"/>
+   <path class="preloader-trace study-edge" pathLength="1" style="--draw-delay:40ms;--draw-time:740ms"
+    d="M228 276V101L479 54V269L408 272V190C408 146 380 123 344 132C310 140 285 169 285 204V274L228 276Z"/>
+   <path class="preloader-trace study-depth" pathLength="1" style="--draw-delay:390ms;--draw-time:610ms"
+    d="M99 238L249 217L306 193C295 228 271 252 233 261L99 282Z M99 282L114 296L247 275C281 267 310 240 319 209L306 193 M249 217l15 15"/>
+   <path class="preloader-trace study-glyph" pathLength="1" style="--draw-delay:670ms;--draw-time:340ms"
+    d="M415 104l-13 12 13 7 M432 96l-12 37 M440 98l13 6-13 13 M143 248l12 4-12 9m21-2 12-2"/>
+   <path class="preloader-trace study-thread" pathLength="1" style="--draw-delay:600ms;--draw-time:680ms"
+    d="M34 300H112C137 300 143 285 164 282l72-10C257 269 271 257 271 238v-16c0-22 21-30 47-36L606 106"/>
+  </g>
  </svg>
  <div id="preloader-mark" class="preloader-mark"><span>PseudoPatch</span><i></i></div>
 </div>
