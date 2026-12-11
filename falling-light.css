@@ -347,3 +347,16 @@ html[data-lamp-saved]{
  --about-rim:.73;--about-warm:0;--portrait-shadow:.54;--portrait-rim-y:68%;--portrait-angle:191deg;--shade-level:.81;
  --card-shadow-x:34px;--card-shadow-y:9px;--card-shadow-blur:70px;
 }
+
+/* Clean ground replaces the photograph's baked shadows. Keep antialiasing around the foundations. */
+.hero-ground-stage .ground-ambient-contact{opacity:.34}
+.hero-ground-stage .ground-shape{opacity:var(--cast-ink,.45)}
+.hero-ground-stage .ground-core{opacity:var(--cast-core,.23)}
+.hero-ground-stage .ground-cobalt-bounce{opacity:var(--ground-cobalt,.44)}
+.hero-ground-stage .compact-floor-grade{display:none}
+@media(max-width:950px){
+ body[data-reference-home]:not([data-intro]) #home .mobile-art{
+  clip-path:polygon(0 0,100% 0,100% 91.7%,93.65% 91.7%,93.65% 92.9%,78.8% 93.7%,72.2% 94.2%,31% 93.9%,1.1% 95.2%,0 95.2%);
+ }
+}
+.compact-ground .compact-floor-grade{display:block;opacity:var(--wall-shadow,0)}

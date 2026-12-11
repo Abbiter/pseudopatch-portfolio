@@ -288,7 +288,7 @@ html[data-site-loading="docking"][data-sketch-landing] .study-guides{
  guard = setTimeout(expose, 5000);
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=phone-glass-1"><link rel="stylesheet" href="phone-replay.css?v=1"><link rel="stylesheet" href="falling-light.css?v=1"><noscript><style>.home{visibility:visible!important;opacity:1!important;position:relative!important}.footer-actions{display:none!important}.portfolio-links a[href="#work"],.portfolio-links a[href="#about"],.site-actions{display:none!important}</style></noscript>
+<link rel="stylesheet" href="style.css?v=phone-glass-1"><link rel="stylesheet" href="phone-replay.css?v=1"><link rel="stylesheet" href="falling-light.css?v=2"><noscript><style>.home{visibility:visible!important;opacity:1!important;position:relative!important}.footer-actions{display:none!important}.portfolio-links a[href="#work"],.portfolio-links a[href="#about"],.site-actions{display:none!important}</style></noscript>
 <div id="site-preloader" aria-hidden="true">
  <div class="preloader-paper"></div>
  <svg class="preloader-study" viewBox="0 0 640 350" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -404,14 +404,58 @@ html[data-site-loading="docking"][data-sketch-landing] .study-guides{
   <stop offset=".45" stop-color="#ffc291" stop-opacity=".24"/>
   <stop offset="1" stop-color="#e7ac83" stop-opacity="0"/>
  </radialGradient>
- <filter id="home-shadow-soft"><feGaussianBlur stdDeviation="13"/></filter>
  <filter id="cobalt-glow"><feGaussianBlur stdDeviation="5"/></filter>
  <path id="home-cobalt" d="M1 775 C120 775 306 772 381 770 C453 769 462 742 505 722 C557 696 645 706 755 702 L947 700 C996 700 1028 674 1029 618 L1029 540 C1028 500 1045 480 1094 463 L1187 439 M1460 391L1672 345"/>
  <clipPath id="stone-front-lit"><path d="M903 282L1402 131V773H1033C1181 724 1263 560 1203 433C1148 339 1031 286 903 345Z"/></clipPath>
 </defs>
+<defs>
+ <clipPath id="cast-ground"><path d="M0 778L534 771L755 780L1027 770L1028 767L1402 772L1461 769L1597 763L1597 754H1672V941H0Z"/></clipPath>
+ <linearGradient id="clean-floor-color" x2="100%" y2="0%">
+  <stop stop-color="#f8e9e2"/><stop offset=".51" stop-color="#f3e4dc"/><stop offset="1" stop-color="#edddd5"/>
+ </linearGradient>
+ <linearGradient id="clean-floor-light" x1="0" x2="0" y1="0" y2="1">
+  <stop stop-color="#fff5ed" stop-opacity=".46"/><stop offset=".68" stop-color="#fff8f0" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="clean-floor-fade-left" gradientUnits="userSpaceOnUse" x1="389" x2="535" y1="0" y2="0">
+  <stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/>
+ </linearGradient>
+ <mask id="clean-floor-join" maskUnits="userSpaceOnUse" x="0" y="743" width="1672" height="198">
+  <rect y="743" width="1672" height="198" fill="url(#clean-floor-fade-left)"/>
+ </mask>
+ <filter id="cast-contact-blur" x="-30%" y="-90%" width="160%" height="280%"><feGaussianBlur stdDeviation="2.1"/></filter>
+ <filter id="cast-shape-blur" x="-30%" y="-90%" width="160%" height="280%"><feGaussianBlur stdDeviation="7.5"/></filter>
+ <filter id="cast-penumbra-blur" x="-40%" y="-135%" width="180%" height="370%"><feGaussianBlur stdDeviation="14.5"/></filter>
+ <linearGradient id="cast-distance" x1="0%" y1="0%" x2="88%" y2="86%">
+  <stop stop-color="#231a2a" stop-opacity=".96"/><stop offset=".53" stop-color="#282035" stop-opacity=".70"/>
+  <stop offset="1" stop-color="#282035" stop-opacity=".16"/>
+ </linearGradient>
+ <radialGradient id="cast-blue-reflection">
+  <stop stop-color="#1b4fe9" stop-opacity=".59"/><stop offset=".44" stop-color="#4777ff" stop-opacity=".39"/><stop offset="1" stop-color="#505aee" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<g class="hero-ground-stage" clip-path="url(#cast-ground)" aria-hidden="true">
+ <g mask="url(#clean-floor-join)">
+  <rect y="751" width="1672" height="190" fill="url(#clean-floor-color)"/>
+  <rect y="751" width="1672" height="190" fill="url(#clean-floor-light)"/>
+  <rect y="751" width="1672" height="190" class="compact-floor-grade" fill="#181923"/>
+  <g class="ground-ambient-contact" fill="none" stroke="#1d131b" stroke-linecap="round" filter="url(#cast-contact-blur)">
+   <path d="M535 773L755 780L1027 771M1034 769L1399 773M1401 773L1598 765" stroke-width="4.4"/>
+  </g>
+  <g class="ground-shape" fill="url(#cast-distance)" filter="url(#cast-penumbra-blur)">
+   <path data-ground-shadow="brick" d="M535 772L755 780L1027 770L1058 782L800 796L555 780Z"/>
+   <path data-ground-shadow="arch" d="M1031 766L1460 769L1541 797L1120 797Z"/>
+   <path data-ground-shadow="rear" d="M1458 769L1598 762L1636 774L1495 782Z"/>
+  </g>
+  <g class="ground-core" fill="url(#cast-distance)" filter="url(#cast-shape-blur)">
+   <path data-ground-shadow="brick" d="M535 772L755 780L1027 770L1058 782L800 796L555 780Z"/>
+   <path data-ground-shadow="arch" d="M1031 766L1460 769L1541 797L1120 797Z"/>
+   <path data-ground-shadow="rear" d="M1458 769L1598 762L1636 774L1495 782Z"/>
+  </g>
+  <ellipse class="ground-cobalt-bounce" cx="1005" cy="779" rx="295" ry="31" fill="url(#cast-blue-reflection)"/>
+ </g>
+</g>
 <g class="relight-home" aria-hidden="true">
  <rect width="1672" height="941" class="relight-room" fill="#171823" mask="url(#room-with-stone-cutout)"/>
- <ellipse class="home-cast" cx="1243" cy="770" rx="268" ry="26" fill="#090914" filter="url(#home-shadow-soft)"/>
  <path class="stone-form-front" fill="url(#stone-direction)" d="M903 282L1402 131V773H1033C1181 724 1263 560 1203 433C1148 339 1031 286 903 345Z"/>
  <path class="stone-form-side" fill="#110e1b" d="M1402 131L1461 160V768L1402 773Z"/>
  <path class="stone-form-inner" fill="#0e1016" d="M903 345C1030 286 1147 339 1203 433C1166 370 1095 359 1064 398C1036 432 1029 481 1032 574L903 550Z"/>
@@ -501,7 +545,7 @@ html[data-site-loading="docking"][data-sketch-landing] .study-guides{
  </g>
 </g>
 </svg>
-<div class="site-lamp home-lamp" aria-hidden="true"></div><div class="reference-copy"><p class="reference-kicker">Independent development</p><h1 id="hero-heading" tabindex="-1"><span class="heading-ink">Practical apps.</span> <em>Less manual work.</em></h1>
+<div class="site-lamp home-lamp" aria-hidden="true"></div><div class="reference-copy"><h1 id="hero-heading" tabindex="-1"><span class="heading-ink">Practical apps.</span> <em>Less manual work.</em></h1>
 <p class="reference-lede">PseudoPatch is the software portfolio<br class="desktop-break"> of Larona Mothame.</p>
 <div class="site-actions"><a class="primary" href="#work">Explore the work</a><a class="home-about" href="#about">Meet the creator</a></div></div>
 <div class="mobile-art-stack"><img class="mobile-art" fetchpriority="high" decoding="async" src="assets/architectural-hero.webp" alt="Architectural sculpture in stone, gold and black, threaded with a cobalt-blue line"><div class="mobile-stone-grade" aria-hidden="true"></div><svg class="mobile-energy" viewBox="0 0 910 717" preserveAspectRatio="none" aria-hidden="true"><defs> <path id="gold-slate-face-compact" d="M862 199Q917 155 992 125Q994 124 995 127V255L904 282V543L862 536Z"/>
@@ -525,7 +569,56 @@ html[data-site-loading="docking"][data-sketch-landing] .study-guides{
  <filter id="engraving-soft-compact" x="-30%" y="-30%" width="160%" height="160%">
   <feGaussianBlur stdDeviation="6"/>
  </filter>
-</defs><g id="material-specular-passes-compact" transform="translate(-745 -98)" aria-hidden="true">
+</defs><g class="compact-ground" transform="translate(-745 -98)" mask="url(#compact-ground-end)"><defs>
+ <linearGradient id="compact-floor-fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="801" y2="815"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="compact-ground-end" maskUnits="userSpaceOnUse" x="0" y="742" width="1672" height="73"><rect y="742" width="1672" height="73" fill="url(#compact-floor-fade)"/></mask>
+
+ <clipPath id="cast-ground-compact"><path d="M0 778L534 771L755 780L1027 770L1028 767L1402 772L1461 769L1597 763L1597 754H1672V941H0Z"/></clipPath>
+ <linearGradient id="clean-floor-color-compact" x2="100%" y2="0%">
+  <stop stop-color="#f8e9e2"/><stop offset=".51" stop-color="#f3e4dc"/><stop offset="1" stop-color="#edddd5"/>
+ </linearGradient>
+ <linearGradient id="clean-floor-light-compact" x1="0" x2="0" y1="0" y2="1">
+  <stop stop-color="#fff5ed" stop-opacity=".46"/><stop offset=".68" stop-color="#fff8f0" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="clean-floor-fade-left-compact" gradientUnits="userSpaceOnUse" x1="389" x2="535" y1="0" y2="0">
+  <stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/>
+ </linearGradient>
+ <mask id="clean-floor-join-compact" maskUnits="userSpaceOnUse" x="0" y="743" width="1672" height="198">
+  <rect y="743" width="1672" height="198" fill="url(#clean-floor-fade-left-compact)"/>
+ </mask>
+ <filter id="cast-contact-blur-compact" x="-30%" y="-90%" width="160%" height="280%"><feGaussianBlur stdDeviation="2.1"/></filter>
+ <filter id="cast-shape-blur-compact" x="-30%" y="-90%" width="160%" height="280%"><feGaussianBlur stdDeviation="7.5"/></filter>
+ <filter id="cast-penumbra-blur-compact" x="-40%" y="-135%" width="180%" height="370%"><feGaussianBlur stdDeviation="14.5"/></filter>
+ <linearGradient id="cast-distance-compact" x1="0%" y1="0%" x2="88%" y2="86%">
+  <stop stop-color="#231a2a" stop-opacity=".96"/><stop offset=".53" stop-color="#282035" stop-opacity=".70"/>
+  <stop offset="1" stop-color="#282035" stop-opacity=".16"/>
+ </linearGradient>
+ <radialGradient id="cast-blue-reflection-compact">
+  <stop stop-color="#1b4fe9" stop-opacity=".59"/><stop offset=".44" stop-color="#4777ff" stop-opacity=".39"/><stop offset="1" stop-color="#505aee" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<g class="hero-ground-stage" clip-path="url(#cast-ground-compact)" aria-hidden="true">
+ <g mask="url(#clean-floor-join-compact)">
+  <rect y="751" width="1672" height="190" fill="url(#clean-floor-color-compact)"/>
+  <rect y="751" width="1672" height="190" fill="url(#clean-floor-light-compact)"/>
+  <rect y="751" width="1672" height="190" class="compact-floor-grade" fill="#181923"/>
+  <g class="ground-ambient-contact" fill="none" stroke="#1d131b" stroke-linecap="round" filter="url(#cast-contact-blur-compact)">
+   <path d="M535 773L755 780L1027 771M1034 769L1399 773M1401 773L1598 765" stroke-width="4.4"/>
+  </g>
+  <g class="ground-shape" fill="url(#cast-distance-compact)" filter="url(#cast-penumbra-blur-compact)">
+   <path data-ground-shadow="brick" d="M535 772L755 780L1027 770L1058 782L800 796L555 780Z"/>
+   <path data-ground-shadow="arch" d="M1031 766L1460 769L1541 797L1120 797Z"/>
+   <path data-ground-shadow="rear" d="M1458 769L1598 762L1636 774L1495 782Z"/>
+  </g>
+  <g class="ground-core" fill="url(#cast-distance-compact)" filter="url(#cast-shape-blur-compact)">
+   <path data-ground-shadow="brick" d="M535 772L755 780L1027 770L1058 782L800 796L555 780Z"/>
+   <path data-ground-shadow="arch" d="M1031 766L1460 769L1541 797L1120 797Z"/>
+   <path data-ground-shadow="rear" d="M1458 769L1598 762L1636 774L1495 782Z"/>
+  </g>
+  <ellipse class="ground-cobalt-bounce" cx="1005" cy="779" rx="295" ry="31" fill="url(#cast-blue-reflection-compact)"/>
+ </g>
+</g>
+</g><g id="material-specular-passes-compact" transform="translate(-745 -98)" aria-hidden="true">
  <g class="gold-panel-material" clip-path="url(#gold-panel-cut-compact)">
   <use href="#gold-slate-face-compact" fill="url(#gold-satin-compact)"/>
   <g><path d="M915.3 123v425" stroke="#221108" stroke-width="1.27" opacity="0.07"/><path d="M945.8 123v425" stroke="#fff0bf" stroke-width="1.05" opacity="0.13"/><path d="M976.2 123v425" stroke="#fff0bf" stroke-width="0.46" opacity="0.16"/><path d="M994.9 123v425" stroke="#221108" stroke-width="0.47" opacity="0.07"/><path d="M885.2 123v425" stroke="#fff0bf" stroke-width="1.02" opacity="0.11"/><path d="M880.7 123v425" stroke="#fff0bf" stroke-width="0.81" opacity="0.07"/><path d="M977.4 123v425" stroke="#221108" stroke-width="1.27" opacity="0.06"/><path d="M895.2 123v425" stroke="#fff0bf" stroke-width="0.55" opacity="0.20"/><path d="M985.3 123v425" stroke="#fff0bf" stroke-width="1.34" opacity="0.22"/><path d="M948.8 123v425" stroke="#221108" stroke-width="1.14" opacity="0.17"/><path d="M865.4 123v425" stroke="#fff0bf" stroke-width="0.72" opacity="0.13"/><path d="M913.6 123v425" stroke="#fff0bf" stroke-width="0.84" opacity="0.13"/><path d="M913.2 123v425" stroke="#221108" stroke-width="0.77" opacity="0.07"/><path d="M903.7 123v425" stroke="#fff0bf" stroke-width="0.34" opacity="0.19"/><path d="M879.8 123v425" stroke="#fff0bf" stroke-width="0.41" opacity="0.14"/><path d="M900.3 123v425" stroke="#221108" stroke-width="1.34" opacity="0.14"/><path d="M911.0 123v425" stroke="#fff0bf" stroke-width="0.81" opacity="0.04"/><path d="M910.1 123v425" stroke="#fff0bf" stroke-width="0.97" opacity="0.10"/><path d="M914.1 123v425" stroke="#221108" stroke-width="1.04" opacity="0.10"/><path d="M931.6 123v425" stroke="#fff0bf" stroke-width="0.67" opacity="0.14"/><path d="M925.7 123v425" stroke="#fff0bf" stroke-width="1.33" opacity="0.15"/><path d="M969.1 123v425" stroke="#221108" stroke-width="1.18" opacity="0.17"/><path d="M866.6 123v425" stroke="#fff0bf" stroke-width="0.57" opacity="0.10"/><path d="M922.3 123v425" stroke="#fff0bf" stroke-width="1.06" opacity="0.18"/><path d="M872.8 123v425" stroke="#221108" stroke-width="0.65" opacity="0.06"/><path d="M866.2 123v425" stroke="#fff0bf" stroke-width="0.53" opacity="0.14"/><path d="M994.3 123v425" stroke="#fff0bf" stroke-width="1.11" opacity="0.16"/><path d="M920.5 123v425" stroke="#221108" stroke-width="0.46" opacity="0.11"/><path d="M913.5 123v425" stroke="#fff0bf" stroke-width="1.33" opacity="0.21"/><path d="M960.2 123v425" stroke="#fff0bf" stroke-width="0.46" opacity="0.16"/><path d="M995.0 123v425" stroke="#221108" stroke-width="0.64" opacity="0.17"/><path d="M944.4 123v425" stroke="#fff0bf" stroke-width="1.25" opacity="0.09"/><path d="M899.7 123v425" stroke="#fff0bf" stroke-width="1.28" opacity="0.20"/><path d="M887.4 123v425" stroke="#221108" stroke-width="0.36" opacity="0.15"/><path d="M905.7 123v425" stroke="#fff0bf" stroke-width="0.73" opacity="0.08"/><path d="M943.1 123v425" stroke="#fff0bf" stroke-width="0.88" opacity="0.07"/><path d="M915.5 123v425" stroke="#221108" stroke-width="1.05" opacity="0.14"/><path d="M895.0 123v425" stroke="#fff0bf" stroke-width="0.36" opacity="0.20"/><path d="M985.2 123v425" stroke="#fff0bf" stroke-width="0.65" opacity="0.11"/><path d="M980.1 123v425" stroke="#221108" stroke-width="0.78" opacity="0.10"/><path d="M954.2 123v425" stroke="#fff0bf" stroke-width="1.17" opacity="0.11"/><path d="M906.7 123v425" stroke="#fff0bf" stroke-width="0.65" opacity="0.11"/><path d="M912.0 123v425" stroke="#221108" stroke-width="0.64" opacity="0.07"/><path d="M905.5 123v425" stroke="#fff0bf" stroke-width="1.09" opacity="0.21"/><path d="M965.5 123v425" stroke="#fff0bf" stroke-width="0.54" opacity="0.20"/><path d="M972.8 123v425" stroke="#221108" stroke-width="0.51" opacity="0.07"/><path d="M874.7 123v425" stroke="#fff0bf" stroke-width="0.79" opacity="0.17"/><path d="M952.7 123v425" stroke="#fff0bf" stroke-width="1.36" opacity="0.08"/><path d="M922.6 123v425" stroke="#221108" stroke-width="0.99" opacity="0.07"/><path d="M889.4 123v425" stroke="#fff0bf" stroke-width="0.49" opacity="0.18"/><path d="M902.6 123v425" stroke="#fff0bf" stroke-width="1.03" opacity="0.17"/><path d="M932.3 123v425" stroke="#221108" stroke-width="0.50" opacity="0.06"/><path d="M984.7 123v425" stroke="#fff0bf" stroke-width="0.90" opacity="0.10"/><path d="M955.1 123v425" stroke="#fff0bf" stroke-width="0.64" opacity="0.09"/><path d="M979.4 123v425" stroke="#221108" stroke-width="0.73" opacity="0.16"/><path d="M918.1 123v425" stroke="#fff0bf" stroke-width="0.87" opacity="0.04"/><path d="M965.7 123v425" stroke="#fff0bf" stroke-width="0.73" opacity="0.22"/><path d="M950.8 123v425" stroke="#221108" stroke-width="1.14" opacity="0.16"/><path d="M904.3 123v425" stroke="#fff0bf" stroke-width="1.15" opacity="0.08"/><path d="M917.9 123v425" stroke="#fff0bf" stroke-width="1.09" opacity="0.17"/><path d="M921.1 123v425" stroke="#221108" stroke-width="0.55" opacity="0.11"/><path d="M917.6 123v425" stroke="#fff0bf" stroke-width="1.18" opacity="0.18"/><path d="M894.2 123v425" stroke="#fff0bf" stroke-width="1.17" opacity="0.09"/><path d="M981.0 123v425" stroke="#221108" stroke-width="0.66" opacity="0.09"/><path d="M971.8 123v425" stroke="#fff0bf" stroke-width="1.18" opacity="0.07"/><path d="M923.7 123v425" stroke="#fff0bf" stroke-width="0.65" opacity="0.08"/><path d="M903.5 123v425" stroke="#221108" stroke-width="0.55" opacity="0.10"/><path d="M957.1 123v425" stroke="#fff0bf" stroke-width="0.34" opacity="0.07"/><path d="M894.2 123v425" stroke="#fff0bf" stroke-width="1.30" opacity="0.12"/><path d="M865.2 123v425" stroke="#221108" stroke-width="0.63" opacity="0.15"/><path d="M901.4 123v425" stroke="#fff0bf" stroke-width="1.36" opacity="0.14"/><path d="M865.1 123v425" stroke="#fff0bf" stroke-width="0.52" opacity="0.19"/><path d="M863.7 123v425" stroke="#221108" stroke-width="1.36" opacity="0.09"/><path d="M926.8 123v425" stroke="#fff0bf" stroke-width="1.15" opacity="0.14"/><path d="M901.2 123v425" stroke="#fff0bf" stroke-width="0.78" opacity="0.10"/><path d="M939.9 123v425" stroke="#221108" stroke-width="1.18" opacity="0.17"/><path d="M933.6 123v425" stroke="#fff0bf" stroke-width="1.02" opacity="0.17"/><path d="M898.3 123v425" stroke="#fff0bf" stroke-width="0.99" opacity="0.05"/><path d="M867.8 123v425" stroke="#221108" stroke-width="0.45" opacity="0.12"/><path d="M931.6 123v425" stroke="#fff0bf" stroke-width="1.27" opacity="0.12"/><path d="M910.8 123v425" stroke="#fff0bf" stroke-width="0.84" opacity="0.07"/><path d="M953.1 123v425" stroke="#221108" stroke-width="0.55" opacity="0.15"/><path d="M974.7 123v425" stroke="#fff0bf" stroke-width="0.35" opacity="0.16"/><path d="M927.9 123v425" stroke="#fff0bf" stroke-width="0.69" opacity="0.19"/><path d="M871.6 123v425" stroke="#221108" stroke-width="0.49" opacity="0.08"/><path d="M953.5 123v425" stroke="#fff0bf" stroke-width="1.30" opacity="0.15"/><path d="M911.8 123v425" stroke="#fff0bf" stroke-width="0.40" opacity="0.06"/><path d="M946.0 123v425" stroke="#221108" stroke-width="0.58" opacity="0.17"/><path d="M949.7 123v425" stroke="#fff0bf" stroke-width="1.26" opacity="0.12"/><path d="M993.5 123v425" stroke="#fff0bf" stroke-width="1.01" opacity="0.14"/><path d="M924.2 123v425" stroke="#221108" stroke-width="0.38" opacity="0.17"/><path d="M877.4 123v425" stroke="#fff0bf" stroke-width="1.03" opacity="0.12"/><path d="M978.5 123v425" stroke="#fff0bf" stroke-width="1.35" opacity="0.06"/><path d="M975.5 123v425" stroke="#221108" stroke-width="0.58" opacity="0.16"/><path d="M898.2 123v425" stroke="#fff0bf" stroke-width="1.35" opacity="0.19"/><path d="M967.7 123v425" stroke="#fff0bf" stroke-width="1.10" opacity="0.16"/><path d="M884.1 123v425" stroke="#221108" stroke-width="0.71" opacity="0.16"/><path d="M925.0 123v425" stroke="#fff0bf" stroke-width="0.67" opacity="0.15"/><path d="M983.4 123v425" stroke="#fff0bf" stroke-width="0.84" opacity="0.12"/><path d="M930.6 123v425" stroke="#221108" stroke-width="1.03" opacity="0.13"/><path d="M913.7 123v425" stroke="#fff0bf" stroke-width="0.33" opacity="0.17"/><path d="M932.7 123v425" stroke="#fff0bf" stroke-width="1.12" opacity="0.07"/><path d="M904.9 123v425" stroke="#221108" stroke-width="0.55" opacity="0.11"/><path d="M962.3 123v425" stroke="#fff0bf" stroke-width="1.29" opacity="0.12"/><path d="M956.8 123v425" stroke="#fff0bf" stroke-width="0.37" opacity="0.13"/><path d="M941.0 123v425" stroke="#221108" stroke-width="0.49" opacity="0.13"/><path d="M955.3 123v425" stroke="#fff0bf" stroke-width="0.73" opacity="0.14"/><path d="M897.1 123v425" stroke="#fff0bf" stroke-width="0.95" opacity="0.07"/><path d="M901.7 123v425" stroke="#221108" stroke-width="0.47" opacity="0.06"/><path d="M894.2 123v425" stroke="#fff0bf" stroke-width="0.63" opacity="0.11"/><path d="M886.4 123v425" stroke="#fff0bf" stroke-width="1.01" opacity="0.21"/><path d="M974.4 123v425" stroke="#221108" stroke-width="1.31" opacity="0.17"/><path d="M910.5 123v425" stroke="#fff0bf" stroke-width="0.56" opacity="0.18"/><path d="M991.4 123v425" stroke="#fff0bf" stroke-width="0.96" opacity="0.04"/><path d="M947.6 123v425" stroke="#221108" stroke-width="1.36" opacity="0.13"/><path d="M907.7 123v425" stroke="#fff0bf" stroke-width="0.44" opacity="0.07"/><path d="M863.3 123v425" stroke="#fff0bf" stroke-width="0.68" opacity="0.15"/><path d="M979.3 123v425" stroke="#221108" stroke-width="0.75" opacity="0.05"/><path d="M870.3 123v425" stroke="#fff0bf" stroke-width="0.52" opacity="0.13"/><path d="M951.4 123v425" stroke="#fff0bf" stroke-width="0.91" opacity="0.05"/><path d="M940.0 123v425" stroke="#221108" stroke-width="0.69" opacity="0.13"/><path d="M968.5 123v425" stroke="#fff0bf" stroke-width="0.51" opacity="0.21"/><path d="M865.6 123v425" stroke="#fff0bf" stroke-width="0.49" opacity="0.14"/><path d="M863.2 123v425" stroke="#221108" stroke-width="0.40" opacity="0.08"/><path d="M865.2 123v425" stroke="#fff0bf" stroke-width="1.08" opacity="0.20"/><path d="M968.2 123v425" stroke="#fff0bf" stroke-width="1.28" opacity="0.06"/><path d="M956.1 123v425" stroke="#221108" stroke-width="1.31" opacity="0.13"/></g>
@@ -768,4 +861,4 @@ html[data-site-loading="docking"][data-sketch-landing] .study-guides{
 <div class="logo" id="brand-flight" aria-hidden="true"><span class="word-rail"><span class="word-template">PseudoPatch</span><span class="word-typed" id="word-typed"></span></span></div>
 <footer class="controls intro-controls"><span class="mono" id="status">Opening study 02</span><div><div class="progress" aria-hidden="true"><i></i></div><button type="button" id="play">Pause</button></div></footer><footer class="site-footer"><span class="mono">PseudoPatch / Larona Mothame</span><div class="footer-actions"><button type="button" id="replay">Play intro</button></div></footer>
 <script src="opening.js?v=intro-opt-in-1"></script>
-<script src="home-guidance.js?v=3" defer></script><script src="sketch-lens.js?v=1" defer></script><script src="falling-light.js?v=1" defer></script></html>
+<script src="home-guidance.js?v=3" defer></script><script src="sketch-lens.js?v=1" defer></script><script src="falling-light.js?v=2" defer></script></html>

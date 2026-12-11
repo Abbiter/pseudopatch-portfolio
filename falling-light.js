@@ -2,6 +2,22 @@
  const root=document.documentElement;
  const button=document.getElementById('light-switch');
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ // Each footprint stays on the ground while its shadow projects away from the shared lamp.
+ const solids={
+  brick:{foot:[[535,772],[755,780],[1027,770]],height:87},
+  arch:{foot:[[1030,767],[1402,772],[1461,769]],height:285},
+  rear:{foot:[[1459,769],[1597,763]],height:108}
+ };
+ const castPaths=[...document.querySelectorAll('[data-ground-shadow]')];
+ const castPoints=(shape,p)=>{
+  const {foot,height}=shape;
+  const length=height*(.33+1.38*Math.pow(p,1.28));
+  const dx=length*(.92+.08*p);
+  const dy=length*(.49-.34*p);
+  const far=foot.slice().reverse().map(([x,y],i)=>[x+dx*(1-.055*i),y+dy+(i===0?5:7)]);
+  return 'M'+foot.concat(far).map(([x,y])=>x.toFixed(2)+' '+y.toFixed(2)).join('L')+'Z';
+ };
+
  const stone=document.getElementById('stone-direction');
  const sheen=document.getElementById('sheen-at-source');
  const golds=['rear-gold-glint','rear-gold-glint-compact'].map(id=>document.getElementById(id));
@@ -45,6 +61,14 @@
   v('--work-room-shade',(.81*ramp).toFixed(4));
   v('--work-fur-shade',(.49*ramp+.20*pass).toFixed(4));
   v('--cast-opacity',(.49*pass+.37*ramp).toFixed(4));
+  v('--cast-ink',(.35+.28*pass-.12*p).toFixed(4));
+  v('--cast-core',(.17+.13*pass-.04*p).toFixed(4));
+  v('--ground-cobalt',(.44+.35*p).toFixed(4));
+  if(document.body.dataset.route==='home'||!document.body.dataset.route){
+   const vectors=Object.fromEntries(Object.entries(solids).map(([key,shape])=>[key,castPoints(shape,p)]));
+   for(const path of castPaths)path.setAttribute('d',vectors[path.dataset.groundShadow]);
+  }
+
   v('--shadow-angle',(11-13.5*p).toFixed(2)+'deg');
   v('--shadow-span',(1+.83*p+pass*.22).toFixed(3));
   v('--shadow-shift',(24*p).toFixed(2)+'px');
@@ -91,6 +115,9 @@
  root.removeAttribute('data-lamp-saved');
  button.setAttribute('aria-checked',goal?'true':'false');
  button.hidden=false;
+ new MutationObserver(()=>{if(document.body.dataset.route==='home')draw(current)}).observe(document.body,{
+  attributes:true,attributeFilter:['data-route']
+ });
  button.addEventListener('click',()=>aim(goal?0:1));
  reduced.addEventListener?.('change',()=>{if(reduced.matches){cancelAnimationFrame(raf);draw(goal)}});
 })();
