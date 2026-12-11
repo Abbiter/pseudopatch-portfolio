@@ -89,9 +89,19 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
  overflow:visible;pointer-events:none;fill:none;stroke:var(--portfolio-cobalt,#204bda);
  stroke-width:2px;stroke-linecap:round;
 }
-.cta-guidance rect{
- stroke-dasharray:.2 .8;stroke-dashoffset:1;opacity:0;
- animation:pp-cta-lap 1.48s linear var(--cue-laps,1);
+.cta-guidance .cue-thread{
+ stroke-dasharray:.27 .73;stroke-dashoffset:1;opacity:0;
+ animation:pp-cta-lap 1.48s cubic-bezier(.31,.27,.31,.92) var(--cue-laps,1);
+}
+.cta-guidance .cue-arrow,.cta-guidance .cue-datum{
+ stroke-width:1.65px;opacity:0;
+}
+.cta-guidance .cue-arrow{
+ stroke-dasharray:1;stroke-dashoffset:1;
+ animation:pp-draft-arrow .98s cubic-bezier(.25,.55,.3,1) var(--cue-finish) both;
+}
+.cta-guidance .cue-datum{
+ animation:pp-draft-datum .98s ease var(--cue-finish) both;
 }
 @keyframes pp-cta-lap{
  0%{stroke-dashoffset:1;opacity:0}
@@ -100,9 +110,20 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
  66%{stroke-dashoffset:0;opacity:0}
  100%{stroke-dashoffset:0;opacity:0}
 }
+@keyframes pp-draft-arrow{
+ 0%{stroke-dashoffset:1;opacity:0}
+ 10%{opacity:.95}
+ 41%,76%{stroke-dashoffset:0;opacity:.95}
+ 100%{stroke-dashoffset:0;opacity:0}
+}
+@keyframes pp-draft-datum{
+ 0%{opacity:0}
+ 12%,70%{opacity:.56}
+ 100%{opacity:0}
+}
 @media(prefers-reduced-motion:reduce){
  .cta-guidance{display:none}
- .cta-guidance rect{animation:none}
+ .cta-guidance *{animation:none}
 }
 </style>
 <script>
@@ -349,4 +370,4 @@ html[data-site-loading="docking"] .preloader-study{opacity:0}
 <div class="logo" id="brand-flight" aria-hidden="true"><span class="word-rail"><span class="word-template">PseudoPatch</span><span class="word-typed" id="word-typed"></span></span></div>
 <footer class="controls intro-controls"><span class="mono" id="status">Opening study 02</span><div><div class="progress" aria-hidden="true"><i></i></div><button type="button" id="play">Pause</button></div></footer><footer class="site-footer"><span class="mono">PseudoPatch / Larona Mothame</span><div class="footer-actions"><button type="button" id="replay">Play intro</button></div></footer>
 <script src="opening.js?v=intro-opt-in-1"></script>
-<script src="home-guidance.js?v=1" defer></script></html>
+<script src="home-guidance.js?v=2" defer></script></html>

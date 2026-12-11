@@ -9,18 +9,26 @@
  const root = document.documentElement;
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  // Ephemeral interface state only. Never read cookies or send events off the page.
- const storageKey = 'pseudopatch-home-guidance-v1';
- const keys = ['homePresented','workChosen','workReached','aboutSeen','creatorShown'];
- let stored;
- try { stored = JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch {}
- const state = Object.fromEntries(keys.map(key => [key, stored?.[key] === true]));
- let timer = 0, active = null;
+ const storageKey = 'pseudopatch-home-guidance-v2';
+ const keys = ['homePresented','workReached','aboutSeen','creatorShown'];
+ const routes = ['home','work','about'];
+ const state = {};
+ let lastRoute, timer = 0, active = null;
 
- function remember(key) {
-  if (state[key]) return;
-  state[key] = true;
-  try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+ function hydrate() {
+  let stored;
+  try { stored = JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch {}
+  if (!stored) return;
+  for (const key of keys) state[key] = state[key] || stored[key] === true;
+  if (routes.includes(stored.lastRoute)) lastRoute = stored.lastRoute;
  }
+ function save() {
+  try { sessionStorage.setItem(storageKey, JSON.stringify({ ...state, lastRoute })); } catch {}
+ }
+ function remember(key) {
+  if (!state[key]) { state[key] = true; save(); }
+ }
+ hydrate();
  function stop() {
   clearTimeout(timer);
   timer = 0;
@@ -39,20 +47,33 @@
       bounds.top > innerHeight) return false;
   const ns = 'http://www.w3.org/2000/svg';
   const outline = document.createElementNS(ns, 'svg');
-  const stroke = document.createElementNS(ns, 'rect');
+  const thread = document.createElementNS(ns, 'rect');
+  const pin = document.createElementNS(ns, 'path');
+  const arrow = document.createElementNS(ns, 'path');
   outline.classList.add('cta-guidance');
-  outline.setAttribute('viewBox', '0 0 ' + (bounds.width + 10) + ' ' + (bounds.height + 10));
+  const width = bounds.width + 10, height = bounds.height + 10;
+  outline.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
   outline.setAttribute('aria-hidden', 'true');
   outline.setAttribute('focusable', 'false');
   outline.style.setProperty('--cue-laps', String(laps));
-  stroke.setAttribute('x', '1.75');
-  stroke.setAttribute('y', '1.75');
-  stroke.setAttribute('width', String(bounds.width + 6.5));
-  stroke.setAttribute('height', String(bounds.height + 6.5));
-  stroke.setAttribute('rx', String((bounds.height + 6.5) / 2));
-  stroke.setAttribute('pathLength', '1');
-  outline.append(stroke);
-  stroke.addEventListener('animationend', () => {
+  outline.style.setProperty('--cue-finish', ((laps - 1) * 1.48 + .84) + 's');
+  thread.classList.add('cue-thread');
+  thread.setAttribute('x', '1.75');
+  thread.setAttribute('y', '1.75');
+  thread.setAttribute('width', String(bounds.width + 6.5));
+  thread.setAttribute('height', String(bounds.height + 6.5));
+  thread.setAttribute('rx', String((bounds.height + 6.5) / 2));
+  thread.setAttribute('pathLength', '1');
+
+  // A drafting stroke curls back toward the action, not the adjacent link.
+  const x = Math.round(width * .67), y = height + 12;
+  pin.classList.add('cue-datum');
+  pin.setAttribute('d', 'M'+(x-26)+' '+y+'h3');
+  arrow.classList.add('cue-arrow');
+  arrow.setAttribute('d','M'+(x-18)+' '+y+'h9q9 0 9-9v-2m-4 4l4-4 4 4');
+  arrow.setAttribute('pathLength','1');
+  outline.append(thread, pin, arrow);
+  arrow.addEventListener('animationend', () => {
    outline.remove();
    if (active === outline) active = null;
   }, { once:true });
@@ -62,32 +83,32 @@
  }
  function sync() {
   const firstHome = !state.homePresented;
-  if (body.dataset.route === 'work' && state.workChosen) remember('workReached');
-  if (body.dataset.route === 'about') remember('aboutSeen');
+  const route = body.dataset.route;
+  if (routes.includes(route) && route !== lastRoute) {
+   if (lastRoute === 'home' && route === 'work') state.workReached = true;
+   if (route === 'about') state.aboutSeen = true;
+   lastRoute = route;
+   save();
+  }
   if (!homeIsReady()) { stop(); return; }
   if (timer || active) return;
   const forCreator = state.workReached && !state.aboutSeen && !state.creatorShown;
   if (!firstHome && !forCreator) return;
   remember('homePresented');
-  if (!forCreator && state.workChosen) return;
+
   timer = setTimeout(() => {
    timer = 0;
    if (!homeIsReady()) return;
    if (forCreator) {
     if (!state.aboutSeen && !state.creatorShown && drawCue(creator, 1)) remember('creatorShown');
-   } else if (!state.workChosen) {
+   } else {
     drawCue(work, 2);
    }
   }, 360);
  }
- work.addEventListener('click', event => {
-  if (!event.defaultPrevented && event.button === 0 &&
-      !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-   remember('workChosen');
-   stop();
-  }
- });
+ work.addEventListener('click', stop);
  creator.addEventListener('click', stop);
+ window.addEventListener('pageshow', event => { if (event.persisted) { hydrate(); sync(); } });
  const changes = new MutationObserver(sync);
  changes.observe(body, {attributes:true, attributeFilter:['data-route','data-intro']});
  changes.observe(root, {attributes:true, attributeFilter:['data-site-loading']});
