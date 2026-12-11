@@ -8,48 +8,127 @@
 <link rel="canonical" href="https://abbiter.github.io/pseudopatch-portfolio/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <style>
-#site-preloader {
+#site-preloader{display:none}
+html[data-site-loading] #site-preloader{
  position:fixed;inset:0;z-index:10000;display:grid;place-items:center;
- background:#f3e8df;color:#191924;pointer-events:none;
- opacity:0;visibility:hidden;transition:opacity .24s ease,visibility 0s linear .24s;
+ color:#191924;isolation:isolate;overflow:hidden;cursor:default;
 }
-html[data-site-loading] #site-preloader{opacity:1;visibility:visible;transition:none}
-.preloader-lockup{display:grid;justify-items:center;gap:18px;text-align:center}
-.preloader-brand{font:700 clamp(30px,8vw,44px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.058em}
-.preloader-track{display:block;width:64px;height:2px;border-radius:2px;background:#204bda37;overflow:hidden}
-.preloader-track::before{content:"";display:block;width:52%;height:100%;border-radius:inherit;background:#204bda}
-html[data-site-loading] .preloader-track::before{animation:pp-loading-line .95s cubic-bezier(.45,0,.55,1) infinite alternate}
-@keyframes pp-loading-line{from{transform:translateX(-89%)}to{transform:translateX(181%)}}
-@media(max-width:650px){#site-preloader{background:#f7f6f2}}
+html[data-site-loading] #nav-mark{opacity:0}
+.preloader-paper{
+ position:absolute;z-index:-1;inset:0;
+ background:radial-gradient(ellipse at 50% 42%,#fcf4ec 0%,#f3e8df 72%);
+ transition:opacity .52s cubic-bezier(.38,0,.19,1);
+}
+.preloader-study{
+ position:absolute;width:min(82vw,555px);height:auto;overflow:visible;pointer-events:none;
+ opacity:.78;transition:opacity .28s ease;
+}
+.preloader-trace{
+ stroke-dasharray:1;stroke-dashoffset:1;
+ animation:pp-trace .73s cubic-bezier(.28,.63,.29,1) .04s forwards;
+}
+.preloader-mark{
+ display:inline-block;white-space:nowrap;transform-origin:0 50%;
+ font:700 clamp(36px,9vw,60px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.058em;
+}
+.preloader-mark span{display:inline-block;animation:pp-seat-word .52s cubic-bezier(.2,.65,.3,1) both}
+.preloader-mark i{
+ display:inline-block;width:.64em;height:.07em;margin-left:.27em;border-radius:20px;
+ vertical-align:-.035em;background:#204bda;transform-origin:left;
+ animation:pp-seat-dash .4s cubic-bezier(.22,.66,.3,1) .34s both;
+}
+html[data-site-loading="docking"] .preloader-paper,
+html[data-site-loading="docking"] .preloader-study{opacity:0}
+@keyframes pp-trace{to{stroke-dashoffset:0}}
+@keyframes pp-seat-word{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes pp-seat-dash{from{opacity:0;transform:scaleX(.1)}to{opacity:1;transform:none}}
+@media(max-width:650px){
+ .preloader-paper{background:radial-gradient(ellipse at 50% 42%,#fdfcf9,#f7f6f2 70%)}
+}
 @media(prefers-reduced-motion:reduce){
- #site-preloader{transition:none}
- html[data-site-loading] .preloader-track::before{animation:none;width:100%}
+ html[data-site-loading] #site-preloader{display:none}
+ html[data-site-loading] #nav-mark{opacity:1}
 }
-@media(forced-colors:active){
- #site-preloader{background:Canvas;color:CanvasText}
- .preloader-track::before{background:Highlight;forced-color-adjust:none}
-}
+@media(forced-colors:active){.preloader-paper{background:Canvas}}
 </style>
 <script>
 (() => {
+ const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ if (motion.matches || !Element.prototype.animate ||
+     performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
  const root = document.documentElement;
- let failsafe;
- const reveal = () => {
+ const dwell = 900, latestDock = 1720, flightTime = 520;
+ let minimum, slow, guard, flight, finished = false, docking = false;
+ let ready = document.readyState === 'complete', held = false;
+ root.setAttribute('data-site-loading', 'drawing');
+
+ function expose() {
+  if (finished) return;
+  finished = true;
   root.removeAttribute('data-site-loading');
-  clearTimeout(failsafe);
-  window.removeEventListener('focusin', reveal);
- };
- root.setAttribute('data-site-loading', '');
- // Never keep the content covered on a stalled request.
- failsafe = setTimeout(reveal, 1600);
- window.addEventListener('load', reveal, { once: true });
- window.addEventListener('pageshow', reveal, { once: true });
- window.addEventListener('focusin', reveal, { once: true });
+  clearTimeout(minimum);
+  clearTimeout(slow);
+  clearTimeout(guard);
+  flight?.cancel();
+  window.removeEventListener('keydown', expose, true);
+  window.removeEventListener('pointerdown', expose, true);
+  window.removeEventListener('focusin', expose, true);
+  window.removeEventListener('resize', resized);
+  motion.removeEventListener?.('change', motionChanged);
+ }
+ function motionChanged(event) { if (event.matches) expose(); }
+ function resized() { if (docking) expose(); }
+ function dock() {
+  if (finished || docking) return;
+  const mark = document.getElementById('preloader-mark');
+  const logo = document.getElementById('nav-mark');
+  if (!mark || !logo || document.hidden) { expose(); return; }
+  const from = mark.getBoundingClientRect(), to = logo.getBoundingClientRect();
+  if (!from.width || !from.height || !to.width || !to.height ||
+      to.bottom <= 0 || to.top >= innerHeight) { expose(); return; }
+  docking = true;
+  root.setAttribute('data-site-loading', 'docking');
+  const dx = to.left - from.left, dy = to.top + to.height / 2 - from.top - from.height / 2;
+  flight = mark.animate([
+   {transform:'translate(0,0) scale(1)'},
+   {transform:'translate(' + dx + 'px,' + dy + 'px) scale(' +
+      to.width / from.width + ',' + to.height / from.height + ')'}
+  ], {duration:flightTime,easing:'cubic-bezier(.45,.04,.18,1)',fill:'forwards'});
+  flight.finished.then(expose, expose);
+ }
+ function maybeDock() { if (ready && held) dock(); }
+ // Start the readable beat after the loader has had a chance to paint.
+ function afterFirstPaint() {
+  if (finished) return;
+  if (!document.getElementById('preloader-mark')) {
+   requestAnimationFrame(afterFirstPaint);
+   return;
+  }
+  requestAnimationFrame(() => {
+   if (finished) return;
+   minimum = setTimeout(() => { held = true; maybeDock(); }, dwell);
+  });
+ }
+ requestAnimationFrame(afterFirstPaint);
+ window.addEventListener('load', () => { ready = true; maybeDock(); }, { once:true });
+ window.addEventListener('pageshow', event => { if (event.persisted) expose(); });
+ window.addEventListener('keydown', expose, true);
+ window.addEventListener('pointerdown', expose, true);
+ window.addEventListener('focusin', expose, true);
+ window.addEventListener('resize', resized, { passive:true });
+ motion.addEventListener?.('change', motionChanged);
+ slow = setTimeout(dock, latestDock);
+ guard = setTimeout(expose, latestDock + flightTime + 100);
 })();
 </script>
 <link rel="stylesheet" href="style.css?v=phone-glass-1"><link rel="stylesheet" href="phone-replay.css?v=1"><noscript><style>.home{visibility:visible!important;opacity:1!important;position:relative!important}.footer-actions{display:none!important}.portfolio-links a[href="#work"],.portfolio-links a[href="#about"],.site-actions{display:none!important}</style></noscript>
 <div id="site-preloader" aria-hidden="true">
- <div class="preloader-lockup"><span class="preloader-brand">PseudoPatch</span><span class="preloader-track"></span></div>
+ <div class="preloader-paper"></div>
+ <svg class="preloader-study" viewBox="0 0 560 224" fill="none">
+  <path d="M21 158H539M68 151V165M492 151V165M280 154V162" stroke="#977249" stroke-opacity=".25" vector-effect="non-scaling-stroke"/>
+  <path class="preloader-trace" pathLength="1" d="M22 158H157C192 158 193 144 193 126V91A87 87 0 0 1 367 91V127C367 145 369 158 405 158H538" stroke="#204bda" stroke-opacity=".38" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+ </svg>
+ <div id="preloader-mark" class="preloader-mark"><span>PseudoPatch</span><i></i></div>
 </div>
 <header class="portfolio-header"><a class="logo" id="nav-mark" href="#home" aria-label="PseudoPatch home">PseudoPatch</a><nav class="portfolio-links" aria-label="Main navigation"><div class="portfolio-pages"><a class="portfolio-home" href="#home"><svg class="phone-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v9a1 1 0 0 1-1 1h-4.8v-6H9.3v6H4.5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="#work"><svg class="phone-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="13" rx="2.5"/><path d="M8 7V5.3A1.3 1.3 0 0 1 9.3 4h5.4A1.3 1.3 0 0 1 16 5.3V7M3.5 12h17m-10.9 0v2h4.8v-2"/></svg><span>Work</span></a><a href="#about"><svg class="phone-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.1" r="3.5"/><path d="M4.8 20v-1.5c0-3.1 3.2-5.5 7.2-5.5s7.2 2.4 7.2 5.5V20z"/></svg><span>About</span></a></div><div class="portfolio-actions"><button type="button" id="phone-replay" aria-label="Play intro" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 5.7a.9.9 0 0 1 1.37-.76l9.4 6.3a.92.92 0 0 1 0 1.52l-9.4 6.3A.9.9 0 0 1 8 18.3z"/></svg></button><a class="github" href="https://github.com/Abbiter">GitHub <span class="portfolio-github-arrow"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></nav><button id="skip" type="button">Skip intro <span aria-hidden="true">→</span></button></header>
 <main id="main"><div class="intro" id="stage">
