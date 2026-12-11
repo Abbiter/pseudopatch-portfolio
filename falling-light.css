@@ -292,21 +292,20 @@ html[data-lamp-night] body:not([data-intro]) .work-reference-page .work-mobile-g
   radial-gradient(ellipse 81% 54% at 1% var(--portrait-rim-y,27%),
    rgba(255,215,171,var(--portrait-sheen,0)) 0%,transparent 73%),
   linear-gradient(var(--portrait-angle,115deg),transparent 26%,transparent 48%,
-   rgba(31,29,54,calc(var(--portrait-shadow,0)*.39)) 71%,
-   rgba(24,22,43,var(--portrait-shadow,0)) 100%);
+   rgba(40,32,27,calc(var(--portrait-shadow,0)*.39)) 71%,
+   rgba(30,25,22,var(--portrait-shadow,0)) 100%);
 }
 html[data-lamp-night] .about-pin-glass{
- border-color:#a8bce06c;
- box-shadow:var(--card-shadow-x,21px) var(--card-shadow-y,13px) var(--card-shadow-blur,65px) #061021ac,
-  inset 0 0 0 1px #9bb1f028;
+ border-color:#baab996c;
+ box-shadow:var(--card-shadow-x,21px) var(--card-shadow-y,13px) var(--card-shadow-blur,65px) #100d0bac,
+  inset 0 0 0 1px #b6a08b28;
  background:
   radial-gradient(ellipse 58% 70% at 14% var(--lamp-y),#55403285,transparent 85%),
-  radial-gradient(ellipse 52% 49% at 82% 97%,#364d8255,transparent 94%),
-  linear-gradient(142deg,#302c31,#211f28 69%,#262635);
+  linear-gradient(142deg,#302a27,#242120 69%,#282421);
 }
 html[data-lamp-night] .about-pin-visual .about-portrait{
- border-color:#c0cbdf97;
- box-shadow:calc(var(--card-shadow-x,20px)*.49) calc(var(--card-shadow-y,16px)*.82) 23px #08091595;
+ border-color:#cfc0b197;
+ box-shadow:calc(var(--card-shadow-x,20px)*.49) calc(var(--card-shadow-y,16px)*.82) 23px #100d0a95;
 }
 @supports (mask-composite:exclude){
  .about-pin-glass::before,.about-pin-glass::after,.about-pin-visual .about-portrait::after{
@@ -319,17 +318,21 @@ html[data-lamp-night] .about-pin-visual .about-portrait{
   opacity:var(--about-warm,1);
  }
  .about-pin-glass::after,.about-pin-visual .about-portrait::after{
-  opacity:var(--about-rim,0);
-  background:radial-gradient(ellipse 38% 24% at 78% 100%,#afcbff,#6ca2fb83 50%,transparent 90%),
-   radial-gradient(ellipse 22% 55% at 100% 72%,#90b8ff99,transparent 93%);
+  opacity:calc(var(--about-rim,0)*.30);
+  background:radial-gradient(ellipse 42% 39% at 5% var(--lamp-y),
+   #e1c9b37d,#c4a68a31 42%,transparent 91%);
  }
  .about-pin-visual .about-portrait::after{inset:0}
 }
 @media(max-width:650px){
  .about-pin-glass::after{
-  background:radial-gradient(ellipse 58% 22% at 42% 100%,#aac9ff,#6698f45e 55%,transparent 89%),
-   radial-gradient(ellipse 21% 45% at 0% 31%,#90b8ff86,transparent 90%);
+  background:radial-gradient(ellipse 51% 29% at 0% var(--lamp-y),
+   #dec5ab75,#c9af932e 48%,transparent 90%);
  }
+}
+html[data-lamp-night] .about-pin-stage::before{filter:blur(10px) saturate(.40) contrast(1.03)}
+html[data-lamp-night] .about-pin-stage::after{
+ background:linear-gradient(125deg,#201b19c5,#241e1ba1 58%,#171413c0);
 }
 html[data-lamp-night] :is(#hero-heading,#work-heading,#about-heading):focus-visible,
 html[data-lamp-night] .portfolio-pages a:focus-visible{outline-color:#9ebcff}
