@@ -1,3 +1,4 @@
+/* Visible gradients use sampled smoothstep stops. Structural masks and hard edges are unchanged. */
 :root{
  --dusk:0%;
  --exposure:1;
@@ -27,8 +28,8 @@ html[data-lamp-night] .light-switch{color:#f6e8d5;background:#282625;border-colo
  position:absolute;inset:0;pointer-events:none;
  opacity:var(--spill);mix-blend-mode:screen;
  background:
- radial-gradient(ellipse 44% 38% at var(--lamp-x) var(--lamp-y),#e9b9816a, #d29c6829 49%, transparent 100%),
- radial-gradient(ellipse 19% 19% at var(--lamp-x) var(--lamp-y), #ffdeb980,transparent 87%);
+ radial-gradient(ellipse 44% 38% at var(--lamp-x) var(--lamp-y),#e9b9816a 0%,#e9b98167 6.125%,#e6b67e59 16.333%,#ddaa743a 32.667%,#d49f6b2c 42.875%,#d29c6829 49%,#d29c6827 55.375%,#d29c681e 66%,#d29c680b 83%,#d29c6802 93.625%,transparent 100%),
+ radial-gradient(ellipse 19% 19% at var(--lamp-x) var(--lamp-y),#ffdeb980 0%,#ffdeb97a 10.875%,#ffdeb95f 29%,#ffdeb921 58%,#ffdeb906 76.125%,transparent 87%);
 }
 .home-lamp{z-index:0}
 #home .reference-copy,#home .reference-signature{z-index:1}
@@ -85,11 +86,11 @@ html[data-lamp-night] body[data-route=about]:not([data-intro]) .site-footer{back
 html[data-lamp-night] .about-pinned,
 html[data-lamp-night] .about-pin-stage{background:#1b191a}
 html[data-lamp-night] .about-pin-stage::after{
- background:linear-gradient(110deg,#1a191b99,#221d1a22 64%,#201b1899);
+ background:linear-gradient(110deg,#1a191b99 0%,#1a191b94 8%,#1b191b7a 21.333%,#1d1b1b41 42.667%,#211c1a27 56%,#221d1a22 64%,#221d1a27 68.5%,#211c1941 76%,#201b187a 88%,#201b1894 95.5%,#201b1899 100%);
 }
 .about-pin-visual img{filter:brightness(calc(.55 + var(--exposure)*.45)) saturate(var(--color-strength))}
 html[data-lamp-night] .about-pin-glass{
- background:linear-gradient(145deg,#322e2de8,#201f25ed);
+ background:linear-gradient(145deg,#322e2de8 0%,#312d2de8 12.5%,#2d2a2be9 33.333%,#252327ec 66.667%,#212025ed 87.5%,#201f25ed 100%);
  border-color:#b2a29355;box-shadow:0 24px 85px #00000052,inset 0 1px 0 #e4cfb737;
  color:#f7e9dc;
 }
@@ -139,13 +140,13 @@ html[data-lamp-night] #about .about-phone-identity strong span{color:#efbc7f}
 .rocker-plate{
  width:30px;height:37px;display:grid;place-items:center;border-radius:6px;
  border:1px solid #88736573;
- background:linear-gradient(145deg,#fffaf0,#dbcbbb);
+ background:linear-gradient(145deg,#fffaf0 0%,#fdf8ee 12.5%,#f6eee2 33.333%,#e4d7c9 66.667%,#ddcdbd 87.5%,#dbcbbb 100%);
  box-shadow:0 2px 4px #5040304b,inset 0 1px 1px #fffc;
 }
 .rocker-paddle{
  position:relative;display:flex;flex-direction:column;justify-content:space-around;align-items:center;
  width:21px;height:28px;border-radius:3px;border:1px solid #a89383b3;
- background:linear-gradient(#c6b3a1,#e6d5c3 44%,#fff4e5 54%,#f1e2d2);
+ background:linear-gradient(#c6b3a1 0%,#c7b4a2 5.5%,#cebcaa 14.667%,#deccba 29.333%,#e5d4c2 38.5%,#e6d5c3 44%,#e7d6c4 45.25%,#ecddcc 47.333%,#f9ecdc 50.667%,#fef3e4 52.75%,#fff4e5 54%,#fef3e4 59.75%,#fbefe0 69.333%,#f5e7d7 84.667%,#f2e3d3 94.25%,#f1e2d2 100%);
  box-shadow:0 2px 3px #482f2c55;
  transform:rotateX(14deg);transform-origin:center;
  transition:transform 220ms cubic-bezier(.2,.86,.32,1.25),box-shadow 180ms,background 180ms;
@@ -156,7 +157,7 @@ html[data-lamp-night] #about .about-phone-identity strong span{color:#efbc7f}
 .light-switch:is(:hover,:focus-visible) .rocker-plate{outline:1px solid #878eae;outline-offset:1px}
 .light-switch[aria-checked=true] .rocker-paddle{
  transform:rotateX(-14deg);
- background:linear-gradient(#514343,#393338 49%,#201d23 54%,#31272a);
+ background:linear-gradient(#514343 0%,#504243 6.125%,#4b3f40 16.333%,#3f373b 32.667%,#3a3438 42.875%,#393338 49%,#383237 49.625%,#332d33 50.667%,#262328 52.333%,#211e24 53.375%,#201d23 54%,#211d23 59.75%,#242025 69.333%,#2d2428 84.667%,#30272a 94.25%,#31272a 100%);
  border-color:#927e756f;box-shadow:0 -2px 4px #0008;
 }
 .light-switch[aria-checked=true] .rocker-paddle i{color:#e7d0b9}
@@ -184,23 +185,23 @@ body:not([data-intro]) #home .mobile-art{filter:saturate(.82) brightness(1.055)}
 .phone-cobalt{fill:none;stroke:#4d8dff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px #1c47ff)}
 .mobile-stone-grade{
  position:absolute;inset:0;pointer-events:none;opacity:var(--wall-shadow,0);
- background:radial-gradient(ellipse 80% 60% at 15% var(--lamp-y),#20182633,#191921c7 86%);
+ background:radial-gradient(ellipse 80% 60% at 15% var(--lamp-y),#20182633 0%,#1f182539 10.75%,#1c192359 28.667%,#1a1921a1 57.333%,#191921c1 75.25%,#191921c7 86%);
  mask-image:linear-gradient(transparent,#000 16%,#000 83%,transparent);
 }
 @media(min-width:951px){.mobile-stone-grade{display:none}}
 .site-lamp{
- background:radial-gradient(ellipse 53% 52% at var(--lamp-x) var(--lamp-y),#ffca936f,#d98c5a16 63%,transparent 100%),
- radial-gradient(ellipse 28% 29% at var(--lamp-x) var(--lamp-y),#ffdb9e97,#ffbe7c32 52%,transparent 94%);
+ background:radial-gradient(ellipse 53% 52% at var(--lamp-x) var(--lamp-y),#ffca936f 0%,#ffc9926b 7.875%,#fdc68f58 21%,#f1b47e2d 42%,#e097651a 55.125%,#d98c5a16 63%,#d98c5a15 67.625%,#d98c5a10 75.333%,#d98c5a06 87.667%,#d98c5a01 95.375%,transparent 100%),
+ radial-gradient(ellipse 28% 29% at var(--lamp-x) var(--lamp-y),#ffdb9e97 0%,#ffdb9e93 6.5%,#ffd89a7d 17.333%,#ffcd8d4c 34.667%,#ffc18036 45.5%,#ffbe7c32 52%,#ffbe7c30 57.25%,#ffbe7c25 66%,#ffbe7c0d 80%,#ffbe7c02 88.75%,transparent 94%);
 }
 .about-pin-stage::before{
  filter:contrast(1.03);
  opacity:calc(var(--about-atmosphere,1) * (1 - var(--shade-level,0)*.47));
 }
 html[data-lamp-night] .about-pin-stage::after{
- background:linear-gradient(125deg,#201b26c5,#211a26a1 58%,#13121ac0);
+ background:linear-gradient(125deg,#201b26c5 0%,#201b26c3 7.25%,#201b26bc 19.333%,#211a26aa 38.667%,#211a26a3 50.75%,#211a26a1 58%,#201a25a2 63.25%,#1d1822a9 72%,#16141db8 86%,#14121abf 94.75%,#13121ac0 100%);
 }
 html[data-lamp-night] .about-pin-glass{
- background:radial-gradient(ellipse at 7% var(--lamp-y),#473630,#29262d 63%,#232127);
+ background:radial-gradient(ellipse at 7% var(--lamp-y),#473630 0%,#463530 7.875%,#3f322f 21%,#312a2e 42%,#2a272d 55.125%,#29262d 63%,#29262d 67.625%,#27252b 75.333%,#252229 87.667%,#232127 95.375%,#232127 100%);
 }
 .about-pin-glass{
  box-shadow:var(--card-shadow-x,0px) var(--card-shadow-y,22px) var(--card-shadow-blur,62px) #1c102b61,
@@ -210,8 +211,8 @@ html[data-lamp-night] .about-pin-glass{
 .portrait-relight{
  position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
  opacity:var(--shade-level,0);
- background:radial-gradient(ellipse 120% 83% at 6% var(--lamp-y),#ffd7ac20 4%,transparent 49%,#1b173075 88%),
- linear-gradient(var(--portrait-angle,112deg),transparent 15%,#28203f25 63%,#16132488);
+ background:radial-gradient(ellipse 120% 83% at 6% var(--lamp-y),#ffd7ac20 4%,#ffd7ac1f 9.625%,#ffd7ac18 19%,#ffd7ac08 34%,#ffd7ac01 43.375%,transparent 49%,#1b173005 53.875%,#1b17301e 62%,#1b173057 75%,#1b173070 83.125%,#1b173075 88%),
+ linear-gradient(var(--portrait-angle,112deg),transparent 15%,#28203f02 21%,#28203f0a 31%,#28203f1b 47%,#28203f23 57%,#28203f25 63%,#251e3b29 67.625%,#1e19303f 75.333%,#1814266e 87.667%,#16132484 95.375%,#16132488 100%);
 }
 html[data-lamp-night] .about-pin-visual .about-portrait{
  box-shadow:var(--card-shadow-x,0px) var(--card-shadow-y,22px) 28px #0009,inset 0 1px 0 #edc0a366;
@@ -248,11 +249,11 @@ body:not([data-intro]) .work-reference-page .work-mobile-glass{
  inset:clamp(66px,7.2vh,90px) 6% 6%;
  pointer-events:none;border-radius:var(--pane-radius);
  border:1px solid color-mix(in srgb,#fff7ebc9,#9db6de63 var(--dusk));
- background:linear-gradient(147deg,#fff7e811,transparent 31%,transparent 75%,#747a9c0e);
+ background:linear-gradient(147deg,#fff7e811 0%,#fff7e810 3.875%,#fff7e80d 10.333%,#fff7e804 20.667%,#fff7e801 27.125%,transparent 31%,transparent 75%,#747a9c01 78.125%,#747a9c04 83.333%,#747a9c0a 91.667%,#747a9c0d 96.875%,#747a9c0e 100%);
  box-shadow:0 12px 38px #1515261f,inset 0 0 0 1px #fbf6ef20,inset 0 6px 22px #ffffff0c;
 }
 html[data-lamp-night] body:not([data-intro]) .work-reference-page .work-mobile-glass{
- background:linear-gradient(147deg,#b4cbff09,transparent 35%,transparent 72%,#768ed719);
+ background:linear-gradient(147deg,#b4cbff09 0%,#b4cbff09 4.375%,#b4cbff07 11.667%,#b4cbff02 23.333%,#b4cbff00 30.625%,transparent 35%,transparent 72%,#768ed701 75.5%,#768ed706 81.333%,#768ed713 90.667%,#768ed718 96.5%,#768ed719 100%);
  box-shadow:0 12px 38px #080a1b55,inset 0 0 0 1px #8aabfa26,inset 0 6px 22px #bfcdff0a;
 }
 @supports (mask-composite:exclude){
@@ -264,16 +265,14 @@ html[data-lamp-night] body:not([data-intro]) .work-reference-page .work-mobile-g
  }
  .work-reference-page .work-mobile-glass::before{
   inset:-1px;padding:2px;
-  background:radial-gradient(ellipse 60% 39% at 7% var(--lamp-y),
-   #fff6e6 2%,#f4cca7b5 39%,transparent 84%);
+  background:radial-gradient(ellipse 60% 39% at 7% var(--lamp-y),#fff6e6 2%,#fff5e4fc 6.625%,#fdeed9ec 14.333%,#f8dabcc8 26.667%,#f5ceabb8 34.375%,#f4cca7b5 39%,#f4cca7ad 44.625%,#f4cca786 54%,#f4cca72f 69%,#f4cca708 78.375%,transparent 84%);
   opacity:calc(1 - var(--laptop-blue,0));
  }
  .work-reference-page .work-mobile-glass::after{
   inset:-1px;padding:3px;
   background:
-   radial-gradient(ellipse var(--cool-width) var(--cool-height) at var(--cool-x) var(--cool-y),
-    #a7ccff 0%,#78a8f0b8 43%,transparent 89%),
-   radial-gradient(ellipse 25% 64% at 0% 59%,#73a8ff9e 0%,#4a70c343 47%,transparent 93%);
+   radial-gradient(ellipse var(--cool-width) var(--cool-height) at var(--cool-x) var(--cool-y),#a7ccff 0%,#a6cbfffc 5.375%,#9ec5fced 14.333%,#87b4f5ca 28.667%,#7baaf1bb 37.625%,#78a8f0b8 43%,#78a8f0b0 48.75%,#78a8f088 58.333%,#78a8f030 73.667%,#78a8f008 83.25%,transparent 89%),
+   radial-gradient(ellipse 25% 64% at 0% 59%,#73a8ff9e 0%,#72a7fe9a 5.875%,#6ea1f786 15.667%,#5d89de5b 31.333%,#4e75c947 41.125%,#4a70c343 47%,#4a70c340 52.75%,#4a70c332 62.333%,#4a70c311 77.667%,#4a70c303 87.25%,transparent 93%);
   opacity:var(--laptop-blue,0);
  }
 }
@@ -289,19 +288,16 @@ html[data-lamp-night] body:not([data-intro]) .work-reference-page .work-mobile-g
 .about-pin-visual .about-portrait .portrait-relight{
  opacity:1;
  background:
-  radial-gradient(ellipse 81% 54% at 1% var(--portrait-rim-y,27%),
-   rgba(255,215,171,var(--portrait-sheen,0)) 0%,transparent 73%),
-  linear-gradient(var(--portrait-angle,115deg),transparent 26%,transparent 48%,
-   rgba(40,32,27,calc(var(--portrait-shadow,0)*.39)) 71%,
-   rgba(30,25,22,var(--portrait-shadow,0)) 100%);
+  radial-gradient(ellipse 81% 54% at 1% var(--portrait-rim-y,27%),rgba(255,215,171,var(--portrait-sheen,0)) 0%,color-mix(in srgb,rgba(255,215,171,var(--portrait-sheen,0)) 95.703%,transparent) 9.125%,color-mix(in srgb,rgba(255,215,171,var(--portrait-sheen,0)) 74.074%,transparent) 24.333%,color-mix(in srgb,rgba(255,215,171,var(--portrait-sheen,0)) 25.926%,transparent) 48.667%,color-mix(in srgb,rgba(255,215,171,var(--portrait-sheen,0)) 4.297%,transparent) 63.875%,transparent 73%),
+  linear-gradient(var(--portrait-angle,115deg),transparent 26%,transparent 48%,color-mix(in srgb,transparent 95.703%,rgba(40,32,27,calc(var(--portrait-shadow,0)*.39))) 50.875%,color-mix(in srgb,transparent 74.074%,rgba(40,32,27,calc(var(--portrait-shadow,0)*.39))) 55.667%,color-mix(in srgb,transparent 25.926%,rgba(40,32,27,calc(var(--portrait-shadow,0)*.39))) 63.333%,color-mix(in srgb,transparent 4.297%,rgba(40,32,27,calc(var(--portrait-shadow,0)*.39))) 68.125%,rgba(40,32,27,calc(var(--portrait-shadow,0)*.39)) 71%,color-mix(in srgb,rgba(40,32,27,calc(var(--portrait-shadow,0)*.39)) 95.703%,rgba(30,25,22,var(--portrait-shadow,0))) 74.625%,color-mix(in srgb,rgba(40,32,27,calc(var(--portrait-shadow,0)*.39)) 74.074%,rgba(30,25,22,var(--portrait-shadow,0))) 80.667%,color-mix(in srgb,rgba(40,32,27,calc(var(--portrait-shadow,0)*.39)) 25.926%,rgba(30,25,22,var(--portrait-shadow,0))) 90.333%,color-mix(in srgb,rgba(40,32,27,calc(var(--portrait-shadow,0)*.39)) 4.297%,rgba(30,25,22,var(--portrait-shadow,0))) 96.375%,rgba(30,25,22,var(--portrait-shadow,0)) 100%);
 }
 html[data-lamp-night] .about-pin-glass{
  border-color:#baab996c;
  box-shadow:var(--card-shadow-x,21px) var(--card-shadow-y,13px) var(--card-shadow-blur,65px) #100d0bac,
   inset 0 0 0 1px #b6a08b28;
  background:
-  radial-gradient(ellipse 58% 70% at 14% var(--lamp-y),#55403285,transparent 85%),
-  linear-gradient(142deg,#302a27,#242120 69%,#282421);
+  radial-gradient(ellipse 58% 70% at 14% var(--lamp-y),#55403285 0%,#5540327f 10.625%,#55403263 28.333%,#55403222 56.667%,#55403206 74.375%,transparent 85%),
+  linear-gradient(142deg,#302a27 0%,#2f2a27 8.625%,#2d2825 23%,#272322 46%,#252120 60.375%,#242120 69%,#242120 72.875%,#252220 79.333%,#272321 89.667%,#282421 96.125%,#282421 100%);
 }
 html[data-lamp-night] .about-pin-visual .about-portrait{
  border-color:#cfc0b197;
@@ -314,29 +310,27 @@ html[data-lamp-night] .about-pin-visual .about-portrait{
   mask-composite:exclude;
  }
  .about-pin-glass::before{
-  background:radial-gradient(ellipse 58% 40% at 6% var(--lamp-y),#fff7e6,#efc699ae 35%,transparent 91%);
+  background:radial-gradient(ellipse 58% 40% at 6% var(--lamp-y),#fff7e6 0%,#fff6e4fc 4.375%,#fceed7ea 11.667%,#f4d7b3c3 23.333%,#f0c99eb1 30.625%,#efc699ae 35%,#efc699a7 42%,#efc69981 53.667%,#efc6992d 72.333%,#efc69907 84%,transparent 91%);
   opacity:var(--about-warm,1);
  }
  .about-pin-glass::after,.about-pin-visual .about-portrait::after{
   opacity:calc(var(--about-rim,0)*.30);
-  background:radial-gradient(ellipse 42% 39% at 5% var(--lamp-y),
-   #e1c9b37d,#c4a68a31 42%,transparent 91%);
+  background:radial-gradient(ellipse 42% 39% at 5% var(--lamp-y),#e1c9b37d 0%,#e0c8b27a 5.25%,#dec5ae69 14%,#d2b79d45 28%,#c7aa8e34 36.75%,#c4a68a31 42%,#c4a68a2f 48.125%,#c4a68a24 58.333%,#c4a68a0d 74.667%,#c4a68a02 84.875%,transparent 91%);
  }
  .about-pin-visual .about-portrait::after{inset:0}
 }
 @media(max-width:650px){
  .about-pin-glass::after{
-  background:radial-gradient(ellipse 51% 29% at 0% var(--lamp-y),
-   #dec5ab75,#c9af932e 48%,transparent 90%);
+  background:radial-gradient(ellipse 51% 29% at 0% var(--lamp-y),#dec5ab75 0%,#dec5ab72 6%,#dbc2a863 16%,#d3b99e40 32%,#cbb19531 42%,#c9af932e 48%,#c9af932c 53.25%,#c9af9322 62%,#c9af930c 76%,#c9af9302 84.75%,transparent 90%);
  }
 }
 html[data-lamp-night] .about-pin-stage::before{filter:blur(10px) saturate(.40) contrast(1.03)}
 html[data-lamp-night] .about-pin-stage::after{
- background:linear-gradient(125deg,#201b19c5,#241e1ba1 58%,#171413c0);
+ background:linear-gradient(125deg,#201b19c5 0%,#201b19c3 7.25%,#211c19bc 19.333%,#231d1aaa 38.667%,#241e1ba3 50.75%,#241e1ba1 58%,#231d1ba2 63.25%,#201b19a9 72%,#1a1615b8 86%,#171413bf 94.75%,#171413c0 100%);
 }
 html[data-lamp-night] :is(#hero-heading,#work-heading,#about-heading):focus-visible,
 html[data-lamp-night] .portfolio-pages a:focus-visible{outline-color:#9ebcff}
-html[data-lamp-night] .preloader-paper{background:radial-gradient(ellipse at 42% 38%,#27232a,#151517 73%)}
+html[data-lamp-night] .preloader-paper{background:radial-gradient(ellipse at 42% 38%,#27232a 0%,#262229 9.125%,#221f25 24.333%,#1a191c 48.667%,#161618 63.875%,#151517 73%)}
 html[data-lamp-night] .study-blue,html[data-lamp-night] .study-thread{stroke:#80aaff}
 html[data-lamp-night] .study-depth{stroke:#6f94df}
 html[data-lamp-night] body[data-intro]{--paper:#f3e8df;--ink:#201d1b;background:var(--paper);color:var(--ink)}
@@ -389,16 +383,11 @@ body[data-route=home]:not([data-intro]) .site-footer{
  --footer-near:#f5e7dd;
 }
 body[data-route]:not([data-intro]) .site-footer,html[data-lamp-night] body[data-route]:not([data-intro]) .site-footer{
- background:linear-gradient(316deg,
-  color-mix(in srgb,var(--footer-far),#151517 var(--chrome-far)) 2%,
-  color-mix(in srgb,var(--footer-far),#19181a var(--chrome-middle)) 55%,
-  color-mix(in srgb,var(--footer-near),#1b191a var(--chrome-near)) 98%);
+ background:linear-gradient(316deg,color-mix(in srgb,var(--footer-far),#151517 var(--chrome-far)) 2%,color-mix(in srgb,color-mix(in srgb,var(--footer-far),#151517 var(--chrome-far)) 95.703%,color-mix(in srgb,var(--footer-far),#19181a var(--chrome-middle))) 8.625%,color-mix(in srgb,color-mix(in srgb,var(--footer-far),#151517 var(--chrome-far)) 74.074%,color-mix(in srgb,var(--footer-far),#19181a var(--chrome-middle))) 19.667%,color-mix(in srgb,color-mix(in srgb,var(--footer-far),#151517 var(--chrome-far)) 25.926%,color-mix(in srgb,var(--footer-far),#19181a var(--chrome-middle))) 37.333%,color-mix(in srgb,color-mix(in srgb,var(--footer-far),#151517 var(--chrome-far)) 4.297%,color-mix(in srgb,var(--footer-far),#19181a var(--chrome-middle))) 48.375%,color-mix(in srgb,var(--footer-far),#19181a var(--chrome-middle)) 55%,color-mix(in srgb,color-mix(in srgb,var(--footer-far),#19181a var(--chrome-middle)) 95.703%,color-mix(in srgb,var(--footer-near),#1b191a var(--chrome-near))) 60.375%,color-mix(in srgb,color-mix(in srgb,var(--footer-far),#19181a var(--chrome-middle)) 74.074%,color-mix(in srgb,var(--footer-near),#1b191a var(--chrome-near))) 69.333%,color-mix(in srgb,color-mix(in srgb,var(--footer-far),#19181a var(--chrome-middle)) 25.926%,color-mix(in srgb,var(--footer-near),#1b191a var(--chrome-near))) 83.667%,color-mix(in srgb,color-mix(in srgb,var(--footer-far),#19181a var(--chrome-middle)) 4.297%,color-mix(in srgb,var(--footer-near),#1b191a var(--chrome-near))) 92.625%,color-mix(in srgb,var(--footer-near),#1b191a var(--chrome-near)) 98%);
 }
 body[data-route=about]:not([data-intro]) .site-footer,
 html[data-lamp-night] body[data-route=about]:not([data-intro]) .site-footer{
- background:linear-gradient(316deg,
-  color-mix(in srgb,transparent,#151517e0 var(--chrome-far)),
-  color-mix(in srgb,transparent,#1b191a18 var(--chrome-near)) 68%,transparent);
+ background:linear-gradient(316deg,color-mix(in srgb,transparent,#151517e0 var(--chrome-far)) 0%,color-mix(in srgb,color-mix(in srgb,transparent,#151517e0 var(--chrome-far)) 95.703%,color-mix(in srgb,transparent,#1b191a18 var(--chrome-near))) 8.5%,color-mix(in srgb,color-mix(in srgb,transparent,#151517e0 var(--chrome-far)) 74.074%,color-mix(in srgb,transparent,#1b191a18 var(--chrome-near))) 22.667%,color-mix(in srgb,color-mix(in srgb,transparent,#151517e0 var(--chrome-far)) 25.926%,color-mix(in srgb,transparent,#1b191a18 var(--chrome-near))) 45.333%,color-mix(in srgb,color-mix(in srgb,transparent,#151517e0 var(--chrome-far)) 4.297%,color-mix(in srgb,transparent,#1b191a18 var(--chrome-near))) 59.5%,color-mix(in srgb,transparent,#1b191a18 var(--chrome-near)) 68%,color-mix(in srgb,color-mix(in srgb,transparent,#1b191a18 var(--chrome-near)) 95.703%,transparent) 72%,color-mix(in srgb,color-mix(in srgb,transparent,#1b191a18 var(--chrome-near)) 74.074%,transparent) 78.667%,color-mix(in srgb,color-mix(in srgb,transparent,#1b191a18 var(--chrome-near)) 25.926%,transparent) 89.333%,color-mix(in srgb,color-mix(in srgb,transparent,#1b191a18 var(--chrome-near)) 4.297%,transparent) 96%,transparent 100%);
 }
 body:not([data-intro]) .site-footer .mono,
 html[data-lamp-night] body:not([data-intro]) .site-footer .mono{
@@ -417,10 +406,7 @@ html[data-lamp-night] body:not([data-intro]) .site-footer #replay{
  }
  body:not([data-intro]) .portfolio-header,
  html[data-lamp-night] body:not([data-intro]) .portfolio-header{
-  background:linear-gradient(313deg,
-   color-mix(in srgb,#f0ede9,#141315 var(--chrome-far)),
-   color-mix(in srgb,#f7f6f2,#18171b var(--chrome-middle)) 57%,
-   color-mix(in srgb,#faf8f4,#1b191c var(--chrome-near)));
+  background:linear-gradient(313deg,color-mix(in srgb,#f0ede9,#141315 var(--chrome-far)) 0%,color-mix(in srgb,color-mix(in srgb,#f0ede9,#141315 var(--chrome-far)) 95.703%,color-mix(in srgb,#f7f6f2,#18171b var(--chrome-middle))) 7.125%,color-mix(in srgb,color-mix(in srgb,#f0ede9,#141315 var(--chrome-far)) 74.074%,color-mix(in srgb,#f7f6f2,#18171b var(--chrome-middle))) 19%,color-mix(in srgb,color-mix(in srgb,#f0ede9,#141315 var(--chrome-far)) 25.926%,color-mix(in srgb,#f7f6f2,#18171b var(--chrome-middle))) 38%,color-mix(in srgb,color-mix(in srgb,#f0ede9,#141315 var(--chrome-far)) 4.297%,color-mix(in srgb,#f7f6f2,#18171b var(--chrome-middle))) 49.875%,color-mix(in srgb,#f7f6f2,#18171b var(--chrome-middle)) 57%,color-mix(in srgb,color-mix(in srgb,#f7f6f2,#18171b var(--chrome-middle)) 95.703%,color-mix(in srgb,#faf8f4,#1b191c var(--chrome-near))) 62.375%,color-mix(in srgb,color-mix(in srgb,#f7f6f2,#18171b var(--chrome-middle)) 74.074%,color-mix(in srgb,#faf8f4,#1b191c var(--chrome-near))) 71.333%,color-mix(in srgb,color-mix(in srgb,#f7f6f2,#18171b var(--chrome-middle)) 25.926%,color-mix(in srgb,#faf8f4,#1b191c var(--chrome-near))) 85.667%,color-mix(in srgb,color-mix(in srgb,#f7f6f2,#18171b var(--chrome-middle)) 4.297%,color-mix(in srgb,#faf8f4,#1b191c var(--chrome-near))) 94.625%,color-mix(in srgb,#faf8f4,#1b191c var(--chrome-near)) 100%);
  }
  body:not([data-intro]) .portfolio-header #nav-mark,
  html[data-lamp-night] body:not([data-intro]) .portfolio-header #nav-mark{transition:color .18s ease}
@@ -430,9 +416,7 @@ html[data-lamp-night] body:not([data-intro]) .site-footer #replay{
  }
  body:not([data-intro]) #phone-replay:not([hidden]),
  html[data-lamp-night] body:not([data-intro]) #phone-replay:not([hidden]){
-  background:linear-gradient(155deg,
-   color-mix(in srgb,#fff,#383647 var(--chrome-near)),
-   color-mix(in srgb,#eef1fa,#181823 var(--chrome-far)));
+  background:linear-gradient(155deg,color-mix(in srgb,#fff,#383647 var(--chrome-near)) 0%,color-mix(in srgb,color-mix(in srgb,#fff,#383647 var(--chrome-near)) 95.703%,color-mix(in srgb,#eef1fa,#181823 var(--chrome-far))) 12.5%,color-mix(in srgb,color-mix(in srgb,#fff,#383647 var(--chrome-near)) 74.074%,color-mix(in srgb,#eef1fa,#181823 var(--chrome-far))) 33.333%,color-mix(in srgb,color-mix(in srgb,#fff,#383647 var(--chrome-near)) 25.926%,color-mix(in srgb,#eef1fa,#181823 var(--chrome-far))) 66.667%,color-mix(in srgb,color-mix(in srgb,#fff,#383647 var(--chrome-near)) 4.297%,color-mix(in srgb,#eef1fa,#181823 var(--chrome-far))) 87.5%,color-mix(in srgb,#eef1fa,#181823 var(--chrome-far)) 100%);
   border-color:color-mix(in srgb,#aaaec6,#7c82936e var(--dusk));
   box-shadow:inset 0 1px 0 color-mix(in srgb,#fff,#919fc747 var(--dusk));
   transition:color .18s ease;
@@ -443,11 +427,8 @@ html[data-lamp-night] body:not([data-intro]) .site-footer #replay{
  html[data-lamp-night] body:not([data-intro]) .portfolio-pages{
   border:1px solid color-mix(in srgb,#fff9,#a2a9c867 var(--dusk));
   background:
-   radial-gradient(ellipse 85% 110% at 18% 0%,
-    color-mix(in srgb,#ffffffdd,#9daaca40 var(--chrome-near)),transparent 73%),
-   linear-gradient(149deg,
-    color-mix(in srgb,#f7f8f7dc,#383843d9 var(--chrome-near)),
-    color-mix(in srgb,#e1e5f0dd,#191920eb var(--chrome-far)) 94%);
+   radial-gradient(ellipse 85% 110% at 18% 0%,color-mix(in srgb,#ffffffdd,#9daaca40 var(--chrome-near)) 0%,color-mix(in srgb,color-mix(in srgb,#ffffffdd,#9daaca40 var(--chrome-near)) 95.703%,transparent) 9.125%,color-mix(in srgb,color-mix(in srgb,#ffffffdd,#9daaca40 var(--chrome-near)) 74.074%,transparent) 24.333%,color-mix(in srgb,color-mix(in srgb,#ffffffdd,#9daaca40 var(--chrome-near)) 25.926%,transparent) 48.667%,color-mix(in srgb,color-mix(in srgb,#ffffffdd,#9daaca40 var(--chrome-near)) 4.297%,transparent) 63.875%,transparent 73%),
+   linear-gradient(149deg,color-mix(in srgb,#f7f8f7dc,#383843d9 var(--chrome-near)) 0%,color-mix(in srgb,color-mix(in srgb,#f7f8f7dc,#383843d9 var(--chrome-near)) 95.703%,color-mix(in srgb,#e1e5f0dd,#191920eb var(--chrome-far))) 11.75%,color-mix(in srgb,color-mix(in srgb,#f7f8f7dc,#383843d9 var(--chrome-near)) 74.074%,color-mix(in srgb,#e1e5f0dd,#191920eb var(--chrome-far))) 31.333%,color-mix(in srgb,color-mix(in srgb,#f7f8f7dc,#383843d9 var(--chrome-near)) 25.926%,color-mix(in srgb,#e1e5f0dd,#191920eb var(--chrome-far))) 62.667%,color-mix(in srgb,color-mix(in srgb,#f7f8f7dc,#383843d9 var(--chrome-near)) 4.297%,color-mix(in srgb,#e1e5f0dd,#191920eb var(--chrome-far))) 82.25%,color-mix(in srgb,#e1e5f0dd,#191920eb var(--chrome-far)) 94%);
   box-shadow:0 10px 27px color-mix(in srgb,#2930493e,#0009 var(--dusk));
   -webkit-backdrop-filter:blur(14px) saturate(150%);
   backdrop-filter:blur(14px) saturate(150%);
@@ -458,20 +439,14 @@ html[data-lamp-night] body:not([data-intro]) .site-footer #replay{
  }
  body:not([data-intro]) .portfolio-pages a[aria-current],
  html[data-lamp-night] body:not([data-intro]) .portfolio-pages a[aria-current]{
-  background:linear-gradient(150deg,
-   color-mix(in srgb,#eff4ff,#4f5d7c var(--dusk)),
-   color-mix(in srgb,#cbd7fe,#252e45 var(--dusk)));
+  background:linear-gradient(150deg,color-mix(in srgb,#eff4ff,#4f5d7c var(--dusk)) 0%,color-mix(in srgb,color-mix(in srgb,#eff4ff,#4f5d7c var(--dusk)) 95.703%,color-mix(in srgb,#cbd7fe,#252e45 var(--dusk))) 12.5%,color-mix(in srgb,color-mix(in srgb,#eff4ff,#4f5d7c var(--dusk)) 74.074%,color-mix(in srgb,#cbd7fe,#252e45 var(--dusk))) 33.333%,color-mix(in srgb,color-mix(in srgb,#eff4ff,#4f5d7c var(--dusk)) 25.926%,color-mix(in srgb,#cbd7fe,#252e45 var(--dusk))) 66.667%,color-mix(in srgb,color-mix(in srgb,#eff4ff,#4f5d7c var(--dusk)) 4.297%,color-mix(in srgb,#cbd7fe,#252e45 var(--dusk))) 87.5%,color-mix(in srgb,#cbd7fe,#252e45 var(--dusk)) 100%);
  }
  @supports selector(:has(*)){
   body:not([data-intro]) .portfolio-pages::before{
    background:
-    radial-gradient(ellipse 77% 112% at 26% -15%,
-     color-mix(in srgb,#fff,#c9ddff89 var(--dusk)) 5%,transparent 69%),
-    radial-gradient(ellipse 71% 80% at 83% 128%,
-     color-mix(in srgb,#a9c5ff,#6b8dcdb0 var(--dusk)),transparent 75%),
-    linear-gradient(155deg,
-     color-mix(in srgb,#f9fcff,#566d99ac var(--chrome-near)),
-     color-mix(in srgb,#dce6fc,#252f46b3 var(--chrome-far)) 76%);
+    radial-gradient(ellipse 77% 112% at 26% -15%,color-mix(in srgb,#fff,#c9ddff89 var(--dusk)) 5%,color-mix(in srgb,color-mix(in srgb,#fff,#c9ddff89 var(--dusk)) 95.703%,transparent) 13%,color-mix(in srgb,color-mix(in srgb,#fff,#c9ddff89 var(--dusk)) 74.074%,transparent) 26.333%,color-mix(in srgb,color-mix(in srgb,#fff,#c9ddff89 var(--dusk)) 25.926%,transparent) 47.667%,color-mix(in srgb,color-mix(in srgb,#fff,#c9ddff89 var(--dusk)) 4.297%,transparent) 61%,transparent 69%),
+    radial-gradient(ellipse 71% 80% at 83% 128%,color-mix(in srgb,#a9c5ff,#6b8dcdb0 var(--dusk)) 0%,color-mix(in srgb,color-mix(in srgb,#a9c5ff,#6b8dcdb0 var(--dusk)) 95.703%,transparent) 9.375%,color-mix(in srgb,color-mix(in srgb,#a9c5ff,#6b8dcdb0 var(--dusk)) 74.074%,transparent) 25%,color-mix(in srgb,color-mix(in srgb,#a9c5ff,#6b8dcdb0 var(--dusk)) 25.926%,transparent) 50%,color-mix(in srgb,color-mix(in srgb,#a9c5ff,#6b8dcdb0 var(--dusk)) 4.297%,transparent) 65.625%,transparent 75%),
+    linear-gradient(155deg,color-mix(in srgb,#f9fcff,#566d99ac var(--chrome-near)) 0%,color-mix(in srgb,color-mix(in srgb,#f9fcff,#566d99ac var(--chrome-near)) 95.703%,color-mix(in srgb,#dce6fc,#252f46b3 var(--chrome-far))) 9.5%,color-mix(in srgb,color-mix(in srgb,#f9fcff,#566d99ac var(--chrome-near)) 74.074%,color-mix(in srgb,#dce6fc,#252f46b3 var(--chrome-far))) 25.333%,color-mix(in srgb,color-mix(in srgb,#f9fcff,#566d99ac var(--chrome-near)) 25.926%,color-mix(in srgb,#dce6fc,#252f46b3 var(--chrome-far))) 50.667%,color-mix(in srgb,color-mix(in srgb,#f9fcff,#566d99ac var(--chrome-near)) 4.297%,color-mix(in srgb,#dce6fc,#252f46b3 var(--chrome-far))) 66.5%,color-mix(in srgb,#dce6fc,#252f46b3 var(--chrome-far)) 76%);
    box-shadow:inset 0 1.2px 1px color-mix(in srgb,#fff,#c4dcff91 var(--dusk)),
     inset 0 -1px 1px color-mix(in srgb,#7c97d77a,#91b2ff50 var(--dusk)),
     0 2px 6px color-mix(in srgb,#293d662f,#0008 var(--dusk));
@@ -553,12 +528,12 @@ html[data-lamp-night]{scrollbar-color:#756a60 transparent}
 .about-pin-glass,
 body:not([data-intro]) .work-reference-page .work-mobile-glass{
  border:1px solid color-mix(in srgb,#fff7ebc9,#b5aaa072 var(--dusk));
- background:linear-gradient(147deg,#fffbf449,transparent 34%,transparent 74%,#9f9ea019);
+ background:linear-gradient(147deg,#fffbf449 0%,#fffbf446 4.25%,#fffbf436 11.333%,#fffbf413 22.667%,#fffbf403 29.75%,transparent 34%,transparent 74%,#9f9ea001 77.25%,#9f9ea006 82.667%,#9f9ea013 91.333%,#9f9ea018 96.75%,#9f9ea019 100%);
  box-shadow:0 12px 38px #1515261f,inset 0 1px 0 #fbf6ef29,inset 0 6px 22px #ffffff0c;
 }
 html[data-lamp-night] .about-pin-glass,
 html[data-lamp-night] body:not([data-intro]) .work-reference-page .work-mobile-glass{
- background:linear-gradient(147deg,#e6d3bf16,transparent 35%,transparent 72%,#a8978417);
+ background:linear-gradient(147deg,#e6d3bf16 0%,#e6d3bf15 4.375%,#e6d3bf10 11.667%,#e6d3bf06 23.333%,#e6d3bf01 30.625%,transparent 35%,transparent 72%,#a8978401 75.5%,#a8978406 81.333%,#a8978411 90.667%,#a8978416 96.5%,#a8978417 100%);
  box-shadow:0 12px 38px #100e1255,inset 0 1px 0 #ded2c62c,inset 0 6px 22px #d7c9b809;
 }
 .about-pin-glass{
@@ -566,8 +541,7 @@ html[data-lamp-night] body:not([data-intro]) .work-reference-page .work-mobile-g
  backdrop-filter:blur(14px) saturate(107%);
 }
 .about-pin-glass::before{
- background:radial-gradient(ellipse 60% 39% at 7% var(--lamp-y),
-  #fff6e6 2%,#f4cca7b5 39%,transparent 84%);
+ background:radial-gradient(ellipse 60% 39% at 7% var(--lamp-y),#fff6e6 2%,#fff5e4fc 6.625%,#fdeed9ec 14.333%,#f8dabcc8 26.667%,#f5ceabb8 34.375%,#f4cca7b5 39%,#f4cca7ad 44.625%,#f4cca786 54%,#f4cca72f 69%,#f4cca708 78.375%,transparent 84%);
 }
 @media(forced-colors:active){
  .about-pin-glass{background:Canvas;border-color:CanvasText;backdrop-filter:none}
@@ -585,10 +559,7 @@ html[data-lamp-night] body:not([data-intro]) .work-reference-page .work-mobile-g
   --room-night-mid:#323038;
   --room-night-far:#19181c;
   --room-base:color-mix(in srgb,var(--room-light-mid),var(--room-night-mid) var(--dusk));
-  --room-sweep:linear-gradient(146deg,
-   color-mix(in srgb,var(--room-light-near),var(--room-night-near) var(--chrome-near)),
-   var(--room-base) 53%,
-   color-mix(in srgb,var(--room-light-far),var(--room-night-far) var(--chrome-far)));
+  --room-sweep:linear-gradient(146deg,color-mix(in srgb,var(--room-light-near),var(--room-night-near) var(--chrome-near)) 0%,color-mix(in srgb,color-mix(in srgb,var(--room-light-near),var(--room-night-near) var(--chrome-near)) 95.703%,var(--room-base)) 6.625%,color-mix(in srgb,color-mix(in srgb,var(--room-light-near),var(--room-night-near) var(--chrome-near)) 74.074%,var(--room-base)) 17.667%,color-mix(in srgb,color-mix(in srgb,var(--room-light-near),var(--room-night-near) var(--chrome-near)) 25.926%,var(--room-base)) 35.333%,color-mix(in srgb,color-mix(in srgb,var(--room-light-near),var(--room-night-near) var(--chrome-near)) 4.297%,var(--room-base)) 46.375%,var(--room-base) 53%,color-mix(in srgb,var(--room-base) 95.703%,color-mix(in srgb,var(--room-light-far),var(--room-night-far) var(--chrome-far))) 58.875%,color-mix(in srgb,var(--room-base) 74.074%,color-mix(in srgb,var(--room-light-far),var(--room-night-far) var(--chrome-far))) 68.667%,color-mix(in srgb,var(--room-base) 25.926%,color-mix(in srgb,var(--room-light-far),var(--room-night-far) var(--chrome-far))) 84.333%,color-mix(in srgb,var(--room-base) 4.297%,color-mix(in srgb,var(--room-light-far),var(--room-night-far) var(--chrome-far))) 94.125%,color-mix(in srgb,var(--room-light-far),var(--room-night-far) var(--chrome-far)) 100%);
   --paper:var(--room-base);
   --phone-white:var(--room-light-near);
   --phone-edge:var(--room-light-far);
@@ -632,8 +603,7 @@ html[data-lamp-night] body:not([data-intro]) .work-reference-page .work-mobile-g
  }
  body[data-route=about]:not([data-intro]) .about-pin-stage::after,
  html[data-lamp-night] body[data-route=about]:not([data-intro]) .about-pin-stage::after{
-  background:linear-gradient(180deg,transparent 0 calc(var(--portfolio-nav-height) + 18px),
-   color-mix(in srgb,#e9dacb35,#1e161787 var(--dusk)) 52%,transparent);
+  background:linear-gradient(180deg,transparent 0,transparent calc(var(--portfolio-nav-height) + 18px),color-mix(in srgb,transparent 95.703%,color-mix(in srgb,#e9dacb35,#1e161787 var(--dusk))) calc(calc(var(--portfolio-nav-height) + 18px) * 0.875 + 52% * 0.125),color-mix(in srgb,transparent 74.074%,color-mix(in srgb,#e9dacb35,#1e161787 var(--dusk))) calc(calc(var(--portfolio-nav-height) + 18px) * 0.666667 + 52% * 0.333333),color-mix(in srgb,transparent 25.926%,color-mix(in srgb,#e9dacb35,#1e161787 var(--dusk))) calc(calc(var(--portfolio-nav-height) + 18px) * 0.333333 + 52% * 0.666667),color-mix(in srgb,transparent 4.297%,color-mix(in srgb,#e9dacb35,#1e161787 var(--dusk))) calc(calc(var(--portfolio-nav-height) + 18px) * 0.125 + 52% * 0.875),color-mix(in srgb,#e9dacb35,#1e161787 var(--dusk)) 52%,color-mix(in srgb,color-mix(in srgb,#e9dacb35,#1e161787 var(--dusk)) 95.703%,transparent) 58%,color-mix(in srgb,color-mix(in srgb,#e9dacb35,#1e161787 var(--dusk)) 74.074%,transparent) 68%,color-mix(in srgb,color-mix(in srgb,#e9dacb35,#1e161787 var(--dusk)) 25.926%,transparent) 84%,color-mix(in srgb,color-mix(in srgb,#e9dacb35,#1e161787 var(--dusk)) 4.297%,transparent) 94%,transparent 100%);
  }
  html body[data-reference-home]:not([data-intro]) #home .mobile-art-stack .mobile-art{
   filter:none;
@@ -654,7 +624,7 @@ html[data-stone-graded] body[data-reference-home]:not([data-intro]) .hero-sculpt
  }
  .mobile-stone-grade{
   background:
-   radial-gradient(ellipse 55% 65% at 65% 49%,#201a2217,#211d2a77 77%,#191921bd),
-   radial-gradient(ellipse 63% 56% at 12% var(--lamp-y),transparent 15%,#251f291e 68%,#1b172435);
+   radial-gradient(ellipse 55% 65% at 65% 49%,#201a2217 0%,#201b241b 9.625%,#211c2730 25.667%,#211d295e 51.333%,#211d2a73 67.375%,#211d2a77 77%,#201d297a 79.875%,#1e1c2789 84.667%,#1a1a23ab 92.333%,#191921ba 97.125%,#191921bd 100%),
+   radial-gradient(ellipse 63% 56% at 12% var(--lamp-y),transparent 15%,#251f2901 21.625%,#251f2908 32.667%,#251f2916 50.333%,#251f291d 61.375%,#251f291e 68%,#241e291f 72%,#211c2724 78.667%,#1d18252f 89.333%,#1b172434 96%,#1b172435 100%);
  }
 }
