@@ -96,3 +96,32 @@ html[data-lamp-night] .work-reference-page .work-mobile-glass{border-color:var(-
  }
  .work.work-reference-page .work-reference-copy p{margin-top:10px}
 }
+
+/* Local contrast behind the Work copy. This travels with the lettering,
+   not with the shared frosted pane or the fixed background. */
+@media(min-width:951px){
+ body[data-fixed-scene]:not([data-intro]) #work .work-reference-copy{
+  --work-copy-wash:#fbf0e6e6;
+ }
+ html[data-lamp-night] body[data-fixed-scene]:not([data-intro]) #work .work-reference-copy{
+  --work-copy-wash:#201c2099;
+ }
+ body[data-fixed-scene]:not([data-intro]) #work .work-reference-copy::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:49% 11% 11%;
+  background:radial-gradient(ellipse closest-side at 50% 51%,
+   var(--work-copy-wash) 0%,var(--work-copy-wash) 49%,transparent 100%);
+  background:radial-gradient(ellipse closest-side at 50% 51%,
+   var(--work-copy-wash) 0%,var(--work-copy-wash) 45%,
+   color-mix(in srgb,var(--work-copy-wash) 93%,transparent) 54%,
+   color-mix(in srgb,var(--work-copy-wash) 64%,transparent) 68%,
+   color-mix(in srgb,var(--work-copy-wash) 28%,transparent) 82%,
+   color-mix(in srgb,var(--work-copy-wash) 5%,transparent) 94%,transparent 100%);
+ }
+ html:not([data-lamp-night]) body[data-fixed-scene]:not([data-intro]) #work .work-period{color:#653e16}
+ body[data-fixed-scene]:not([data-intro]) #work .work-reference-copy p{color:#413835}
+ html[data-lamp-night] body[data-fixed-scene]:not([data-intro]) #work .work-reference-copy p{color:#eaded5}
+}
+@media(forced-colors:active){
+ body[data-fixed-scene]:not([data-intro]) #work .work-reference-copy::before{display:none}
+}
