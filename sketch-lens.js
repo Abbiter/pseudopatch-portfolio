@@ -1,7 +1,7 @@
 (() => {
  if (!window.Path2D || !window.DOMPoint || !window.matchMedia) return;
  const hero = document.getElementById('home');
- const svg = hero?.querySelector('.reference-art');
+ const svg = document.querySelector('.reference-art');
  const mask = document.getElementById('lens-aperture');
  const overlay = document.getElementById('lens-overlay');
  const desktop = matchMedia('(min-width:951px) and (hover:hover) and (pointer:fine)');

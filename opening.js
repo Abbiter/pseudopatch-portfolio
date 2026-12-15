@@ -152,9 +152,35 @@ function routeName(){
  const k=location.hash.slice(1);
  return ['work','about'].includes(k)?k:'home';
 }
+const desktopScene = matchMedia('(min-width:951px)');
+const sceneHome = $('home');
+const sceneArt = sceneHome.querySelector('.reference-art');
+const sceneLamp = sceneHome.querySelector('.home-lamp');
+const sceneAnchor = document.createComment('desktop artwork returns here for compact layouts and intro');
+sceneArt.before(sceneAnchor);
+const fixedScene = document.createElement('div');
+fixedScene.id='portfolio-scene';
+fixedScene.setAttribute('aria-hidden','true');
+const fixedEntrances = new Set();
+function syncFixedScene(){
+ const active=desktopScene.matches&&!inIntro;
+ if(active && !fixedScene.isConnected){
+  $('main').before(fixedScene);
+  fixedScene.append(sceneArt,sceneLamp);
+ }else if(!active && fixedScene.isConnected){
+  sceneAnchor.after(sceneArt,sceneLamp);
+  fixedScene.remove();
+ }
+ document.body.toggleAttribute('data-fixed-scene',active);
+}
+desktopScene.addEventListener('change',()=>{
+ for(const animation of fixedEntrances)animation.cancel();
+ syncFixedScene();
+});
 function displayPage({focus=false}={}){
  const id=routeName();
  document.body.dataset.route=id;
+ syncFixedScene();
  queueAboutReveal();
  if(!inIntro)document.body.toggleAttribute('data-reference-home',id==='home');
  $('stage').hidden=id!=='home';
@@ -238,6 +264,7 @@ function animatePage(target,push=false){
  }
  const serial=++navSerial;
  if(pageMotion){pageMotion.cancel();pageMotion=null;}
+ for(const animation of fixedEntrances)animation.cancel();
  if(previous===target){
   if(push&&location.hash!=='#'+target)history.pushState(null,'','#'+target);
   if(target==='about')displayPage({focus:true});
@@ -257,6 +284,24 @@ function animatePage(target,push=false){
    pageMotion=entering;
    entering.finished.catch(()=>{}).finally(()=>{if(pageMotion===entering)pageMotion=null});
   }
+ }
+ // Desktop navigation changes only foreground layers. The artwork is
+ // neither hidden nor part of any route animation, even in dark mode.
+ if(desktopScene.matches){
+  go(false);
+  if(reduced||document.hidden)return;
+  const selector={
+   home:'.reference-copy,.home-capabilities',
+   work:'.work-mobile-glass,.work-phone-image,.work-reference-copy',
+   about:'.about-pin-glass'
+  }[target];
+  next.querySelectorAll(selector).forEach(node=>{
+   const entrance=node.animate([{opacity:.28,translate:'0 5px'},{opacity:1,translate:'none'}],
+    {duration:280,easing:'cubic-bezier(.22,.63,.3,1)'});
+   fixedEntrances.add(entrance);
+   entrance.finished.then(()=>fixedEntrances.delete(entrance),()=>fixedEntrances.delete(entrance));
+  });
+  return;
  }
  if(reduced||document.hidden||!current?.animate){go(false);return;}
  if(target==='home'){

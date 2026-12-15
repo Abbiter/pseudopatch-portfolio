@@ -75,7 +75,7 @@
   v('--cast-ink',(.35+.28*pass-.12*p).toFixed(4));
   v('--cast-core',(.17+.13*pass-.04*p).toFixed(4));
   v('--ground-cobalt',(.44+.35*p).toFixed(4));
-  if(document.body.dataset.route==='home'||!document.body.dataset.route){
+  if(document.body.hasAttribute('data-fixed-scene')||document.body.dataset.route==='home'||!document.body.dataset.route){
    preserveGrain(p);
    const vectors=Object.fromEntries(Object.entries(solids).map(([key,shape])=>[key,castPoints(shape,p)]));
    for(const path of castPaths)path.setAttribute('d',vectors[path.dataset.groundShadow]);
@@ -128,8 +128,8 @@
  root.removeAttribute('data-lamp-saved');
  button.setAttribute('aria-checked',goal?'true':'false');
  button.hidden=false;
- new MutationObserver(()=>{if(document.body.dataset.route==='home')draw(current)}).observe(document.body,{
-  attributes:true,attributeFilter:['data-route']
+ new MutationObserver(()=>{if(document.body.hasAttribute('data-fixed-scene')||document.body.dataset.route==='home')draw(current)}).observe(document.body,{
+  attributes:true,attributeFilter:['data-route','data-fixed-scene']
  });
  button.addEventListener('click',()=>aim(goal?0:1));
  reduced.addEventListener?.('change',()=>{if(reduced.matches){cancelAnimationFrame(raf);draw(goal)}});

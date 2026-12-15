@@ -158,3 +158,52 @@ body[data-intro] :is(.home-capabilities,.home-capability-kicker,.home-reference-
   padding-block:clamp(9px,1.45svh,23px);
  }
 }
+
+/* Desktop: one screen-space set, independent of page and scroll position. */
+@media (min-width:951px){
+ body[data-fixed-scene]:not([data-intro]) #portfolio-scene{
+  position:fixed;inset:0;z-index:0;isolation:isolate;pointer-events:none;
+  overflow:hidden;background:linear-gradient(145deg,#f5e6de,#f3e3da 56%,#e8d8ce);
+  --scene-art-h:56.2799vw;
+ }
+ html[data-lamp-night] body[data-fixed-scene]:not([data-intro]) #portfolio-scene{
+  background:linear-gradient(145deg,#302b2d,#312c31 56%,#222125);
+ }
+ @supports (color:color-mix(in srgb,white,black)){
+  html body[data-fixed-scene]:not([data-intro]) #portfolio-scene{
+   background:linear-gradient(145deg,color-mix(in srgb,#f5e6de,#302b2d var(--chrome-near)),color-mix(in srgb,#f3e3da,#312c31 var(--dusk)) 56%,color-mix(in srgb,#e8d8ce,#222125 var(--chrome-far)));
+  }
+ }
+ #portfolio-scene .reference-art{
+  display:block;position:absolute;inset:0 0 auto auto;
+  width:calc(var(--scene-art-h) * 1672 / 941);height:var(--scene-art-h);
+  pointer-events:none;filter:none;
+ }
+ html[data-stone-graded] body[data-fixed-scene]:not([data-intro]) #portfolio-scene .hero-sculpture-image{filter:url(#home-stone-tone)}
+ body[data-fixed-scene]:not([data-intro]) #main{position:relative;z-index:1}
+ /* Keep the silhouette legible behind both panels, not a second blurry room. */
+ html body[data-fixed-scene]:not([data-intro]) :is(.work-mobile-glass,.about-pin-glass){
+  -webkit-backdrop-filter:blur(5px) saturate(1.05);
+  backdrop-filter:blur(5px) saturate(1.05);
+ }
+ html body[data-fixed-scene]:not([data-intro]) #work .work-phone-image{
+  -webkit-mask-image:radial-gradient(ellipse 68% 59% at 50% 52%,#000 53%,#000c 66%,transparent 85%);
+  mask-image:radial-gradient(ellipse 68% 59% at 50% 52%,#000 53%,#000c 66%,transparent 85%);
+ }
+ /* Retire the individual rooms; the Work cat and the About portrait stay in front. */
+ html body[data-fixed-scene]:not([data-intro]) :is(#stage,#home,#work,#about,.about-pin-stage,.site-footer){
+  background:transparent;
+ }
+ html body[data-fixed-scene]:not([data-intro]) #work::before,
+ html body[data-fixed-scene]:not([data-intro]) .about-pin-stage::before,
+ html body[data-fixed-scene]:not([data-intro]) .about-pin-stage::after,
+ html body[data-fixed-scene]:not([data-intro]) :is(.about-lamp,.work-lamp){
+  display:none;
+ }
+}
+@media (min-width:951px) and (min-height:550px){
+ body[data-fixed-scene]:not([data-intro]) #portfolio-scene{
+  --scene-art-h:min(56.2799vw,calc((100svh - clamp(13px,2.6svh,28px) - clamp(76px,11.5svh,126px) - clamp(18px,3svh,34px)) / .827));
+ }
+ #portfolio-scene .reference-art{mask-image:linear-gradient(90deg,transparent,#000 17%)}
+}
