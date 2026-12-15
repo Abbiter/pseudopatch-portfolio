@@ -183,12 +183,6 @@ body:not([data-intro]) #home .mobile-art{filter:saturate(.82) brightness(1.055)}
 .moving-stone-sheen{mix-blend-mode:screen;opacity:var(--face-light,0)}
 .work-mascot-grade{opacity:var(--front-shadow,0);mix-blend-mode:overlay}
 .phone-cobalt{fill:none;stroke:#4d8dff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px #1c47ff)}
-.mobile-stone-grade{
- position:absolute;inset:0;pointer-events:none;opacity:var(--wall-shadow,0);
- background:radial-gradient(ellipse 80% 60% at 15% var(--lamp-y),#20182633 0%,#1f182539 10.75%,#1c192359 28.667%,#1a1921a1 57.333%,#191921c1 75.25%,#191921c7 86%);
- mask-image:linear-gradient(transparent,#000 16%,#000 83%,transparent);
-}
-@media(min-width:951px){.mobile-stone-grade{display:none}}
 .site-lamp{
  background:radial-gradient(ellipse 53% 52% at var(--lamp-x) var(--lamp-y),#ffca936f 0%,#ffc9926b 7.875%,#fdc68f58 21%,#f1b47e2d 42%,#e097651a 55.125%,#d98c5a16 63%,#d98c5a15 67.625%,#d98c5a10 75.333%,#d98c5a06 87.667%,#d98c5a01 95.375%,transparent 100%),
  radial-gradient(ellipse 28% 29% at var(--lamp-x) var(--lamp-y),#ffdb9e97 0%,#ffdb9e93 6.5%,#ffd89a7d 17.333%,#ffcd8d4c 34.667%,#ffc18036 45.5%,#ffbe7c32 52%,#ffbe7c30 57.25%,#ffbe7c25 66%,#ffbe7c0d 80%,#ffbe7c02 88.75%,transparent 94%);
@@ -630,9 +624,13 @@ html[data-stone-graded] body[data-reference-home]:not([data-intro]) .hero-sculpt
  html[data-stone-graded][data-lamp-night] body[data-reference-home]:not([data-intro]) #home .mobile-art-stack .mobile-art{
   filter:url(#home-stone-tone);
  }
- .mobile-stone-grade{
-  background:
-   radial-gradient(ellipse 55% 65% at 65% 49%,#201a2217 0%,#201b241b 9.625%,#211c2730 25.667%,#211d295e 51.333%,#211d2a73 67.375%,#211d2a77 77%,#201d297a 79.875%,#1e1c2789 84.667%,#1a1a23ab 92.333%,#191921ba 97.125%,#191921bd 100%),
-   radial-gradient(ellipse 63% 56% at 12% var(--lamp-y),transparent 15%,#251f2901 21.625%,#251f2908 32.667%,#251f2916 50.333%,#251f291d 61.375%,#251f291e 68%,#241e291f 72%,#211c2724 78.667%,#1d18252f 89.333%,#1b172434 96%,#1b172435 100%);
+ }
+
+/* Fade the compact passes into the room at the same edges as the photograph. */
+@media(max-width:650px){
+ .mobile-energy .compact-materials{
+  -webkit-mask-image:linear-gradient(transparent,#000 16%,#000 83%,transparent);
+  mask-image:linear-gradient(transparent,#000 16%,#000 83%,transparent);
+  mask-origin:view-box;
  }
 }

@@ -18,7 +18,7 @@
   return 'M'+foot.concat(far).map(([x,y])=>x.toFixed(2)+' '+y.toFixed(2)).join('L')+'Z';
  };
 
- const stone=document.getElementById('stone-direction');
+ const stones=document.querySelectorAll('#stone-direction,#stone-direction-compact');
  const stoneChannels=document.querySelectorAll('.home-stone-tone-channel');
  const grainCurve=[0,.091,.168,.279,.413,.553,.708,.868,1];
  function preserveGrain(p){
@@ -29,7 +29,7 @@
   stoneChannels.forEach(channel=>channel.setAttribute('tableValues',table));
  }
 
- const sheen=document.getElementById('sheen-at-source');
+ const sheens=document.querySelectorAll('#sheen-at-source,#sheen-at-source-compact');
  const golds=['rear-gold-glint','rear-gold-glint-compact'].map(id=>document.getElementById(id));
  const work=document.getElementById('cat-warm-to-shadow');
  const workPhone=document.getElementById('cat-warm-to-shadow-phone');
@@ -97,10 +97,14 @@
   v('--about-rim',(.73*Math.pow(p,1.7)).toFixed(4));
   v('--about-warm',(1-Math.pow(p,1.15)).toFixed(4));
   v('--portrait-rim-y',(27+41*p).toFixed(2)+'%');
-  sheen.setAttribute('cy',(13+80*p).toFixed(2)+'%');
-  sheen.setAttribute('cx',(9+9*pass).toFixed(2)+'%');
-  stone.setAttribute('y1',(13+82*p).toFixed(2)+'%');
-  stone.setAttribute('y2',(92-80*p).toFixed(2)+'%');
+  for(const sheen of sheens){
+   sheen.setAttribute('cy',(13+80*p).toFixed(2)+'%');
+   sheen.setAttribute('cx',(9+9*pass).toFixed(2)+'%');
+  }
+  for(const stone of stones){
+   stone.setAttribute('y1',(13+82*p).toFixed(2)+'%');
+   stone.setAttribute('y2',(92-80*p).toFixed(2)+'%');
+  }
   for(const shade of [work,workPhone]){shade.setAttribute('y1',p.toFixed(3));shade.setAttribute('y2',(1-p).toFixed(3));}
   if(workRimLamp)workRimLamp.setAttribute('cy',(132+690*p).toFixed(2));
   const night=p>.66;
