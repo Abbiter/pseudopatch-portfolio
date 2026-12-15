@@ -298,8 +298,9 @@ function animatePage(target,push=false){
   // Work's glass, mascot, and copy travel together; About already has
   // one wrapper. The fixed scene is not a target of either animation.
   const card=target!=='home';
+  const side=toward>0?'calc(100vw + 24px)':'calc(-100vw - 24px)';
   const frames=card
-   ? [{translate:'calc(-100vw - 24px) 0'},{translate:'none'}]
+   ? [{translate:side+' 0'},{translate:'none'}]
    : [{opacity:.28,translate:'0 5px'},{opacity:1,translate:'none'}];
   const timing=card
    ? {duration:620,easing:'cubic-bezier(.22,.75,.24,1)'}
