@@ -132,6 +132,8 @@ html[data-lamp-night] .work-reference-page .work-mobile-glass{border-color:var(-
  body[data-phone-interior]:not([data-intro]) #phone-interior-scene{
   position:fixed;inset:0;z-index:0;isolation:isolate;pointer-events:none;
   --phone-wall-top:var(--phone-pane-top);
+  background:var(--room-base);
+  background:var(--room-sweep) no-repeat var(--room-base);
  }
  body[data-phone-interior]:not([data-intro]) #main{position:relative;z-index:1}
  #phone-interior-scene .phone-shared-glass{
