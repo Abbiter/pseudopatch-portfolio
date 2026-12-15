@@ -295,9 +295,17 @@ function animatePage(target,push=false){
    work:'.work-mobile-glass,.work-phone-image,.work-reference-copy',
    about:'.about-pin-glass'
   }[target];
+  // Work's glass, mascot, and copy travel together; About already has
+  // one wrapper. The fixed scene is not a target of either animation.
+  const card=target!=='home';
+  const frames=card
+   ? [{translate:'calc(-100vw - 24px) 0'},{translate:'none'}]
+   : [{opacity:.28,translate:'0 5px'},{opacity:1,translate:'none'}];
+  const timing=card
+   ? {duration:620,easing:'cubic-bezier(.22,.75,.24,1)'}
+   : {duration:280,easing:'cubic-bezier(.22,.63,.3,1)'};
   next.querySelectorAll(selector).forEach(node=>{
-   const entrance=node.animate([{opacity:.28,translate:'0 5px'},{opacity:1,translate:'none'}],
-    {duration:280,easing:'cubic-bezier(.22,.63,.3,1)'});
+   const entrance=node.animate(frames,timing);
    fixedEntrances.add(entrance);
    entrance.finished.then(()=>fixedEntrances.delete(entrance),()=>fixedEntrances.delete(entrance));
   });
