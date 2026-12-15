@@ -4,16 +4,18 @@
  const work = document.querySelector('#home .site-actions a[href="#work"]');
  const creator = document.querySelector('#home .site-actions a[href="#about"]');
  if (!work || !creator) return;
+ const tabs = document.querySelector('#about .about-pin-steps');
+ const nextTab = tabs?.querySelector('[data-about-step="1"]');
 
  const body = document.body;
  const root = document.documentElement;
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  // Ephemeral interface state only. Never read cookies or send events off the page.
  const storageKey = 'pseudopatch-home-guidance-v2';
- const keys = ['homePresented','workReached','aboutSeen','creatorShown'];
+ const keys = ['homePresented','workReached','aboutSeen','creatorShown','aboutTabsHinted'];
  const routes = ['home','work','about'];
  const state = {};
- let lastRoute, timer = 0, active = null;
+ let lastRoute, timer = 0, active = null, tabsVisible = !('IntersectionObserver' in window);
 
  function hydrate() {
   let stored;
@@ -52,7 +54,10 @@
   const arrow = document.createElementNS(ns, 'path');
   outline.classList.add('cta-guidance');
   const reference = anchor === creator ? work.getBoundingClientRect() : bounds;
-  const width = reference.width + 10, height = reference.height + 10;
+  const forTab = anchor === nextTab;
+  const pad = forTab ? 2 : 5;
+  const width = reference.width + pad * 2, height = reference.height + pad * 2;
+  if (forTab) outline.classList.add('tab-guidance');
   if (anchor === creator) {
    // Match the Work cue in CSS pixels, even if this text link has a different hit box.
    const label = document.createRange();
@@ -76,8 +81,20 @@
   thread.setAttribute('y', '1.75');
   thread.setAttribute('width', String(width - 3.5));
   thread.setAttribute('height', String(height - 3.5));
-  thread.setAttribute('rx', String((height - 3.5) / 2));
+  thread.setAttribute('rx', String(forTab ? 10 : (height - 3.5) / 2));
   thread.setAttribute('pathLength', '1');
+
+  function clearOutline() {
+   outline.remove();
+   if (active === outline) active = null;
+  }
+  if (forTab) {
+   outline.append(thread);
+   thread.addEventListener('animationend', clearOutline, { once:true });
+   active = outline;
+   anchor.append(outline);
+   return true;
+  }
 
   // A drafting stroke curls back toward the action, not the adjacent link.
   const x = Math.round(width * .67), y = height + 12;
@@ -87,23 +104,36 @@
   arrow.setAttribute('d','M'+(x-18)+' '+y+'h9q9 0 9-9v-2m-4 4l4-4 4 4');
   arrow.setAttribute('pathLength','1');
   outline.append(thread, pin, arrow);
-  arrow.addEventListener('animationend', () => {
-   outline.remove();
-   if (active === outline) active = null;
-  }, { once:true });
+  arrow.addEventListener('animationend', clearOutline, { once:true });
   active = outline;
   anchor.append(outline);
   return true;
+ }
+ function aboutIsReady() {
+  return nextTab && tabsVisible && body.dataset.route === 'about' &&
+   !body.hasAttribute('data-intro') && !root.hasAttribute('data-site-loading') &&
+   !document.hidden && !reduced.matches &&
+   tabs.querySelector('[aria-current="step"]')?.dataset.aboutStep === '0';
+ }
+ function nudgeAbout() {
+  if (!aboutIsReady()) { stop(); return; }
+  if (timer || active || state.aboutTabsHinted) return;
+  timer = setTimeout(() => {
+   timer = 0;
+   if (aboutIsReady() && !state.aboutTabsHinted && drawCue(nextTab, 2)) remember('aboutTabsHinted');
+  }, 560);
  }
  function sync() {
   const firstHome = !state.homePresented;
   const route = body.dataset.route;
   if (routes.includes(route) && route !== lastRoute) {
+   stop();
    if (lastRoute === 'home' && route === 'work') state.workReached = true;
    if (route === 'about') state.aboutSeen = true;
    lastRoute = route;
    save();
   }
+  if (route === 'about') { nudgeAbout(); return; }
   if (!homeIsReady()) { stop(); return; }
   if (timer || active) return;
   const forCreator = state.workReached && !state.aboutSeen && !state.creatorShown;
@@ -119,6 +149,25 @@
     drawCue(work, 2);
    }
   }, 360);
+ }
+ if (tabs && nextTab) {
+  const considered = () => {
+   if (body.dataset.route !== 'about') return;
+   remember('aboutTabsHinted');
+   stop();
+  };
+  tabs.addEventListener('pointerdown', considered, {passive:true});
+  tabs.addEventListener('focusin', considered);
+  new MutationObserver(() => {
+   const pane = tabs.querySelector('[aria-current="step"]');
+   if (pane && pane.dataset.aboutStep !== '0') considered();
+  }).observe(tabs, {attributes:true, subtree:true, attributeFilter:['aria-current']});
+  if ('IntersectionObserver' in window) {
+   new IntersectionObserver(([entry]) => {
+    tabsVisible = entry.isIntersecting && entry.intersectionRatio >= .75;
+    if (body.dataset.route === 'about') sync();
+   }, {threshold:.75}).observe(nextTab);
+  }
  }
  work.addEventListener('click', stop);
  creator.addEventListener('click', stop);
