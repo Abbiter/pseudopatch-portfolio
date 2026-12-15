@@ -212,6 +212,7 @@ function finish({focus=false,natural=false}={}){
  if(natural&&inIntro&&!reduced){
   const beat=$('build-success-beat'),rect=beat.getBoundingClientRect(),cover=beat.cloneNode(true);
   cover.removeAttribute('id');
+  if(document.body.dataset.introTheme==='dark')cover.dataset.introTheme='dark';
   cover.querySelectorAll('[id]').forEach(node=>{if(node.id!=='success-face')node.removeAttribute('id')});
   const grad=cover.querySelector('#success-face');
   if(grad){grad.id='success-exit-face';cover.querySelector('circle[fill]').setAttribute('fill','url(#success-exit-face)')}
@@ -224,6 +225,7 @@ function finish({focus=false,natural=false}={}){
  }
  inIntro=false;playing=false;
  document.body.removeAttribute('data-intro');
+ delete document.body.dataset.introTheme;
  displayPage({focus:false});
  render(end);sync();
  if(focus)displayPage({focus:true});
@@ -233,6 +235,7 @@ function start(){
  if(successExit){successExit.remove();successExit=null}
  if(routeName()!=='home')history.pushState(null,'','#home');
  inIntro=true;playing=true;
+ document.body.dataset.introTheme=$('light-switch').getAttribute('aria-checked')==='true'?'dark':'light';
  document.body.setAttribute('data-intro','');
  displayPage();render(0);sync();preloadReel();
 }

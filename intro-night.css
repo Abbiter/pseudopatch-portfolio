@@ -1,0 +1,94 @@
+/* Night edition: same film and controls, lit for the dark portfolio. */
+body[data-intro][data-intro-theme="dark"]{
+ color-scheme:dark;--paper:#211e24;--ink:#fff0e1;--blue:#8eacff;--bronze:#edbd86;--line:#c4a99539;
+ background:#211e24;color:var(--ink);
+}
+body[data-intro-theme="dark"] :is(.portfolio-header,.intro-controls){
+ color:var(--ink);background:#211e24;border-color:#c4a99532;
+}
+body[data-intro-theme="dark"] :is(#skip,#play){
+ color:#fff0e1;background:#302b34;border-color:#bfa48b62;
+}
+body[data-intro-theme="dark"] :is(#skip,#play):is(:hover,:focus-visible){background:#403746}
+body[data-intro-theme="dark"] .intro-controls .progress{background:#5a4d59}
+body[data-intro-theme="dark"] .intro-controls .mono{color:#dfccbe}
+body[data-intro-theme="dark"] #stage{
+ background:
+  radial-gradient(ellipse at 27% 13%,#72513750 0%,#72513736 24%,#72513710 53%,transparent 72%),
+  radial-gradient(ellipse at 83% 65%,#434e8b64 0%,#434e8b48 24%,#434e8b16 52%,transparent 72%),
+  linear-gradient(145deg,#261f23 0%,#221e29 49%,#171923 100%);
+}
+body[data-intro-theme="dark"] #stage::before{
+ background:repeating-linear-gradient(0deg,transparent 0 32px,#92a4dc21 33px 34px),
+  repeating-linear-gradient(90deg,transparent 0 32px,#92a4dc21 33px 34px);
+}
+body[data-intro-theme="dark"] #threadPath{stroke:#779bff}
+body[data-intro-theme="dark"] #stage :is(.tag,.eyebrow){color:#a9bcff}
+body[data-intro-theme="dark"] #stage .glass{
+ color:#f5e7dc;border-color:#bfc6e043;background-color:#292633;
+ background:
+  radial-gradient(ellipse at var(--hx) var(--hy),#7786bf47 0%,#7786bf32 24%,#7786bf0d 52%,transparent 69%),
+  linear-gradient(142deg,#3b323e 0%,#2c2837 56%,#222433 100%);
+ box-shadow:0 26px 48px #100c1670,inset 0 1px #e9d4c429;
+}
+body[data-intro-theme="dark"] #stage .glass::after{border-color:#f5dcc515}
+body[data-intro-theme="dark"] #stage :is(.note,.tile.one){
+ background:linear-gradient(144deg,#49383a 0%,#392e38 57%,#2a2632 100%);
+}
+body[data-intro-theme="dark"] #stage .paper{
+ background:
+  repeating-linear-gradient(0deg,transparent 0 21px,#a3aee52a 21px 22px),
+  linear-gradient(141deg,#393442 0%,#2d293a 59%,#242535 100%);
+}
+body[data-intro-theme="dark"] #stage :is(.stat span,.chip,.task){
+ background:#242231;border-color:#9eaadb42;color:#ece4f4;
+}
+body[data-intro-theme="dark"] #stage .tiny{color:#e6d3c7}
+body[data-intro-theme="dark"] #stage .ink{stroke:#a7bbff}
+body[data-intro-theme="dark"] #stage .tile.one .spark path{stroke:#edbe87}
+body[data-intro-theme="dark"] #stage .tile.two .spark{fill:#91a9ff}
+body[data-intro-theme="dark"] #stage :is(.filled,.preview-row #add){
+ color:#f3f5ff;background:#344fa4;
+}
+body[data-intro-theme="dark"] #stage .bad{color:#ffad98}
+body[data-intro-theme="dark"] #stage .good{color:#9ae0ad}
+body[data-intro-theme="dark"] #stage .build-bridge{
+ background:
+  radial-gradient(ellipse at 55% 56%,#4e456166 0%,#4e45614e 24%,#4e456115 52%,transparent 75%),
+  linear-gradient(150deg,#221c25 0%,#1b1b28 63%,#141622 100%);
+}
+body[data-intro-theme="dark"] #stage .ship-heading{color:#fff0e1}
+body[data-intro-theme="dark"] #stage .ship-heading p{color:#dacee7}
+body[data-intro-theme="dark"] #stage .ship-heading h2 span{color:#edbd86}
+body[data-intro-theme="dark"] #stage .bridge-window{
+ background:#1b1c25;border-color:#b7b5c75c;box-shadow:0 24px 52px #090810b3;
+}
+body[data-intro-theme="dark"] #stage .build-browser{background:#24272d}
+body[data-intro-theme="dark"] #stage .build-browser .window-bar{
+ color:#ede6f3;background:#31303c;border-color:#c2b7d340;
+}
+body[data-intro-theme="dark"] #stage .build-browser .window-bar b{color:#b9caff}
+body[data-intro-theme="dark"] #stage #demo-screen{
+ filter:invert(.88) hue-rotate(180deg) saturate(.78) contrast(1.04);
+}
+body[data-intro-theme="dark"] #stage .build-loader{color:#e4ddf1;background:#252632}
+body[data-intro-theme="dark"] #stage .build-loader i{
+ background:linear-gradient(90deg,#8eacff var(--load,0%),#4a4860 var(--load,0%));
+}
+body[data-intro-theme="dark"] #stage .window-sheen{filter:brightness(.42)}
+/* The final beat is cloned briefly over Home, so it keeps its own palette. */
+[data-intro-theme="dark"] .build-success-beat,.build-success-beat[data-intro-theme="dark"]{
+ background:
+  radial-gradient(ellipse at 50% 47%,#32433a 0%,#2c3935 25%,#222d2b 52%,#1e2428 76%,#191e26 100%);
+}
+[data-intro-theme="dark"] .success-halo{stroke:#a3d4ad;opacity:.58}
+[data-intro-theme="dark"] .success-emblem stop{stop-color:#31483d}
+[data-intro-theme="dark"] .success-emblem stop:first-child{stop-color:#3c5649}
+[data-intro-theme="dark"] .success-emblem circle[fill]{stroke:#8bbc9c}
+[data-intro-theme="dark"] .success-emblem path{stroke:#acf0b8}
+[data-intro-theme="dark"] .success-center p{color:#c6efd1}
+
+/* Keep inherited light-edition text colors out of the dark stage and masthead. */
+body[data-intro][data-intro-theme="dark"] .portfolio-header #nav-mark,
+body[data-intro][data-intro-theme="dark"] #stage .scene h1{color:#fff0e1}
+body[data-intro][data-intro-theme="dark"] #stage .scene h1 em{color:#edbd86}
