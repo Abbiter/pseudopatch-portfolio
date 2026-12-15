@@ -416,10 +416,18 @@ html[data-lamp-night] body:not([data-intro]) .site-footer #replay{
  }
  body:not([data-intro]) #phone-replay:not([hidden]),
  html[data-lamp-night] body:not([data-intro]) #phone-replay:not([hidden]){
-  background:linear-gradient(155deg,color-mix(in srgb,#fff,#383647 var(--chrome-near)) 0%,color-mix(in srgb,color-mix(in srgb,#fff,#383647 var(--chrome-near)) 95.703%,color-mix(in srgb,#eef1fa,#181823 var(--chrome-far))) 12.5%,color-mix(in srgb,color-mix(in srgb,#fff,#383647 var(--chrome-near)) 74.074%,color-mix(in srgb,#eef1fa,#181823 var(--chrome-far))) 33.333%,color-mix(in srgb,color-mix(in srgb,#fff,#383647 var(--chrome-near)) 25.926%,color-mix(in srgb,#eef1fa,#181823 var(--chrome-far))) 66.667%,color-mix(in srgb,color-mix(in srgb,#fff,#383647 var(--chrome-near)) 4.297%,color-mix(in srgb,#eef1fa,#181823 var(--chrome-far))) 87.5%,color-mix(in srgb,#eef1fa,#181823 var(--chrome-far)) 100%);
-  border-color:color-mix(in srgb,#aaaec6,#7c82936e var(--dusk));
-  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff,#919fc747 var(--dusk));
+  background:linear-gradient(155deg,color-mix(in srgb,#fffaf0,#383647 var(--chrome-near)) 0%,color-mix(in srgb,color-mix(in srgb,#fffaf0,#383647 var(--chrome-near)) 95.703%,color-mix(in srgb,#dbcbbb,#181823 var(--chrome-far))) 12.5%,color-mix(in srgb,color-mix(in srgb,#fffaf0,#383647 var(--chrome-near)) 74.074%,color-mix(in srgb,#dbcbbb,#181823 var(--chrome-far))) 33.333%,color-mix(in srgb,color-mix(in srgb,#fffaf0,#383647 var(--chrome-near)) 25.926%,color-mix(in srgb,#dbcbbb,#181823 var(--chrome-far))) 66.667%,color-mix(in srgb,color-mix(in srgb,#fffaf0,#383647 var(--chrome-near)) 4.297%,color-mix(in srgb,#dbcbbb,#181823 var(--chrome-far))) 87.5%,color-mix(in srgb,#dbcbbb,#181823 var(--chrome-far)) 100%);
+  border-color:color-mix(in srgb,#88736573,#7c82936e var(--dusk));
+  color:color-mix(in srgb,#50372f,#f6eee4 var(--dusk));
+  box-shadow:0 2px 4px color-mix(in srgb,#5040304b,transparent var(--dusk)),inset 0 1px 1px color-mix(in srgb,#fffc,#919fc747 var(--dusk));
   transition:color .18s ease;
+ }
+ html[data-lamp-night] body:not([data-intro]) #phone-replay:not([hidden]){
+  color:#f6eee4;
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff,#919fc747 var(--dusk));
+ }
+ html:not([data-lamp-night]) body:not([data-intro]) #phone-replay:not([hidden]):active{
+  background:#e1d1c1;
  }
 
  /* One outer rim. The selection is a single moving lens, never a solid tab on top of it. */
