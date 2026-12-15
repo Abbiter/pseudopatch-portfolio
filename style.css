@@ -611,7 +611,7 @@ body[data-route=home][data-theme=dark]:not([data-intro]) .mobile-energy{display:
  body[data-reference-home]:not([data-intro]) #home{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:0;padding:22px 0 16px}
  body[data-reference-home]:not([data-intro]) .reference-copy{padding:0 var(--phone-gutter)}
  body[data-reference-home]:not([data-intro]) .reference-kicker{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;margin:0}
- body[data-reference-home]:not([data-intro]) #hero-heading{margin:19px 0 14px;font-size:clamp(33px,10.4vw,50px);letter-spacing:-.058em;line-height:.96}
+ body[data-reference-home]:not([data-intro]) #hero-heading{margin:19px 0 14px;font-size:clamp(33px,10.4vw,50px);letter-spacing:-.058em;line-height:1.10}
  body[data-reference-home]:not([data-intro]) #hero-heading em{font-size:.965em}
  body[data-reference-home]:not([data-intro]) .reference-lede{max-width:30ch;font-size:clamp(15px,4.4vw,19px);line-height:1.42;margin-bottom:17px}
  body[data-reference-home]:not([data-intro]) .site-actions{gap:7px 11px;display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center}
