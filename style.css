@@ -775,3 +775,31 @@ body[data-route=home][data-theme=dark]:not([data-intro]) .mobile-energy{display:
   body:not([data-intro]) .portfolio-pages a[aria-current]{outline:2px solid Highlight;outline-offset:-3px}
  }
 }
+
+/* Keep the mobile build reveal in the screenshot's native proportions. */
+@media(max-width:650px){
+ .build-bridge{
+  --build-gutter:clamp(12px,4vw,24px);
+  --build-window-width:min(calc(100vw - 2 * var(--build-gutter)),460px);
+  --build-window-bar:34px;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:clamp(12px,3svh,25px);
+  padding:clamp(9px,2.5svh,25px) var(--build-gutter);
+ }
+ .build-bridge .ship-heading{align-self:center;flex:none}
+ .build-bridge .ship-heading h2{margin-bottom:0}
+ .build-bridge .ship-heading p{font-size:clamp(9px,2.65vw,11px);letter-spacing:.13em}
+ .bridge-window{
+  width:var(--build-window-width);margin:0;min-height:0;
+  height:calc((var(--build-window-width) - 2px) * 410 / 620 + var(--build-window-bar) + 2px);
+ }
+ .bridge-window .window-bar{
+  height:var(--build-window-bar);
+  grid-template-columns:auto minmax(0,1fr) auto;gap:7px;
+  padding-inline:clamp(7px,2.6vw,12px);font-size:10px;
+ }
+ .build-browser .browser-address{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+ .bridge-window .window-bar b{font-size:8px;white-space:nowrap}
+ .browser-stage{display:block;height:calc(100% - var(--build-window-bar));min-height:0}
+ .browser-stage img{object-fit:contain;object-position:center}
+}
