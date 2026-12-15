@@ -96,16 +96,7 @@ body[data-intro] :is(.home-capabilities,.home-capability-kicker,.home-reference-
  body[data-reference-home]:not([data-intro]) #home .home-capability-kicker{margin:0 0 13px;letter-spacing:.18em}
  body[data-reference-home]:not([data-intro]) #home #hero-heading{margin:0 0 13px;line-height:1.10}
  body[data-reference-home]:not([data-intro]) #home .home-reference-lede{margin-bottom:16px}
- body[data-reference-home]:not([data-intro]) #home .home-capabilities{
-  grid-template-columns:repeat(2,minmax(0,1fr));margin:5px var(--phone-gutter) 13px;padding:7px 9px;gap:0;
- }
- .home-capabilities li{padding:12px 7px;gap:8px;align-items:flex-start}
- .home-capabilities li:nth-child(3){border-inline-start:0}
- .home-capabilities li:nth-child(n+3){border-block-start:1px solid #775c482c}
- html[data-lamp-night] .home-capabilities li:nth-child(n+3){border-color:#d5bfb632}
- .home-capabilities svg{width:20px}
- .home-capabilities strong{font-size:clamp(11px,3.15vw,15px);line-height:1.16}
- .home-capabilities span{font-size:clamp(10px,2.85vw,13px);line-height:1.22}
+ #home .home-capabilities{display:none}
 }
 @media(max-width:360px){
  #home .site-actions .suite-arrow{display:none}
