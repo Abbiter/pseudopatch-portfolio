@@ -40,7 +40,20 @@ html[data-lamp-night] .work-reference-page .work-mobile-glass{border-color:var(-
 /* Desktop Work and About are two views of the same frosted pane.
    Only the contents, placement and local lighting of the artwork differ. */
 @media(min-width:951px){
+ #work.work-reference-page{container-type:inline-size}
  html body[data-fixed-scene]:not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass){
+  /* Both cards use About's glass bounds, measured in the same scene coordinates. */
+  --desktop-reference-h:min(calc(100cqw * .562799),100svh);
+  --desktop-reference-unit:max(calc(100cqw / 1672),calc(var(--desktop-reference-h) / 941));
+  --desktop-pane-side:max(0px,calc((100cqw - 1672 * var(--desktop-reference-unit)) / 2 + 78.5 * var(--desktop-reference-unit)));
+  --desktop-pane-top:max(57px,calc((var(--desktop-reference-h) - 941 * var(--desktop-reference-unit)) / 2 + 129 * var(--desktop-reference-unit)));
+  /* The gold tip sits at y=125 in the 941-unit backdrop. Leave it
+     inside the top rim without changing the shared pane dimensions. */
+  --gold-cover-top:calc(var(--scene-art-h) * 125 / 941 - 8px);
+  inset:min(var(--desktop-pane-top),var(--gold-cover-top)) auto auto var(--desktop-pane-side);
+  width:calc(100% - 2 * var(--desktop-pane-side));
+  height:min(calc(725 * var(--desktop-reference-unit)),calc(100svh - var(--desktop-pane-top) - 10px));
+  border-radius:calc(var(--desktop-reference-unit) * 39);
   background:linear-gradient(147deg,#fffbf449 0%,#fffbf446 4.25%,#fffbf436 11.333%,#fffbf413 22.667%,#fffbf403 29.75%,transparent 34%,transparent 74%,#9f9ea001 77.25%,#9f9ea006 82.667%,#9f9ea013 91.333%,#9f9ea018 96.75%,#9f9ea019 100%);
   border-color:var(--suite-edge);box-shadow:var(--suite-shadow);
   -webkit-backdrop-filter:blur(5px) saturate(1.05);
