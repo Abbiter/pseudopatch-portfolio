@@ -38,7 +38,22 @@ html[data-lamp-night] .work-reference-page .work-mobile-glass{border-color:var(-
  .work.work-reference-page .work-decorative-bar{top:76.45%;height:clamp(7px,1.03vw,18px)}
 }
 @media(max-width:650px){
+ /* Use the same stone room as desktop, cropped for portrait screens.
+  * Fade it into the shared room at the header and dock. */
+ .work.work-reference-page::before{
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:url("assets/about-stone.webp") no-repeat 76% 50% / cover;
+  opacity:.78;
+  filter:brightness(var(--exposure,1)) saturate(var(--color-strength,1));
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 80%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 80%,transparent);
+ }
+ html[data-lamp-night] .work.work-reference-page::before{opacity:.46}
  .work.work-reference-page .work-phone-eyebrow{display:none}
- .work.work-reference-page .work-phone-image{margin-bottom:16px}
+ .work.work-reference-page .work-phone-image{
+  margin-bottom:16px;
+  -webkit-mask-image:radial-gradient(ellipse 68% 59% at 50% 52%,#000 53%,#000c 66%,transparent 85%);
+  mask-image:radial-gradient(ellipse 68% 59% at 50% 52%,#000 53%,#000c 66%,transparent 85%);
+ }
  .work.work-reference-page .work-reference-copy p{margin-top:10px}
 }
