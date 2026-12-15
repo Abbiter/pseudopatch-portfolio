@@ -1,107 +1,10 @@
-/* About and Work share the room and a frosted edge; the images stay independent. */
+/* Work reference layout. About uses the original shared stylesheet. */
 :root{--inner-edge:color-mix(in srgb,var(--suite-edge),var(--suite-edge-night) var(--dusk))}
-.about-pin-glass,.work-reference-page .work-mobile-glass{
+.work-reference-page .work-mobile-glass{
  border-color:var(--suite-edge);
  border-color:var(--inner-edge);
 }
-html[data-lamp-night] .about-pin-glass,
 html[data-lamp-night] .work-reference-page .work-mobile-glass{border-color:var(--suite-edge-night)}
-.about-pin-glass{
- background:linear-gradient(124deg,#fff7ef9c,#f4e1cb45 64%,#f5e5d547);
- grid-template-columns:minmax(0,1fr) minmax(0,1.32fr) minmax(0,1.48fr);
- align-items:center;
- gap:clamp(22px,2.75vw,48px);
- padding:clamp(22px,4.2vw,74px);
-}
-.about-profile{display:contents}
-.about-profile .about-pin-visual{
- grid-column:1;grid-row:1;justify-self:stretch;align-self:center;width:100%;
-}
-.about-profile .about-portrait{
- width:100%;margin:0;
- aspect-ratio:337/462;
- border-radius:clamp(18px,2.5vw,44px);
- background:linear-gradient(147deg,#f7efe0,#cbbcad);
- border-color:var(--suite-edge);
-}
-html[data-lamp-night] .about-profile .about-portrait{background:linear-gradient(148deg,#51463f,#332b2b);border-color:var(--suite-edge-night)}
-.about-profile-copy{
- grid-column:2;grid-row:1;min-width:0;align-self:center;
-}
-.about-profile-copy .about-eyebrow{
- display:flex;align-items:center;gap:.85em;
- margin:0;white-space:nowrap;
- font:650 clamp(11px,1.05vw,17px)/1.2 ui-monospace,monospace;
- text-transform:uppercase;letter-spacing:.17em;
-}
-.about-profile-copy .about-eyebrow::after{
- content:"";width:clamp(18px,5.2vw,92px);height:1px;flex:0 1 auto;background:#b48445;
-}
-.about-pinned .about-profile-copy #about-heading{
- position:static;width:auto;height:auto;clip-path:none;overflow:visible;white-space:normal;
- margin:clamp(13px,2.0vh,33px) 0 clamp(9px,1.7vh,23px);
- font-size:clamp(37px,4.55vw,77px);line-height:1.00;letter-spacing:-.061em;
-}
-.about-profile-copy .about-lede{margin:0 0 clamp(10px,2.25vh,32px);font:400 clamp(13px,1.42vw,24px)/1.36 Arial,sans-serif;color:var(--suite-quiet)}
-.about-profile-copy .about-disciplines{margin:0 0 clamp(12px,3.35vh,48px);display:flex;width:100%;max-width:100%}
-.about-profile-copy .about-disciplines li{width:33.333%;min-width:0;font-size:clamp(10px,1vw,16px)}
-.about-profile-copy .about-ctas{gap:clamp(6px,1.65vw,29px)}
-.about-profile-copy .about-ctas :is(a,button){white-space:nowrap;font-size:clamp(11px,1.04vw,18px)}
-.about-profile-copy .about-ctas .about-primary{padding-inline:clamp(8px,1.35vw,22px)}
-.about-profile>#about-socials{
- grid-column:1;grid-row:1;align-self:end;justify-self:center;
- width:100%;max-width:340px;height:clamp(28px,3.1vw,49px);
- margin:0;transform:translateY(clamp(0px,1.3vh,14px));
-}
-.about-pin-glass .about-pin-info{
- grid-column:3;grid-row:1;align-self:center;
- grid-template-rows:auto minmax(0,1fr);
- height:min(100%,clamp(340px,57vh,555px));
- min-height:0;
- border-inline-start:1px solid color-mix(in srgb,#fff8,#dfba9e55 var(--dusk));
- padding-inline-start:clamp(18px,2.4vw,42px);
-}
-.about-pin-glass .about-pin-scenes{grid-row:2;min-height:0}
-.about-pin-glass .about-pin-steps{
- grid-row:1;
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;
- margin:0;padding:2px;
- border:1px solid #fffc;border-radius:999px;
- background:linear-gradient(165deg,#fff8,#e9d5c43b);
-}
-.about-pin-glass .about-pin-steps button{
- min-height:clamp(35px,3.3vw,53px);border-radius:999px;
- font:650 clamp(10px,1.02vw,17px)/1.1 Arial,sans-serif;padding:0 3px;
-}
-.about-pin-glass .about-pin-steps button::after{display:none}
-.about-pin-glass .about-pin-steps button[aria-current=step]{
- color:#1a3fcb;background:linear-gradient(#fafcff,#e9efff);
- box-shadow:0 2px 8px #536cb64b,inset 0 1px 0 #fff;
-}
-html[data-lamp-night] .about-pin-glass .about-pin-steps{background:linear-gradient(165deg,#7056493d,#251f25a8);border-color:#b39b8970}
-html[data-lamp-night] .about-pin-glass .about-pin-steps button[aria-current=step]{
- background:linear-gradient(#655951,#3b3038);color:#fff0e1;box-shadow:0 2px 8px #0d09115e,inset 0 1px 0 #ead5c13b;
-}
-.about-pin-glass .about-pin-pane{overflow:auto;overscroll-behavior-y:contain;justify-content:safe center}
-.about-pin-overview{padding:clamp(12px,2.2vh,28px) clamp(2px,1.25vw,23px) 0}
-.about-pin-overview .about-eyebrow{
- margin:0 0 clamp(8px,2vh,22px);font:650 clamp(11px,1.05vw,17px)/1.2 ui-monospace,monospace;
- letter-spacing:.2em;text-transform:uppercase;
-}
-.about-pin-overview>p{margin:0;color:var(--suite-quiet);font:400 clamp(12px,1.25vw,21px)/1.36 Arial,sans-serif}
-.about-overview-list{
- list-style:none;display:grid;gap:clamp(9px,2vh,22px);
- padding:clamp(10px,2.4vh,27px) 0 0;margin:clamp(10px,2.05vh,24px) 0 0;
- border-block-start:1px solid #b48445;
-}
-.about-overview-list li{display:flex;align-items:center;gap:clamp(10px,1.25vw,20px)}
-.about-overview-list svg{width:clamp(17px,2.25vw,36px);height:auto;flex:none}
-.about-overview-list strong,.about-overview-list span{display:block;font:650 clamp(11px,1.12vw,18px)/1.2 Arial,sans-serif}
-.about-overview-list span{color:var(--suite-quiet);font-weight:400;margin-block-start:.23em}
-.about-pin-glass .about-pin-skills h2{font-size:clamp(29px,4vw,63px)}
-.about-pin-glass .about-pin-skills .about-pin-subtitle{font-size:clamp(12px,1.3vw,19px)}
-.about-pin-glass .about-pin-skills .about-pin-details{margin-top:clamp(8px,2vh,23px)}
-
 @media(min-width:651px){
  .work.work-reference-page{isolation:isolate}
  .work.work-reference-page::before{
@@ -133,43 +36,6 @@ html[data-lamp-night] .about-pin-glass .about-pin-steps button[aria-current=step
  .work.work-reference-page #work-heading{top:58.7%}
  .work.work-reference-page .work-reference-copy p{top:70.4%;font-size:clamp(18px,1.85vw,32px)}
  .work.work-reference-page .work-decorative-bar{top:76.45%;height:clamp(7px,1.03vw,18px)}
-}
-@media(max-width:900px){
- .about-pin-glass{
-  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
-  gap:clamp(7px,1.35vh,13px);padding:clamp(10px,2.7vw,22px);
- }
- .about-profile{
-  display:grid;grid-column:1;grid-row:1;grid-template-columns:auto minmax(0,1fr);
-  gap:3px clamp(8px,3.3vw,24px);align-items:center;
- }
- .about-profile .about-pin-visual{grid-column:1;grid-row:1;width:clamp(59px,20.5vw,111px);padding:0;border:0;display:block;align-self:start}
- .about-profile .about-portrait{width:100%;border-radius:clamp(10px,3.5vw,18px)}
- .about-profile-copy{grid-column:2;grid-row:1}
- .about-profile-copy .about-eyebrow{font-size:clamp(8px,2vw,12px);letter-spacing:.125em}
- .about-profile-copy .about-eyebrow::after{display:none}
- .about-pinned .about-profile-copy #about-heading{font-size:clamp(23px,6.64vw,43px);line-height:1;letter-spacing:-.055em;margin:4px 0 7px}
- .about-profile-copy .about-lede{font-size:clamp(11px,3vw,15px);line-height:1.24;margin:0 0 4px}
- .about-profile-copy .about-disciplines{display:none}
- .about-profile-copy .about-ctas{gap:6px 8px;flex-wrap:wrap}
- .about-profile-copy .about-ctas :is(a,button){min-height:38px;font-size:clamp(10px,2.8vw,13px)}
- .about-profile-copy .about-ctas .about-primary{padding-inline:8px}
- .about-profile-copy .about-ctas svg{width:12px}
- .about-profile>#about-socials{grid-column:1/-1;grid-row:2;height:0;overflow:hidden;margin:0;transform:none;justify-self:start;max-width:245px}
- .about-profile>#about-socials.is-open{height:31px;margin-top:4px;overflow:visible}
- .about-pin-glass .about-pin-info{
-  grid-column:1;grid-row:2;align-self:stretch;height:auto;padding:0;border:0;
- }
- .about-pin-glass .about-pin-steps button{min-height:36px;font-size:clamp(10px,2.7vw,14px)}
- .about-pin-overview{padding:12px 3px 2px;justify-content:flex-start}
- .about-pin-overview .about-eyebrow{margin-bottom:7px;font-size:clamp(10px,2.7vw,14px)}
- .about-pin-overview>p{font-size:clamp(12px,3.2vw,16px)}
- .about-overview-list{padding-top:9px;margin-top:9px;gap:8px}
- .about-overview-list strong,.about-overview-list span{font-size:clamp(11px,2.9vw,15px)}
-}
-@media(min-width:901px) and (max-width:1200px){
- .about-pin-glass{gap:22px;padding:27px}
- .about-profile-copy .about-ctas{flex-wrap:wrap}
 }
 @media(max-width:650px){
  .work.work-reference-page .work-phone-eyebrow{display:none}
