@@ -626,11 +626,16 @@ html[data-stone-graded] body[data-reference-home]:not([data-intro]) .hero-sculpt
  }
  }
 
-/* Fade the compact passes into the room at the same edges as the photograph. */
+/* Feather the finished artwork into the room, not the individual lamp
+   layers. Otherwise their different edges can show as a straight seam. */
 @media(max-width:650px){
- .mobile-energy .compact-materials{
-  -webkit-mask-image:linear-gradient(transparent,#000 16%,#000 83%,transparent);
-  mask-image:linear-gradient(transparent,#000 16%,#000 83%,transparent);
-  mask-origin:view-box;
+ body[data-reference-home]:not([data-intro]) #home .mobile-art-stack{
+  --art-feather:linear-gradient(to bottom,transparent 0%,#00000007 2%,#00000024 4%,#00000060 7%,#000000ad 10%,#000000e5 13%,#000 17%,#000 87%,#000000ed 90%,#000000a3 94%,#00000043 97%,transparent 100%);
+  -webkit-mask-image:var(--art-feather);
+  mask-image:var(--art-feather);
+ }
+ body[data-reference-home]:not([data-intro]) #home .mobile-art-stack .mobile-art{
+  -webkit-mask-image:none;
+  mask-image:none;
  }
 }
