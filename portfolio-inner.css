@@ -39,8 +39,8 @@ html[data-lamp-night] .work-reference-page .work-mobile-glass{border-color:var(-
 }
 /* The fixed desktop scene determines the pane geometry. */
 @media(min-width:951px){
- #work.work-reference-page{container-type:inline-size}
- html body[data-fixed-scene]:not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass){
+ #work.work-reference-page,#portfolio-scene{container-type:inline-size}
+ html body[data-fixed-scene]:not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass,#portfolio-scene .desktop-inner-frost){
   /* Both cards use About's glass bounds, measured in the same scene coordinates. */
   --desktop-reference-h:min(calc(100cqw * .562799),100svh);
   --desktop-reference-unit:max(calc(100cqw / 1672),calc(var(--desktop-reference-h) / 941));
@@ -58,40 +58,40 @@ html[data-lamp-night] .work-reference-page .work-mobile-glass{border-color:var(-
 
 /* Work and About share one glass material in both layouts. */
 @media(max-width:650px), (min-width:951px){
- html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass){
+ html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass,#phone-interior-scene .phone-shared-glass){
   background:linear-gradient(147deg,#fffbf449 0%,#fffbf446 4.25%,#fffbf436 11.333%,#fffbf413 22.667%,#fffbf403 29.75%,transparent 34%,transparent 74%,#9f9ea001 77.25%,#9f9ea006 82.667%,#9f9ea013 91.333%,#9f9ea018 96.75%,#9f9ea019 100%);
   border-color:var(--suite-edge);box-shadow:var(--suite-shadow);
   -webkit-backdrop-filter:blur(5px) saturate(1.05);
   backdrop-filter:blur(5px) saturate(1.05);
  }
- html[data-lamp-night] body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass){
+ html[data-lamp-night] body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass,#phone-interior-scene .phone-shared-glass){
   background:linear-gradient(147deg,#e6d3bf16 0%,#e6d3bf15 4.375%,#e6d3bf10 11.667%,#e6d3bf06 23.333%,#e6d3bf01 30.625%,transparent 35%,transparent 72%,#a8978401 75.5%,#a8978406 81.333%,#a8978411 90.667%,#a8978416 96.5%,#a8978417 100%);
   border-color:var(--suite-edge-night);box-shadow:var(--suite-shadow-night);
  }
  @supports (mask-composite:exclude){
-  html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass)::before,
-  html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass)::after{
+  html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass,#phone-interior-scene .phone-shared-glass)::before,
+  html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass,#phone-interior-scene .phone-shared-glass)::after{
    content:"";position:absolute;inset:-1px;z-index:2;padding:2px;
    border-radius:inherit;pointer-events:none;
    mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);
    mask-composite:exclude;
   }
-  html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass)::before{
+  html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass,#phone-interior-scene .phone-shared-glass)::before{
    background:radial-gradient(ellipse 60% 39% at 7% var(--lamp-y),#fff6e6 2%,#fff5e4fc 6.625%,#fdeed9ec 14.333%,#f8dabcc8 26.667%,#f5ceabb8 34.375%,#f4cca7b5 39%,#f4cca7ad 44.625%,#f4cca786 54%,#f4cca72f 69%,#f4cca708 78.375%,transparent 84%);
    opacity:var(--about-warm,1);
   }
-  html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass)::after{
+  html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass,#phone-interior-scene .phone-shared-glass)::after{
    background:radial-gradient(ellipse 42% 39% at 5% var(--lamp-y),#e1c9b37d 0%,#e0c8b27a 5.25%,#dec5ae69 14%,#d2b79d45 28%,#c7aa8e34 36.75%,#c4a68a31 42%,#c4a68a2f 48.125%,#c4a68a24 58.333%,#c4a68a0d 74.667%,#c4a68a02 84.875%,transparent 91%);
    opacity:calc(var(--about-rim,0)*.30);
   }
  }
  @media(forced-colors:active){
-  html:is([data-lamp-night],:not([data-lamp-night])) body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass){
+  html:is([data-lamp-night],:not([data-lamp-night])) body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass,#phone-interior-scene .phone-shared-glass){
    background:Canvas;border-color:CanvasText;
    -webkit-backdrop-filter:none;backdrop-filter:none;
   }
-  html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass)::before,
-  html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass)::after{display:none}
+  html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass,#phone-interior-scene .phone-shared-glass)::before,
+  html body:is([data-fixed-scene],[data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass,#phone-interior-scene .phone-shared-glass)::after{display:none}
  }
 }
 @media(max-width:650px){
@@ -117,7 +117,7 @@ html[data-lamp-night] .work-reference-page .work-mobile-glass{border-color:var(-
  html body[data-route=about]:not([data-intro]) #about .about-pin-stage{background:transparent}
  html body[data-route=about]:not([data-intro]) #about .about-pin-stage::after,
  html body:is([data-route=work],[data-route=about]):not([data-intro]) :is(.work-lamp,.about-lamp){display:none}
- html body:is([data-route=work],[data-route=about]):not([data-intro]) :is(#work,#about .about-pin-stage)::before{
+ html body:is([data-route=work],[data-route=about]):not([data-intro]) :is(#work,#about .about-pin-stage,#phone-interior-scene)::before{
   content:"";position:absolute;inset:var(--phone-wall-top) 0 auto;height:var(--phone-pane-height);
   pointer-events:none;z-index:-2;
   background:url("assets/about-stone.webp") no-repeat 76% 50% / cover;
@@ -127,6 +127,25 @@ html[data-lamp-night] .work-reference-page .work-mobile-glass{border-color:var(-
  }
  #work{--phone-wall-top:var(--phone-pane-offset)}
  #about .about-pin-stage{--phone-wall-top:var(--phone-pane-top)}
+ /* Keep the matched room and its frost out of the fading route layers.
+    The original cards keep their layout, focus behavior and animations. */
+ body[data-phone-interior]:not([data-intro]) #phone-interior-scene{
+  position:fixed;inset:0;z-index:0;isolation:isolate;pointer-events:none;
+  --phone-wall-top:var(--phone-pane-top);
+ }
+ body[data-phone-interior]:not([data-intro]) #main{position:relative;z-index:1}
+ #phone-interior-scene .phone-shared-glass{
+  position:absolute;inset:var(--phone-pane-top) auto auto var(--phone-gutter);
+  width:calc(100% - 2 * var(--phone-gutter));height:var(--phone-pane-height);
+  border:1px solid var(--suite-edge);border-radius:25px;
+ }
+ html:is([data-lamp-night],:not([data-lamp-night])) body[data-phone-interior]:not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass){
+  background:none;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+ }
+ html body[data-phone-interior]:not([data-intro]) :is(#work,#about .about-pin-stage,#work .work-mobile-glass,#about .about-pin-glass)::before,
+ html body[data-phone-interior]:not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass)::after{display:none}
+
  .work.work-reference-page .work-phone-eyebrow{display:none}
  .work.work-reference-page .work-phone-image{
   margin-bottom:16px;
@@ -178,4 +197,20 @@ html[data-lamp-night] .work-reference-page .work-mobile-glass{border-color:var(-
  html[data-lamp-night] #work .work-reference-copy p{color:#f0e2d6}
  html:not([data-lamp-night]) #work .work-period{color:#70491a}
  @media(forced-colors:active){#work .work-reference-copy::before{display:none}}
+}
+
+
+/* Desktop cards still slide. Keep the optical blur in the fixed scene
+   so swapping one card for the other cannot reveal a sharp frame. */
+@media(min-width:951px){
+ #portfolio-scene .desktop-inner-frost{display:none;position:absolute;z-index:1;pointer-events:none}
+ body[data-fixed-scene]:is([data-route=work],[data-route=about]) #portfolio-scene .desktop-inner-frost{
+  display:block;-webkit-backdrop-filter:blur(5px) saturate(1.05);backdrop-filter:blur(5px) saturate(1.05);
+ }
+ html:is([data-lamp-night],:not([data-lamp-night])) body[data-fixed-scene]:is([data-route=work],[data-route=about]):not([data-intro]) :is(#work .work-mobile-glass,#about .about-pin-glass){
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+ }
+ @media(forced-colors:active){
+  body[data-fixed-scene]:is([data-route=work],[data-route=about]) #portfolio-scene .desktop-inner-frost{display:none}
+ }
 }

@@ -153,6 +153,20 @@ function routeName(){
  return ['work','about'].includes(k)?k:'home';
 }
 const desktopScene = matchMedia('(min-width:951px)');
+const phoneScene = matchMedia('(max-width:650px)');
+const phoneRoom = document.createElement('div');
+phoneRoom.id='phone-interior-scene';
+phoneRoom.setAttribute('aria-hidden','true');
+const phoneGlass = document.createElement('div');
+phoneGlass.className='phone-shared-glass';
+phoneRoom.append(phoneGlass);
+function syncPhoneScene(){
+ const active=phoneScene.matches&&!inIntro&&['work','about'].includes(document.body.dataset.route);
+ if(active&&!phoneRoom.isConnected)$('main').before(phoneRoom);
+ else if(!active&&phoneRoom.isConnected)phoneRoom.remove();
+ document.body.toggleAttribute('data-phone-interior',active);
+}
+phoneScene.addEventListener('change',syncPhoneScene);
 const sceneHome = $('home');
 const sceneArt = sceneHome.querySelector('.reference-art');
 const sceneLamp = sceneHome.querySelector('.home-lamp');
@@ -161,6 +175,9 @@ sceneArt.before(sceneAnchor);
 const fixedScene = document.createElement('div');
 fixedScene.id='portfolio-scene';
 fixedScene.setAttribute('aria-hidden','true');
+const desktopFrost = document.createElement('div');
+desktopFrost.className='desktop-inner-frost';
+fixedScene.append(desktopFrost);
 const fixedEntrances = new Set();
 function syncFixedScene(){
  const active=desktopScene.matches&&!inIntro;
@@ -181,6 +198,7 @@ function displayPage({focus=false}={}){
  const id=routeName();
  document.body.dataset.route=id;
  syncFixedScene();
+ syncPhoneScene();
  queueAboutReveal();
  if(!inIntro)document.body.toggleAttribute('data-reference-home',id==='home');
  $('stage').hidden=id!=='home';
